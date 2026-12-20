@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="title" content="From Prediction to Action: A Survey of World Models and World Action Models for Autonomous Driving - Yong Wang, Yangyue Ren, Weixin Shen, Shuo Pei, Zian Wang, Guoshun Cai, Xintao Yan, Chen Sun, Lei He, Huachun Tan, Dezong Zhao, Hongwen He">
+  <meta name="description" content="Explore how world models guide autonomous driving decisions through an interactive taxonomy, six benchmark comparisons and 292 searchable references.">
+  <meta name="keywords" content="autonomous driving, world models, world action models, machine learning, computer vision, AI">
+  <meta name="author" content="Yong Wang, Yangyue Ren, Weixin Shen, Shuo Pei, Zian Wang, Guoshun Cai, Xintao Yan, Chen Sun, Lei He, Huachun Tan, Dezong Zhao, Hongwen He">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="From Prediction to Action: A Survey of World Models and World Action Models for Autonomous Driving">
+  <meta property="og:description" content="Explore how world models guide autonomous driving decisions through an interactive taxonomy, six benchmark comparisons and 292 searchable references.">
+  <meta property="og:url" content="https://awesome-wam-ad.github.io/">
+  <meta property="og:image" content="https://awesome-wam-ad.github.io/static/images/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="From Prediction to Action: A Survey of World Models and World Action Models for Autonomous Driving - Research Preview">
+  <meta property="article:author" content="Yong Wang">
+  <meta property="article:section" content="Research">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From Prediction to Action: A Survey of World Models and World Action Models for Autonomous Driving">
+  <meta name="twitter:description" content="Explore how world models guide autonomous driving decisions through an interactive taxonomy, six benchmark comparisons and 292 searchable references.">
+  <meta name="twitter:image" content="https://awesome-wam-ad.github.io/static/images/social.png">
+  <meta name="twitter:image:alt" content="From Prediction to Action: A Survey of World Models and World Action Models for Autonomous Driving - Research Preview">
+
+  <meta name="citation_title" content="From Prediction to Action: A Survey of World Models and World Action Models for Autonomous Driving">
+  <meta name="citation_author" content="Wang, Yong">
+  <meta name="citation_author" content="Ren, Yangyue">
+  <meta name="citation_author" content="Shen, Weixin">
+  <meta name="citation_author" content="Pei, Shuo">
+  <meta name="citation_author" content="Wang, Zian">
+  <meta name="citation_author" content="Cai, Guoshun">
+  <meta name="citation_author" content="Yan, Xintao">
+  <meta name="citation_author" content="Sun, Chen">
+  <meta name="citation_author" content="He, Lei">
+  <meta name="citation_author" content="Tan, Huachun">
+  <meta name="citation_author" content="Zhao, Dezong">
+  <meta name="citation_author" content="He, Hongwen">
+  <link rel="canonical" href="https://awesome-wam-ad.github.io/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "From Prediction to Action: A Survey of World Models and World Action Models for Autonomous Driving", "url": "https://awesome-wam-ad.github.io/", "image": "https://awesome-wam-ad.github.io/static/images/social.png", "author": [{"@type": "Person", "name": "Yong Wang"}, {"@type": "Person", "name": "Yangyue Ren"}, {"@type": "Person", "name": "Weixin Shen"}, {"@type": "Person", "name": "Shuo Pei"}, {"@type": "Person", "name": "Zian Wang"}, {"@type": "Person", "name": "Guoshun Cai"}, {"@type": "Person", "name": "Xintao Yan"}, {"@type": "Person", "name": "Chen Sun"}, {"@type": "Person", "name": "Lei He"}, {"@type": "Person", "name": "Huachun Tan"}, {"@type": "Person", "name": "Dezong Zhao"}, {"@type": "Person", "name": "Hongwen He"}], "description": "Explore how world models guide autonomous driving decisions through an interactive taxonomy, six benchmark comparisons and 292 searchable references."}</script>
+  <title>From Prediction to Action · Awesome WAM-AD</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="static/images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/chart.css">
+  <script defer src="static/data/benchmarks.js"></script>
+  <script defer src="static/data/papers.js"></script>
+  <script defer src="static/js/index.js"></script>
+  <script defer src="static/js/chart.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="#overview"><img src="static/images/mark.svg" width="38" height="36" alt="">Awesome <b>WAM-AD</b></a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#overview" aria-current="location">Overview</a><a href="#taxonomy">Taxonomy</a><a href="#benchmarks">Benchmarks</a><a href="#papers">Paper Explorer</a><a href="#citation">Citation</a>
+      </nav>
+      <a class="btn gh" href="https://github.com/awesome-wam-ad/awesome-wam-ad.github.io" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub<i data-icon="upright"></i></a>
+      <button type="button" class="hamb" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+  <main id="main">
+    <section id="overview" aria-labelledby="title">
+      <div class="hero">
+        <div class="wrap">
+          <div class="scene">
+            <img class="driving" src="static/images/driving.webp" alt="Illustration of a car following a predicted path through a city represented by a blue point cloud." width="1536" height="1024" fetchpriority="high">
+          </div>
+          <div class="intro">
+            <div class="eyebrow hero-kicker">Autonomous driving survey <span></span> 2016–2026</div>
+            <h1 id="title">From Prediction<br>to <em>Action</em><span class="sr-only">: A Survey of World Models and World Action Models for Autonomous Driving</span></h1>
+            <p class="subtitle" aria-hidden="true">A Survey of World Models and World Action Models for Autonomous Driving</p>
+            <div class="publication-authors"><span>Yong Wang<sup>1</sup></span> <span>Yangyue Ren<sup>2</sup></span> <span>Weixin Shen<sup>2</sup></span> <span>Shuo Pei<sup>2</sup></span> <span>Zian Wang<sup>1</sup></span> <span>Guoshun Cai<sup>1</sup></span> <span>Xintao Yan<sup>1</sup></span> <span>Chen Sun<sup>1*</sup></span> <span>Lei He<sup>3</sup></span> <span>Huachun Tan<sup>2</sup></span> <span>Dezong Zhao<sup>4</sup></span> <span>Hongwen He<sup>2</sup></span></div>
+            <div class="corr"><span>* Corresponding author</span><button data-affiliations>Affiliations <i data-icon="down"></i></button></div>
+            <div class="hero-actions">
+              <a class="btn primary" href="#papers"><i data-icon="book"></i>Explore papers<i data-icon="arrow"></i></a>
+              <a class="btn" href="#benchmarks"><i data-icon="chart"></i>Benchmarks</a>
+              <a class="btn" href="#citation"><i data-icon="quote"></i>Cite</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="institutions">
+        <div class="wrap schools">
+          <a href="https://www.hku.hk/" target="_blank" rel="noopener" title="The University of Hong Kong"><sup>1</sup><img class="hku" alt="The University of Hong Kong" src="static/images/hku.svg"></a>
+          <a href="https://english.bit.edu.cn/" target="_blank" rel="noopener" title="Beijing Institute of Technology"><sup>2</sup><img class="bit" alt="Beijing Institute of Technology" src="static/images/bit.svg"><img class="bitword" src="static/images/bit-type.svg" alt=""></a>
+          <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener" title="Tsinghua University"><sup>3</sup><img class="thu" alt="Tsinghua University" src="static/images/tsinghua.svg"></a>
+          <a href="https://www.gla.ac.uk/" target="_blank" rel="noopener" title="University of Glasgow"><sup>4</sup><img class="glasgow" alt="University of Glasgow" src="static/images/glasgow.svg"></a>
+        </div>
+      </div>
+      <article class="wrap abstract">
+        <div>
+          <h2>Survey overview</h2>
+          <p>A recorded drive shows what happened after one maneuver. What would the driver behind have done if the car had merged earlier?</p>
+          <p>A <strong>world model</strong> predicts how a scene could change. A <strong>world action model</strong> uses those predictions to learn a driving policy or choose a maneuver. This survey traces where the two meet, from training on imagined drives to generating a plan and its consequences together.</p>
+          <div id="wm-topics" aria-label="Uses of world models"></div>
+        </div>
+        <aside class="finding">
+          <div class="micro">Original Bench2Drive results <button class="ref" data-ref="238">[238]</button></div>
+          <h3>Does a closer match to a recorded drive mean better driving?</h3>
+          <table aria-label="Open and closed-loop performance">
+            <thead><tr><th>Model</th><th>L2 error ↓</th><th>Driving Score ↑</th></tr></thead>
+            <tbody><tr><td>UniAD-Tiny</td><td><strong>0.80 m</strong></td><td>32.00</td></tr><tr><td>VAD</td><td>0.91 m</td><td><strong>39.42</strong></td></tr></tbody>
+          </table>
+          <p>UniAD-Tiny tracked the recorded path more closely. VAD scored higher when it controlled the car in simulation.</p>
+          <p class="source-update">The <a href="https://github.com/Thinklab-SJTU/Bench2DriveZoo" target="_blank" rel="noopener">updated evaluation</a> revised both Driving Scores and kept the same ordering.</p>
+        </aside>
+      </article>
+    </section>
+    <section class="block tinted" id="taxonomy" aria-labelledby="tax-title">
+      <div class="wrap">
+        <div class="eyebrow">Taxonomy</div>
+        <h2 id="tax-title">Where does prediction enter the decision?</h2>
+        <p class="lead">Three classes of world action models differ in when the forecast is made and how the policy uses it.</p>
+        <div class="tax-layout">
+          <div id="tax-options" role="group" aria-label="Choose a world action model class"></div>
+          <article id="tax-detail" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="benchmarks" aria-labelledby="bench-title">
+      <div class="wrap">
+        <div class="eyebrow">Benchmarks</div>
+        <div class="heading"><h2 id="bench-title">Reported driving performance</h2><button class="btn small" id="scores-csv"><i data-icon="download"></i>Scores CSV</button></div>
+        <p class="lead">The survey compares 37 methods across six evaluation protocols. Each chart shows ten results reported by the source studies as of 19 December 2026.</p>
+        <div id="protocols" role="group" aria-label="Select evaluation protocol"></div>
+        <div class="benchmark" id="plot" aria-live="polite"></div>
+        <p class="fine">Source · Survey Figure 4-2. Training data, planners and settings vary across entries. Scores from different protocols use different scales. No new simulation runs are included.</p>
+      </div>
+    </section>
+    <section class="block tinted" id="papers" aria-labelledby="paper-title">
+      <div class="wrap">
+        <div class="eyebrow">Survey library</div>
+        <div class="heading"><h2 id="paper-title">Paper Explorer <span class="count">292</span></h2><button class="btn small" id="papers-csv"><i data-icon="download"></i>Export CSV</button></div>
+        <p class="lead">Browse the survey’s references by research question. Select a title for authors, identifiers, model details and related benchmark results.</p>
+        <div id="categories" role="group" aria-label="Filter by category"></div>
+        <form id="filters" role="search">
+          <label class="search"><i data-icon="search"></i><input type="search" id="q" aria-label="Search references" placeholder="Search titles, models, authors, DOIs…" autocomplete="off"></label>
+          <select id="topic" aria-label="Topic"></select>
+          <select id="year" aria-label="Year"></select>
+          <select id="venue" aria-label="Venue"></select>
+          <select id="resource" aria-label="Resource availability"><option value="">All resources</option><option value="github">GitHub</option><option value="project">Project page</option><option value="doi">DOI</option><option value="table">Table IV methods</option><option value="scores">Charted methods</option></select>
+        </form>
+        <div class="tools">
+          <div><span id="summary" role="status"></span><button id="clear" hidden>Clear filters</button></div>
+          <label>Sort by <select id="sort"><option value="featured">Survey highlights</option><option value="id">Reference number</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A–Z</option><option value="venue">Venue A–Z</option></select></label>
+        </div>
+        <div class="paper-wrap"><table id="library">
+          <thead><tr><th scope="col">Reference</th><th scope="col">Venue &amp; year</th><th scope="col">Category &amp; topic</th><th scope="col">Resources</th></tr></thead>
+          <tbody></tbody>
+        </table><div id="empty" hidden>No references match your filters. <button>Show all references</button></div></div>
+        <div class="pagebar"><label>Rows <select id="size"><option>10</option><option>25</option><option>50</option><option value="292">All</option></select></label><div id="pages" aria-label="Results pages"></div></div>
+        <p class="fine">Numbers follow the manuscript bibliography, including early foundations, datasets, technical reports and industry resources. Each reference has one primary topic for browsing. Preprint DOIs identify the arXiv version. Missing links indicate gaps in this index.</p>
+      </div>
+    </section>
+    <section class="block" id="citation" aria-labelledby="cite-title">
+      <div class="wrap">
+        <div class="eyebrow">Citation</div>
+        <div class="heading"><h2 id="cite-title">Cite this survey</h2><div class="btns"><a download class="btn small" href="survey.bib"><i data-icon="download"></i>.bib</a><button class="btn small primary" id="copy"><i data-icon="copy"></i>Copy BibTeX</button></div></div>
+        <p class="lead">This citation refers to the 2026 manuscript.</p>
+        <pre id="bibtex-code"><code>@unpublished{wang2026prediction,
+  title  = {From Prediction to Action: A Survey of World Models and World Action Models for Autonomous Driving},
+  author = {Wang, Yong and
+            Ren, Yangyue and
+            Shen, Weixin and
+            Pei, Shuo and
+            Wang, Zian and
+            Cai, Guoshun and
+            Yan, Xintao and
+            Sun, Chen and
+            He, Lei and
+            Tan, Huachun and
+            Zhao, Dezong and
+            He, Hongwen},
+  year   = {2026},
+  note   = {Survey manuscript},
+  url    = {https://awesome-wam-ad.github.io/}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <p>Adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> by Eliahu Horwitz and <a href="https://nerfies.github.io/">Nerfies</a>. Site design under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <a href="#overview">Back to top ↑</a>
+  </div></footer>
+  <dialog id="detail" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button class="close" type="button" aria-label="Close"><i data-icon="close"></i></button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <template id="affiliations">
+    <div class="micro">Authors</div>
+    <h2 id="dialog-title">Affiliations</h2>
+    <div class="affs">
+      <h3><sup>1</sup> The University of Hong Kong</h3>
+      <p><b>Department of Data and Systems Engineering</b>Yong Wang, Zian Wang, Guoshun Cai and Chen Sun*</p>
+      <p><b>Department of Civil Engineering</b>Xintao Yan</p>
+      <h3><sup>2</sup> Beijing Institute of Technology</h3>
+      <p><b>Energy and Transportation Domain, Zhuhai</b>Yangyue Ren, Weixin Shen, Shuo Pei and Huachun Tan</p>
+      <p><b>School of Mechanical Engineering, Beijing</b>Hongwen He</p>
+      <h3><sup>3</sup> Tsinghua University</h3>
+      <p><b>School of Vehicle and Mobility</b>Lei He</p>
+      <h3><sup>4</sup> University of Glasgow</h3>
+      <p><b>James Watt School of Engineering</b>Dezong Zhao</p>
+      <p>* Chen Sun is the corresponding author.</p>
+    </div>
+  </template>
+  <noscript>Enable JavaScript to browse the taxonomy, benchmark charts and reference library.</noscript>
+</body>
+</html>
+
+

@@ -1,0 +1,9 @@
+# The manuscript is maintained apart from this public companion.
+*.[pP][dD][fF]
+*.tex
+*.aux
+*.log
+.env
+.DS_Store
+Thumbs.db
+

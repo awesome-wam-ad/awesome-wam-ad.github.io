@@ -1,0 +1,234 @@
+'use strict';
+const $ = sel => document.querySelector(sel);
+const all = sel => [...document.querySelectorAll(sel)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const icons = {
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+  close:'<path d="m5 5 14 14M19 5 5 19"/>',
+  book:'<path d="M12 6C9 4 6 3.7 2 4v15c4-.4 7-.2 10 1.5 3-1.7 6-1.9 10-1.5V4c-4-.3-7 0-10 2Zm0 0v14.5"/>',
+  chart:'<path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/>',
+  quote:'<path fill="currentColor" stroke="none" d="M2 10.1C2 5.8 4.3 3.6 8.9 3L10 6C7 6.5 6.2 7.8 6.2 10H10v9H2Zm12 0c0-4.3 2.3-6.5 6.9-7.1L22 6c-3 .5-3.8 1.8-3.8 4H22v9h-8Z"/>',
+  github:'<path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.59.11.8-.25.8-.56v-2.17c-3.27.72-3.96-1.38-3.96-1.38-.54-1.35-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.19.09 1.81 1.22 1.81 1.22 1.06 1.82 2.78 1.29 3.45.99.11-.77.42-1.29.76-1.59-2.61-.3-5.35-1.31-5.35-5.81 0-1.29.46-2.33 1.21-3.16-.12-.3-.52-1.49.12-3.11 0 0 .99-.32 3.22 1.2a11.2 11.2 0 0 1 5.87 0c2.23-1.52 3.22-1.2 3.22-1.2.65 1.62.24 2.81.12 3.11.76.83 1.21 1.87 1.21 3.16 0 4.52-2.75 5.5-5.37 5.79.42.37.8 1.08.8 2.18v3.21c0 .31.21.68.81.56A11.6 11.6 0 0 0 12 .7Z"/>',
+  globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
+  file:'<path d="M5 2h9l5 5v15H5Zm9 0v6h5M9 12h6m-6 4h6"/>',
+  search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.5 16.5 5 5"/>',
+  arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  next:'<path d="m9 6 6 6-6 6"/>',
+  prev:'<path d="m15 6-6 6 6 6"/>',
+  upright:'<path d="M6 18 18 6M6 6h12v12"/>',
+  download:'<path d="M12 3v12M6 9l6 6 6-6M3 15v5h18v-5"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>',
+  check:'<path d="m4 12 5 5L20 6"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  route:'<circle cx="5" cy="17" r="2.7"/><circle cx="19" cy="6" r="2.7"/><path d="M8 17h9a2.7 2.7 0 0 0 0-5.4H7A2.8 2.8 0 0 1 7 6h9"/>',
+  merge:'<path d="M5 21v-3c0-5 7-5 7-11v-4m7 18v-3c0-5-7-5-7-11m-4 0 4-4 4 4"/>'
+};
+function icon(k){return `<svg class="ico" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${icons[k] ?? ''}</svg>`}
+all('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
+
+function downloadCSV(name,rows){
+  const cell = input => {
+    let s = String(input ?? '');
+    if(typeof input === 'string' && /^[=+@\-\t\r]/.test(s)) s = "'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  };
+  const blob = new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+const menu = $('.hamb'), nav=$('#nav');
+function setMenu(open){
+  nav.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+  menu.innerHTML=icon(open?'close':'menu');
+}
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.composedPath().includes(menu) && nav.classList.contains('open')) setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
+const navlinks=all('#nav a'), sections=navlinks.map(el=>$(el.hash));
+function activeSection(){
+  const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+  let active=bottom?sections.length-1:Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<innerHeight*.28));
+  navlinks.forEach((a,i)=>i===active ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+}
+window.addEventListener('scroll',activeSection,{passive:true});
+window.addEventListener('load',activeSection);
+window.addEventListener('resize',activeSection);
+
+const reference = n=>PAPERS[n-1];
+const methods = new Map(BENCHMARKS.methods.map(m=>[m.ref,m]));
+const results = BENCHMARKS.protocols.flatMap(p=>p.results.map(r=>({...r,protocol:p})));
+const taxonomy = {
+ A:{topic:'Assisted policy learning',title:'Prediction teaches the policy',desc:'The policy learns from future observations, an extra prediction task or imagined drives. Once deployed, it can act without producing an explicit forecast.',flow:[['layers','Driving data'],['target','Predictive training'],['route','Trained policy']],examples:[69,24,17]},
+ B:{topic:'Cascaded prediction and planning',title:'A forecast guides the planner',desc:'At each decision, the planner uses a predicted scene to propose or refine a path. It can also compare how traffic might react to different candidate paths.',flow:[['layers','Scene history'],['globe','World forecast'],['route','Selected plan']],examples:[45,25,170]},
+ C:{topic:'Joint world–action generation',title:'One model generates the scene and the action',desc:'The model generates the vehicle’s motion together with the future scene it implies. When it produces several pairs, a selector chooses a plan.',flow:[['layers','Scene history'],['merge','Joint generation'],['route','Scene + motion']],examples:[26,173,176]}
+};
+const keys=Object.keys(taxonomy);
+$('#tax-options').innerHTML=keys.map(k=>`<button style="--color:var(--${k.toLowerCase()})" data-class="${k}" aria-controls="tax-detail"><b>${k}</b>${BENCHMARKS.classNames[k]}${icon('next')}</button>`).join('');
+function showClass(k){
+  all('[data-class]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.class===k)));
+  const t=taxonomy[k], panel=$('#tax-detail');
+  panel.style.setProperty('--color',`var(--${k.toLowerCase()})`);
+  panel.innerHTML=`<h3>${t.title}</h3><p>${t.desc}</p>
+    <div class="flow">${t.flow.map(([i,label])=>`<span>${icon(i)}${label}</span>`).join(icon('arrow'))}</div>
+    <div class="micro" style="color:var(--color)">Example methods</div>
+    <div class="tax-examples">${t.examples.map(id=>`<button data-ref="${id}" class="tax-ex">${esc(reference(id).model)} [${id}]</button>`).join('')}</div>
+    <button class="tax-link" data-topic="${t.topic}">Browse ${PAPERS.filter(p=>p.topic===t.topic).length} references ${icon('arrow')}</button>`;
+}
+all('[data-class]').forEach(b=>b.onclick=()=>showClass(b.dataset.class));
+showClass('A');
+$('#wm-topics').innerHTML=['Generation','Simulation','Driving policies'].map((s,i)=>`<button data-topic="${s}">${i===0?'Scene generation':s}${icon('arrow')}</button>`).join('');
+
+const categories={'World models':'#1558c5','World action models':'#723bc1','Evaluation':'#05786f','Foundations':'#455b78','Surveys':'#9a4c0b','Open challenges':'#a03968'};
+function tag(p){return `<span class="cat" style="--color:${categories[p.category]}">${esc(p.category)}</span>`}
+const arxivDOI=p=>/^10\.48550\/arxiv/i.test(p.doi||'');
+const identifier=p=>'https://doi.org/'+p.doi;
+const cleanURL=s=>String(s||'').replace(/\/$/,'').toLowerCase();
+function resources(p,long=false){
+  const links=[];
+  const add=(href,key,label,short='')=>{
+    if(!href || !/^https?:\/\//.test(href)) return;
+    links.push(`<a target="_blank" rel="noopener" href="${esc(href)}" title="${esc(label)}" aria-label="${esc(label)}" class="${key||'doi'}">${key?icon(key):''}${esc(long ? label : short)}</a>`);
+  };
+  const a=/arxiv.org\//.test(p.url);
+  if(p.url && ![p.github,p.project,p.doi?identifier(p):''].map(cleanURL).includes(cleanURL(p.url))) add(p.url,'file',a?(p.url.endsWith('v1')?'arXiv v1':'arXiv'):'Source');
+  if(p.doi && !long) add(identifier(p),'',arxivDOI(p)?'Preprint DOI':'DOI','DOI');
+  if(p.github) add(p.github,'github',p.id===163?'GitHub · evaluation only':'GitHub');
+  if(p.project) add(p.project,'globe','Project page');
+  return `<div class="links">${links.join('')}</div>`;
+}
+
+const dialog=$('#detail');
+function openDialog(html){
+  $('#dialog-content').innerHTML=html;
+  dialog.showModal();dialog.scrollTop=0;
+}
+function showPaper(id){
+  const p=reference(id), m=methods.get(id);
+  if(!p) return;
+  const scores=results.filter(r=>r.ref===id);
+  let html=`<div class="micro">Reference [${p.id}]${p.model?' · '+esc(p.model):''}</div>
+    <h2 id="dialog-title">${esc(p.title)}</h2><p>${esc(p.authors)}</p>
+    <div class="detail-meta"><b>${esc(p.venue)} · ${p.year}</b>${tag(p)} ${esc(p.topic)}</div>
+    ${p.doi?`<a class="open-link" href="${esc(identifier(p))}" target="_blank" rel="noopener">${arxivDOI(p)?'Preprint DOI':'DOI'} · ${esc(p.doi)}</a>`:''}
+    ${resources(p,true)}`;
+  if(m){
+    const fields=[['Input',m.input],['Backbone',m.backbone],['Prediction',m.prediction],['Use in policy',m.use],['Output',m.output],['Prediction at inference',m.atInference?'Yes':'No']];
+    html+=`<h3>${esc(m.model)} · Survey Table IV</h3><div class="detail-grid">${fields.map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join('')}</div>`;
+    if(id===53) html+='<p>DreamerV3 is included as a general-control reference.</p>';
+  }
+  if(scores.length) html+='<h3>Reported scores · Figure 4-2</h3>'+scores.map(r=>`<div class="result-row"><b>${r.protocol.name} · ${r.protocol.metric} · ${r.display}${r.flag}</b><p>${esc(r.model)} · ${BENCHMARKS.classes[r.class]}. ${esc(r.note || BENCHMARKS.flags[r.flag] || '')}</p></div>`).join('');
+  openDialog(html);
+}
+$('.close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+$('[data-affiliations]').onclick=()=>openDialog($('#affiliations').innerHTML);
+document.addEventListener('click',e=>{
+  const pick=e.target.closest('[data-ref]'), topicLink=e.target.closest('[data-topic]');
+  if(pick)showPaper(Number(pick.dataset.ref));
+  if(topicLink){
+    const t=topicLink.dataset.topic;
+    reset(PAPERS.find(p=>p.topic===t).category,t);
+    location.hash='papers';
+    $('#papers').scrollIntoView();
+  }
+});
+
+
+const filters=['q','topic','year','venue','resource','sort','size'];
+const ui=Object.fromEntries(filters.map(key=>[key,document.getElementById(key)]));
+const normalize=s=>String(s).normalize('NFKD').replace(/\p{Mark}/gu,'').replace(/[‐‑‒–—]/g,'-').toLowerCase();
+const searchIndex = new Map(PAPERS.map(p=>[p.id,normalize([`[${p.id}]`,...Object.values(p),...results.filter(r=>r.ref===p.id).map(r=>r.model)].join(' '))]));
+const catChoices=['',...Object.keys(categories)];
+const highlight=[69,25,173,16,17,26,175,86,138,238,161,170,45,24,197,85,68,20,174,164,49,163,176,18,185,203,204,35,237,212];
+const rank = id=>highlight.includes(id)?highlight.indexOf(id):highlight.length+id;
+let category='', page=1, matches=[];
+function options(key,label,rows=PAPERS){
+  const set=[...new Set(rows.map(p=>p[key]).filter(Boolean))];
+  set.sort(key==='year' ? (a,b)=>b-a : (a,b)=>a.localeCompare(b));
+  ui[key].innerHTML=`<option value="">${label}</option>`+set.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+}
+function topics(){
+  options('topic','All topics',PAPERS.filter(p=>!category||p.category===category));
+}
+options('venue','All venues'); options('year','All years'); topics();
+$('#categories').innerHTML=catChoices.map(c=>`<button data-category="${c}">${c||'All'}<span>${PAPERS.filter(p=>!c || p.category===c).length}</span></button>`).join('');
+all('[data-category]').forEach(el=>el.onclick=()=>{category=el.dataset.category;topics();update()});
+function reset(cat='',topic=''){
+  $('#filters').reset();ui.sort.value='featured';
+  category=cat;topics();ui.topic.value=topic;update();
+}
+function update(){
+  page=1;
+  const query=normalize(ui.q.value.trim()).split(/\s+/).filter(Boolean);
+  const resource=ui.resource.value;
+  all('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
+  matches=PAPERS.filter(p=>{
+    if(category && category!==p.category)return false;
+    if(['topic','year','venue'].some(k=>ui[k].value && ui[k].value!==String(p[k])))return false;
+    if(resource==='table'?!methods.has(p.id):resource==='scores'?!results.some(r=>r.ref===p.id):resource&&!p[resource])return false;
+    return query.every(part=>searchIndex.get(p.id).includes(part));
+  });
+  const sorts={
+    featured:(a,b)=>rank(a.id)-rank(b.id),id:(a,b)=>a.id-b.id,
+    title:(a,b)=>a.title.localeCompare(b.title),venue:(a,b)=>a.venue.localeCompare(b.venue),
+    new:(a,b)=>b.year-a.year,old:(a,b)=>a.year-b.year
+  };
+  matches.sort(sorts[ui.sort.value]);
+  $('#clear').hidden=!(category || filters.slice(0,5).some(k=>ui[k].value));
+  renderRows();
+}
+function renderRows(){
+  const size=Number(ui.size.value),total=matches.length, pages=Math.ceil(total/size), offset=(page-1)*size;
+  $('#summary').textContent= total?`${offset+1}–${Math.min(offset+size,total)} of ${total} reference${total===1?'':'s'}`:'0 references';
+  $('#empty').hidden=!!total;
+  $('#papers-csv').disabled=!total;
+  $('#papers-csv').title='Download the '+total+' matching references';
+  $('#library tbody').innerHTML=matches.slice(offset,offset+size).map(p=>`<tr>
+    <td><button class="paper-name" data-ref="${p.id}"><span class="idx">[${p.id}]</span>${esc(p.title)}</button>
+    <span class="subtext paper-by">${esc(p.authors)}</span></td>
+    <td><b>${esc(p.venue)}</b><span class="subtext">${p.year}</span></td>
+    <td>${tag(p)}<span class="subtext">${esc(p.topic)}</span></td>
+    <td>${resources(p)}</td></tr>`).join('');
+  let visible=[1,page-1,page,page+1,pages];
+  if(page<4) visible.push(2,3,4);
+  if(page>pages-3) visible.push(pages-3,pages-2,pages-1);
+  visible=[...new Set(visible)].filter(n=>n>=1&&n<=pages).sort((a,b)=>a-b);
+  const btn=(p,t,label)=>`<button ${p===page?'aria-current="page"':''} aria-label="${label}" data-page="${p}" ${p<1||p>pages?'disabled':''}>${t}</button>`;
+  $('#pages').innerHTML=pages<=1?'':btn(page-1,icon('prev'),'Previous page')+visible.map((p,i)=>
+    ((p-visible[i-1]>1)?'<span>…</span>':'')+btn(p,p,'Page '+p)).join('')+btn(page+1,icon('next'),'Next page');
+}
+$('#pages').onclick=e=>{
+  const b=e.target.closest('[data-page]');if(!b||b.disabled)return;
+  page=Number(b.dataset.page);renderRows();
+  $('.paper-name')?.focus({preventScroll:true});
+  $('.tools').scrollIntoView({block:'start'});
+};
+$('#filters').onsubmit=e=>e.preventDefault();
+filters.forEach(k=>ui[k].addEventListener(k==='q'?'input':'change',update));
+$('#clear').onclick=$('#empty button').onclick=()=>reset();
+$('#papers-csv').onclick=()=>{
+  const header=['id','model','title','authors','venue','year','category','topic','doi','url','github','project'];
+  downloadCSV('wam-ad-references.csv',[header,...matches.map(p=>header.map(k=>p[k]))]);
+};
+update();
+$('#copy').onclick=async()=>{
+  const target=$('#bibtex-code'), btn=$('#copy');
+  try{
+    await navigator.clipboard.writeText(target.textContent);
+    btn.innerHTML=icon('check')+'Copied';
+  } catch {
+    const selection=window.getSelection(),range=document.createRange();
+    range.selectNodeContents(target);selection.removeAllRanges();selection.addRange(range);
+    btn.innerHTML=document.execCommand('copy')?icon('check')+'Copied':'Select & copy';
+  }
+  setTimeout(()=>{btn.innerHTML=icon('copy')+'Copy BibTeX'},2300);
+};
+
+
+
+
