@@ -87,8 +87,8 @@
   border-radius: 50%;
   box-shadow: 0 0 0 2px white;
 }
-.bm-A { background: #007e81; }
-.bm-B { background: #215ce8; border-radius: 2px; }
+.bm-A { background: var(--a); }
+.bm-B { background: var(--b); border-radius: 2px; }
 .bm-C { background: #8b48ca; border-radius: 2px; rotate: 45deg; width: 9px; height: 9px; }
 .bm-track i { position: absolute; top: 50%; translate: -50% -50%; }
 .bm-row:is(:hover, :focus-visible) { background: #1758ed0a; color: var(--blue); }

@@ -3,11 +3,18 @@ const $ = sel => document.querySelector(sel);
 const all = sel => [...document.querySelectorAll(sel)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const icons = {
+  network:'<g><circle cx="6" cy="6" r="3.3"/><circle cx="18" cy="9" r="3.3"/><circle cx="9" cy="19" r="3.3"/><path d="m9 6.5 5.8 1.6m1 3.6-4.7 5M6.7 9.5l1.6 6"/></g>',
+  time:'<path d="M2 12h4m4 0h4m4 0h4M8 9V4m8 11v5"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/>',
+  expand:'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',
+  zoom:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.5 16.5 5 5M7 10.5h7m-3.5-3.5v7"/>',
+  plus:'<path d="M4 12h16M12 4v16"/>',
+  minus:'<path d="M4 12h16"/>',
+  fit:'<circle cx="12" cy="12" r="7.5"/><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/>',
   menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
   close:'<path d="m5 5 14 14M19 5 5 19"/>',
   book:'<path d="M12 6C9 4 6 3.7 2 4v15c4-.4 7-.2 10 1.5 3-1.7 6-1.9 10-1.5V4c-4-.3-7 0-10 2Zm0 0v14.5"/>',
   chart:'<path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/>',
-  quote:'<path fill="currentColor" stroke="none" d="M2 10.1C2 5.8 4.3 3.6 8.9 3L10 6C7 6.5 6.2 7.8 6.2 10H10v9H2Zm12 0c0-4.3 2.3-6.5 6.9-7.1L22 6c-3 .5-3.8 1.8-3.8 4H22v9h-8Z"/>',
+
   github:'<path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.59.11.8-.25.8-.56v-2.17c-3.27.72-3.96-1.38-3.96-1.38-.54-1.35-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.19.09 1.81 1.22 1.81 1.22 1.06 1.82 2.78 1.29 3.45.99.11-.77.42-1.29.76-1.59-2.61-.3-5.35-1.31-5.35-5.81 0-1.29.46-2.33 1.21-3.16-.12-.3-.52-1.49.12-3.11 0 0 .99-.32 3.22 1.2a11.2 11.2 0 0 1 5.87 0c2.23-1.52 3.22-1.2 3.22-1.2.65 1.62.24 2.81.12 3.11.76.83 1.21 1.87 1.21 3.16 0 4.52-2.75 5.5-5.37 5.79.42.37.8 1.08.8 2.18v3.21c0 .31.21.68.81.56A11.6 11.6 0 0 0 12 .7Z"/>',
   globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
   file:'<path d="M5 2h9l5 5v15H5Zm9 0v6h5M9 12h6m-6 4h6"/>',
@@ -122,11 +129,12 @@ function showPaper(id){
     if(id===53) html+='<p>DreamerV3 is included as a general-control reference.</p>';
   }
   if(scores.length) html+='<h3>Reported scores · Figure 4-2</h3>'+scores.map(r=>`<div class="result-row"><b>${r.protocol.name} · ${r.protocol.metric} · ${r.display}${r.flag}</b><p>${esc(r.model)} · ${BENCHMARKS.classes[r.class]}. ${esc(r.note || BENCHMARKS.flags[r.flag] || '')}</p></div>`).join('');
+  html+='<div class="jump-links"><a href="#paper-'+id+'">'+icon("book")+' Paper Explorer</a><a href="#graph-'+id+'">'+icon("network")+' Related papers</a></div>';
   openDialog(html);
 }
 $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-$('[data-affiliations]').onclick=()=>openDialog($('#affiliations').innerHTML);
+
 document.addEventListener('click',e=>{
   const pick=e.target.closest('[data-ref]'), topicLink=e.target.closest('[data-topic]');
   if(pick)showPaper(Number(pick.dataset.ref));
@@ -142,7 +150,7 @@ document.addEventListener('click',e=>{
 const filters=['q','topic','year','venue','resource','sort','size'];
 const ui=Object.fromEntries(filters.map(key=>[key,document.getElementById(key)]));
 const normalize=s=>String(s).normalize('NFKD').replace(/\p{Mark}/gu,'').replace(/[‐‑‒–—]/g,'-').toLowerCase();
-const searchIndex = new Map(PAPERS.map(p=>[p.id,normalize([`[${p.id}]`,...Object.values(p),...results.filter(r=>r.ref===p.id).map(r=>r.model)].join(' '))]));
+const searchIndex = new Map(PAPERS.map(p=>[p.id,normalize([`[${p.id}]`,...Object.values(p),...PAPER_GRAPH.tags[p.id],...results.filter(r=>r.ref===p.id).map(r=>r.model)].join(' '))]));
 const catChoices=['',...Object.keys(categories)];
 const highlight=[69,25,173,16,17,26,175,86,138,238,161,170,45,24,197,85,68,20,174,164,49,163,176,18,185,203,204,35,237,212];
 const rank = id=>highlight.includes(id)?highlight.indexOf(id):highlight.length+id;
@@ -158,21 +166,26 @@ function topics(){
 options('venue','All venues'); options('year','All years'); topics();
 $('#categories').innerHTML=catChoices.map(c=>`<button data-category="${c}">${c||'All'}<span>${PAPERS.filter(p=>!c || p.category===c).length}</span></button>`).join('');
 all('[data-category]').forEach(el=>el.onclick=()=>{category=el.dataset.category;topics();update()});
-function reset(cat='',topic=''){
+function reset(cat='',topic='',search=''){
   $('#filters').reset();ui.sort.value='featured';
-  category=cat;topics();ui.topic.value=topic;update();
+  category=cat;topics();ui.topic.value=topic;ui.q.value=search;update();
 }
 function update(){
   page=1;
+  if(/^#paper-\d+$/.test(location.hash)&&ui.q.value!=='['+location.hash.split('-')[1]+']'&&document.readyState==='complete'){
+    history.replaceState(null,'','#papers');
+  }
   const query=normalize(ui.q.value.trim()).split(/\s+/).filter(Boolean);
   const resource=ui.resource.value;
   all('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
-  matches=PAPERS.filter(p=>{
+  const beforeYear=PAPERS.filter(p=>{
     if(category && category!==p.category)return false;
-    if(['topic','year','venue'].some(k=>ui[k].value && ui[k].value!==String(p[k])))return false;
+    if(['topic','venue'].some(k=>ui[k].value && ui[k].value!==String(p[k])))return false;
     if(resource==='table'?!methods.has(p.id):resource==='scores'?!results.some(r=>r.ref===p.id):resource&&!p[resource])return false;
     return query.every(part=>searchIndex.get(p.id).includes(part));
   });
+  matches=beforeYear.filter(p=>!ui.year.value||String(p.year)===ui.year.value);
+  document.dispatchEvent(new CustomEvent('library-change',{detail:beforeYear}));
   const sorts={
     featured:(a,b)=>rank(a.id)-rank(b.id),id:(a,b)=>a.id-b.id,
     title:(a,b)=>a.title.localeCompare(b.title),venue:(a,b)=>a.venue.localeCompare(b.venue),
@@ -193,7 +206,7 @@ function renderRows(){
     <span class="subtext paper-by">${esc(p.authors)}</span></td>
     <td><b>${esc(p.venue)}</b><span class="subtext">${p.year}</span></td>
     <td>${tag(p)}<span class="subtext">${esc(p.topic)}</span></td>
-    <td>${resources(p)}</td></tr>`).join('');
+    <td><div class="row-actions">${resources(p)}<a class="to-graph" href="#graph-${p.id}" aria-label="Related papers for reference ${p.id}" title="View related papers">${icon('network')}</a></div></td></tr>`).join('');
   let visible=[1,page-1,page,page+1,pages];
   if(page<4) visible.push(2,3,4);
   if(page>pages-3) visible.push(pages-3,pages-2,pages-1);
@@ -216,19 +229,3 @@ $('#papers-csv').onclick=()=>{
   downloadCSV('wam-ad-references.csv',[header,...matches.map(p=>header.map(k=>p[k]))]);
 };
 update();
-$('#copy').onclick=async()=>{
-  const target=$('#bibtex-code'), btn=$('#copy');
-  try{
-    await navigator.clipboard.writeText(target.textContent);
-    btn.innerHTML=icon('check')+'Copied';
-  } catch {
-    const selection=window.getSelection(),range=document.createRange();
-    range.selectNodeContents(target);selection.removeAllRanges();selection.addRange(range);
-    btn.innerHTML=document.execCommand('copy')?icon('check')+'Copied':'Select & copy';
-  }
-  setTimeout(()=>{btn.innerHTML=icon('copy')+'Copy BibTeX'},2300);
-};
-
-
-
-
