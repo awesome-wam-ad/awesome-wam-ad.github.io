@@ -165,7 +165,13 @@ function topics(){
 }
 options('venue','All venues'); options('year','All years'); topics();
 $('#categories').innerHTML=catChoices.map(c=>`<button data-category="${c}">${c||'All'}<span>${PAPERS.filter(p=>!c || p.category===c).length}</span></button>`).join('');
-all('[data-category]').forEach(el=>el.onclick=()=>{category=el.dataset.category;topics();update()});
+function setCategory(value){
+  const previous=ui.topic.value;
+  category=value;topics();
+  if([...ui.topic.options].some(o=>o.value===previous))ui.topic.value=previous;
+  update();
+}
+all('[data-category]').forEach(el=>el.onclick=()=>setCategory(el.dataset.category));
 function reset(cat='',topic='',search=''){
   $('#filters').reset();ui.sort.value='featured';
   category=cat;topics();ui.topic.value=topic;ui.q.value=search;update();
@@ -185,7 +191,6 @@ function update(){
     return query.every(part=>searchIndex.get(p.id).includes(part));
   });
   matches=beforeYear.filter(p=>!ui.year.value||String(p.year)===ui.year.value);
-  document.dispatchEvent(new CustomEvent('library-change',{detail:beforeYear}));
   const sorts={
     featured:(a,b)=>rank(a.id)-rank(b.id),id:(a,b)=>a.id-b.id,
     title:(a,b)=>a.title.localeCompare(b.title),venue:(a,b)=>a.venue.localeCompare(b.venue),
@@ -194,6 +199,8 @@ function update(){
   matches.sort(sorts[ui.sort.value]);
   $('#clear').hidden=!(category || filters.slice(0,5).some(k=>ui[k].value));
   renderRows();
+  // The chart includes other years. The graph follows every match across all pages.
+  document.dispatchEvent(new CustomEvent('library-change',{detail:{beforeYear,matches}}));
 }
 function renderRows(){
   const size=Number(ui.size.value),total=matches.length, pages=Math.ceil(total/size), offset=(page-1)*size;

@@ -6,7 +6,7 @@ Yong Wang, Yangyue Ren, Weixin Shen, Shuo Pei, Zian Wang, Guoshun Cai, Xintao Ya
 
 The University of Hong Kong · Beijing Institute of Technology · Tsinghua University · University of Glasgow
 
-[![Three possible trajectories for a single autonomous vehicle](static/images/social.png)](https://awesome-wam-ad.github.io/)
+[![A city street with a projected driving path and a LiDAR-style reconstruction](static/images/social.png)](https://awesome-wam-ad.github.io/)
 
 ## Explore the survey
 
@@ -17,7 +17,9 @@ The University of Hong Kong · Beijing Institute of Technology · Tsinghua Unive
 - [Paper graph](https://awesome-wam-ad.github.io/#graph) connects references by shared research interests. Search for a paper to explore its neighbors or switch to the full graph to see how research topics overlap.
 - [Paper Explorer](https://awesome-wam-ad.github.io/#papers) indexes 292 references, including supporting methods, datasets, industry sources and earlier foundational work. Choose a bar in the publication year chart or filter by category, topic, venue or resource. CSV export includes all matches across pages.
 
-For example, open [Drive-JEPA](https://awesome-wam-ad.github.io/#paper-69) in the library or [explore its connections](https://awesome-wam-ad.github.io/#graph-69) to other studies.
+The Paper Explorer and graph share category, topic and publication year filters. The graph also follows the library’s search, venue and resource filters. It shows every matching paper across all result pages and keeps a link only if both papers match. A paper can appear on its own when all its neighbors fall outside the selection. The search box in the graph locates an individual paper within the current results.
+
+For example, open [world action models published in 2025](https://awesome-wam-ad.github.io/#graph?category=World+action+models&year=2025) or compare the [four dataset papers from 2023](https://awesome-wam-ad.github.io/#graph?category=Evaluation&topic=Datasets&year=2023). Use **View graph** in the library to open the entire selection. You can share the link for a selection made with the dropdowns or category buttons. Free-text searches stay in the current tab.
 
 ## How to read the data
 
@@ -43,7 +45,7 @@ The [figure list](static/data/figures.js) refers to individual images. Keep the 
 
 The site adapts [Eliahu Horwitz’s Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template), derived from [Nerfies](https://nerfies.github.io/). The design, navigation, taxonomy, charts and library were customized for this survey. Website design and template adaptations are distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-The [vector cover](static/images/trajectories.svg) illustrates three possible paths from the same starting position. The visualizations use the survey’s data. Additional design references include [World Models Across the Embodied Loop](https://lzrbit.github.io/wm-eai/), the [VLA survey](https://vla-survey.github.io/) and [Connected Papers](https://www.connectedpapers.com/).
+The [cover illustration](static/images/world-model.webp) was generated with AI to show how a driving system might represent a city street, track other road users and project a future path. It is a conceptual illustration. The benchmark charts use the survey’s data. Additional design references include [World Models Across the Embodied Loop](https://lzrbit.github.io/wm-eai/), the [VLA survey](https://vla-survey.github.io/) and [Connected Papers](https://www.connectedpapers.com/).
 
 Institutional marks identify the authors’ affiliations. Sources include [HKU](https://www.hku.hk/), [BIT](https://www.bit.edu.cn/), [Tsinghua University](https://www.tsinghua.edu.cn/en/) via the [WM-EAI logo asset](https://lzrbit.github.io/wm-eai/assets/img/logos/tsinghua.svg), and the [University of Glasgow brand toolkit](https://www.gla.ac.uk/myglasgow/staff/brandtoolkit/logo/downloads/). Institutional marks and third-party materials belong to their respective owners. Inter is bundled under the [SIL Open Font License](static/fonts/OFL.txt).
 

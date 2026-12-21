@@ -149,6 +149,6 @@
     ui.year.value=ui.year.value===y?'':y;update();
     chart.querySelector('[data-pub="'+y+'"]').focus({preventScroll:true});
   };
-  document.addEventListener('library-change',e=>distribution(e.detail));
+  document.addEventListener('library-change',e=>distribution(e.detail.beforeYear));
   distribution(PAPERS);
 })();
