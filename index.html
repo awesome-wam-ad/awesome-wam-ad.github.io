@@ -37,16 +37,18 @@
   <link rel="stylesheet" href="static/css/chart.css?v=2">
   <link rel="stylesheet" href="static/css/research.css?v=3">
   <link rel="stylesheet" href="static/css/graph.css?v=3">
+  <link rel="stylesheet" href="static/css/evolution.css">
   <script defer src="static/data/figures.js"></script>
   <script defer src="static/data/timeline.js"></script>
   <script defer src="static/data/graph.js"></script>
   <script defer src="static/data/benchmarks.js"></script>
   <script defer src="static/data/papers.js"></script>
-  <script defer src="static/js/index.js?v=3"></script>
+  <script defer src="static/js/index.js?v=4"></script>
   <script defer src="static/js/chart.js"></script>
-  <script defer src="static/js/research.js?v=3"></script>
+  <script defer src="static/js/research.js?v=4"></script>
   <script defer src="static/js/layout.js"></script>
-  <script defer src="static/js/graph.js?v=3"></script>
+  <script defer src="static/js/evolution.js"></script>
+  <script defer src="static/js/graph.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -121,15 +123,18 @@
         <div class="eyebrow">Timeline · 2016–2026</div>
         <div class="heading">
           <h2 id="time-title">A decade of driving world models</h2>
-          <button class="btn small" data-figure="3-2"><i data-icon="expand"></i>Figure 3-2</button>
+          <div class="timeline-actions">
+            <button class="btn small primary" id="timeline-play"><i data-icon="play"></i>Play graph</button>
+            <button class="btn small" data-figure="3-2"><i data-icon="expand"></i>Figure 3-2</button>
+          </div>
         </div>
-        <p class="lead">Trace 54 milestones from early road video prediction to models that generate actions and future scenes together. Choose a year to explore its papers.</p>
+        <p class="lead">Explore 54 milestones from road video prediction to joint generation of actions and scenes. Play the graph to see how papers and their connections accumulate from 2016 to 2026.</p>
         <div class="year-scroll"><div class="year-rail" role="group" aria-label="Milestone year"></div></div>
         <div class="milestone-body">
           <div class="year-context" aria-live="polite"></div>
           <div id="milestones"></div>
         </div>
-        <p class="fine">The timeline uses first public releases. The Paper Explorer uses the year of the cited version. The selection follows Figure 3-2, with CARLA and P3 added for context in 2017 and 2020.</p>
+        <p class="fine">Milestones use first public releases. The Paper Explorer lists the year of the cited version. The selection follows Figure 3-2, with CARLA and P3 added for context in 2017 and 2020.</p>
       </div>
     </section>
     <section class="block" id="taxonomy" aria-labelledby="tax-title">
@@ -158,7 +163,10 @@
     <section class="block" id="graph" aria-labelledby="graph-title">
       <div class="wrap">
         <div class="eyebrow">Paper graph</div>
-        <h2 id="graph-title">Which papers share a research focus?</h2>
+        <div class="heading">
+          <h2 id="graph-title">Which papers share a research focus?</h2>
+          <button class="btn small primary" id="evo-start"><i data-icon="play"></i>Play 2016–2026</button>
+        </div>
         <p class="lead">Each dot is a paper. Lines show shared research interests. Filter here or in the <a href="#papers">Paper Explorer</a> to update both views.</p>
         <div class="network">
           <div class="net-filters" role="group" aria-label="Filters shared with Paper Explorer">
@@ -171,8 +179,25 @@
             <select id="net-year" aria-label="Graph publication year"></select>
           </div>
           <div class="net-applied" hidden></div>
+          <div id="evolution" hidden role="group" aria-label="Paper graph timeline">
+            <div class="evo-transport">
+              <button id="evo-prev" aria-label="Previous graph year" title="Previous year"><i data-icon="prev"></i></button>
+              <button id="evo-toggle" aria-label="Play timeline"><i data-icon="play"></i></button>
+              <button id="evo-next" aria-label="Next graph year" title="Next year"><i data-icon="next"></i></button>
+            </div>
+            <div class="evo-current"><span>Through</span><strong id="evo-current">2016</strong></div>
+            <div class="evo-track">
+              <input id="evo-year" aria-label="Show papers through year" type="range" min="2016" max="2026" step="1" value="2016">
+              <div id="evo-ticks"></div>
+            </div>
+            <select id="evo-speed" aria-label="Playback speed" title="Playback speed">
+              <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+            </select>
+            <button id="evo-exit" aria-label="Exit timeline and restore year filter" title="Exit timeline"><i data-icon="close"></i></button>
+          </div>
           <div class="net-tools">
             <div class="net-count"><span id="net-count" role="status"></span><button id="net-clear" hidden>Clear filters</button></div>
+            <div id="evo-delta" hidden><span><b id="evo-topic-count"></b> topics</span><span><b id="evo-new-papers"></b> papers</span><span><b id="evo-new-links"></b> links</span><span>in <b id="evo-delta-year"></b></span></div>
             <div class="net-mode" role="group" aria-label="Graph view">
               <button data-scope="near" aria-pressed="true">Related papers</button><button data-scope="all" aria-pressed="false">All 292</button>
             </div>
@@ -183,6 +208,7 @@
               <button id="net-fit" aria-label="Fit graph" title="Fit graph"><i data-icon="fit"></i></button>
             </div>
           </div>
+          <div id="evo-highlight"></div>
           <div class="net-area">
             <div class="net-pane">
               <div class="net-window">
@@ -195,6 +221,7 @@
             <aside class="net-detail" aria-live="polite"></aside>
           </div>
         </div>
+        <p class="fine" id="evo-note" hidden>Rings mark papers added this year. A link appears when both papers are present and indicates shared research interests. Playback uses the first public release for the 54 milestones and the cited year for other references. Six earlier works provide context in 2016. Counts describe this survey’s coverage.</p>
         <p class="fine" id="graph-help">Select a dot to inspect a paper, or drag to move the graph. Larger dots highlight the selected paper and its direct connections. A dot stands alone when its neighbors fall outside the filters.</p>
         <details class="net-explainer"><summary>How are papers connected?</summary><p>The graph uses topics drawn from paper titles and the survey. It favors papers with several shared topics, especially specific ones such as occupancy forecasting. It also considers the survey categories and shared title terms. Lines indicate shared interests and carry no implication of citation. Each paper has three to six direct neighbors in the full collection. Filters retain a connection only when both papers match. The related view shows the selected paper, its neighbors and their neighbors within the current results.</p></details>
       </div>
@@ -204,6 +231,7 @@
         <div class="eyebrow">Survey library</div>
         <div class="heading"><h2 id="paper-title">Paper Explorer <span class="count">292</span></h2><button class="btn small" id="papers-csv"><i data-icon="download"></i>Export CSV</button></div>
         <p class="lead">Filter the library and graph together. Select a year to narrow the results, a title for details or the graph preview to explore all matches.</p>
+        <div id="library-time" hidden><a href="#evolution"><i data-icon="time"></i><span></span></a><button>Exit timeline</button></div>
         <div class="library-insights">
           <div id="year-histogram" aria-label="References by publication year"></div>
           <a class="net-preview" href="#graph">

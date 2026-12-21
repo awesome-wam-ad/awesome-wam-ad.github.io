@@ -12,6 +12,7 @@ The University of Hong Kong · Beijing Institute of Technology · Tsinghua Unive
 
 - The [figure gallery](https://awesome-wam-ad.github.io/#figures) presents six diagrams from the survey. Select a figure to enlarge it, then use the arrow keys to move between diagrams.
 - [Timeline](https://awesome-wam-ad.github.io/#timeline) follows 54 milestones from 2016 to 2026. Each milestone links to a paper record. Dates follow first public releases, so a date can precede the publication year in the library. The selection includes the 52 entries in Figure 3-2, plus CARLA in 2017 and P3 in 2020.
+- [Graph playback](https://awesome-wam-ad.github.io/#evolution?through=2016) shows the survey literature accumulating year by year. Press Play, step through the dates, or drag the slider to a year of interest. Selecting a topic highlights its papers. Choose a paper to inspect its connections.
 - [Taxonomy](https://awesome-wam-ad.github.io/#taxonomy) explains when a forecast influences the driving decision. It covers world model-assisted learning, cascaded prediction and planning, and joint world–action generation.
 - The [benchmark charts](https://awesome-wam-ad.github.io/#benchmarks) present 60 reported results from 37 methods across six protocols as of 19 December 2026. Choose a protocol, select a model to inspect its source or download the full score table.
 - [Paper graph](https://awesome-wam-ad.github.io/#graph) connects references by shared research interests. Search for a paper to explore its neighbors or switch to the full graph to see how research topics overlap.
@@ -22,6 +23,10 @@ The Paper Explorer and graph share category, topic and publication year filters.
 For example, open [world action models published in 2025](https://awesome-wam-ad.github.io/#graph?category=World+action+models&year=2025) or compare the [four dataset papers from 2023](https://awesome-wam-ad.github.io/#graph?category=Evaluation&topic=Datasets&year=2023). Use **View graph** in the library to open the entire selection. You can share the link for a selection made with the dropdowns or category buttons. Free-text searches stay in the current tab.
 
 ## How to read the data
+
+Playback starts with six earlier references and two papers from 2016. Each new paper appears in its milestone year if it has one, otherwise in the publication year of the cited edition. A link appears as soon as both papers are present. Rings indicate new papers. The topic panel shows the four topics with the most additions that year, with cumulative totals and annual changes. Counts reflect coverage in this survey.
+
+For example, compare the [2023 graph](https://awesome-wam-ad.github.io/#evolution?through=2023) with the [2026 graph](https://awesome-wam-ad.github.io/#evolution?through=2026), or [follow world action models from 2023](https://awesome-wam-ad.github.io/#evolution?through=2023&category=World+action+models). The table, graph and CSV export share the same cumulative selection. Exit playback to restore the previous publication-year filter. Shared playback links open paused.
 
 The three classes describe how a model uses prediction. The reference index assigns one primary browsing topic to each entry. A method can serve several purposes in practice. The research focus spans 2016–2026, with earlier citations for context.
 

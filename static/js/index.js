@@ -3,6 +3,9 @@ const $ = sel => document.querySelector(sel);
 const all = sel => [...document.querySelectorAll(sel)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const icons = {
+  play:'<path d="M6 4.8Q6 3 7.7 4L20 11.2Q21.3 12 20 12.8L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"/>',
+  pause:'<path d="M8.5 5v14M15.5 5v14" stroke-width="4"/>',
+  replay:'<path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/>',
   network:'<g><circle cx="6" cy="6" r="3.3"/><circle cx="18" cy="9" r="3.3"/><circle cx="9" cy="19" r="3.3"/><path d="m9 6.5 5.8 1.6m1 3.6-4.7 5M6.7 9.5l1.6 6"/></g>',
   time:'<path d="M2 12h4m4 0h4m4 0h4M8 9V4m8 11v5"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/>',
   expand:'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',
@@ -67,6 +70,9 @@ window.addEventListener('load',activeSection);
 window.addEventListener('resize',activeSection);
 
 const reference = n=>PAPERS[n-1];
+const milestoneById=new Map(MILESTONES.map(m=>[m.id,m]));
+const releaseYear=p=>milestoneById.get(p.id)?.year??p.year;
+let through=0;
 const methods = new Map(BENCHMARKS.methods.map(m=>[m.ref,m]));
 const results = BENCHMARKS.protocols.flatMap(p=>p.results.map(r=>({...r,protocol:p})));
 const taxonomy = {
@@ -173,10 +179,12 @@ function setCategory(value){
 }
 all('[data-category]').forEach(el=>el.onclick=()=>setCategory(el.dataset.category));
 function reset(cat='',topic='',search=''){
+  if(through&&(cat||topic||search))evolution.leave();
   $('#filters').reset();ui.sort.value='featured';
   category=cat;topics();ui.topic.value=topic;ui.q.value=search;update();
 }
 function update(){
+  if(through&&ui.year.value)evolution.leave();
   page=1;
   if(/^#paper-\d+$/.test(location.hash)&&ui.q.value!=='['+location.hash.split('-')[1]+']'&&document.readyState==='complete'){
     history.replaceState(null,'','#papers');
@@ -190,7 +198,7 @@ function update(){
     if(resource==='table'?!methods.has(p.id):resource==='scores'?!results.some(r=>r.ref===p.id):resource&&!p[resource])return false;
     return query.every(part=>searchIndex.get(p.id).includes(part));
   });
-  matches=beforeYear.filter(p=>!ui.year.value||String(p.year)===ui.year.value);
+  matches=beforeYear.filter(p=>through?releaseYear(p)<=through:!ui.year.value||String(p.year)===ui.year.value);
   const sorts={
     featured:(a,b)=>rank(a.id)-rank(b.id),id:(a,b)=>a.id-b.id,
     title:(a,b)=>a.title.localeCompare(b.title),venue:(a,b)=>a.venue.localeCompare(b.venue),
