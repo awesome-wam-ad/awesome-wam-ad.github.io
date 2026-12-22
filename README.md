@@ -38,19 +38,7 @@ The overview uses the original [Bench2Drive paper](https://proceedings.neurips.c
 
 The [reference data](static/data/papers.js) follows the survey’s numbering. DOI links refer to the cited edition where available. Identifiers beginning with `10.48550/arXiv` are for preprints. Version-specific arXiv URLs preserve the title of the cited version where it changed. In particular, [113] uses the author list and title from [AD-L-JEPA v1](https://arxiv.org/abs/2501.04969v1). Public repositories may contain documentation or evaluation scripts only. Links and availability can change.
 
-## Maintain the site
 
-Open `index.html` directly or serve this directory with `python -m http.server 8000`. No build step, third-party scripts or API credentials are needed. GitHub Pages serves the root of the `main` branch.
-
-Keep numbered records in ascending order and preserve IDs when updating links. Reference IDs connect entries to the [timeline](static/data/timeline.js), graph, taxonomy and benchmark panels. In the graph data, tags use reference IDs, each edge lists two IDs and a weight, and the layout stores one pair of coordinates per entry in reference order. Check the graph, year selectors, source dialogs, filters and downloads after editing.
-
-The [figure list](static/data/figures.js) refers to individual images. Keep the manuscript PDF outside the public repository.
-
-## Credits
-
-The site adapts [Eliahu Horwitz’s Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template), derived from [Nerfies](https://nerfies.github.io/). The design, navigation, taxonomy, charts and library were customized for this survey. Website design and template adaptations are distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-
-The [cover illustration](static/images/world-model.webp) was generated with AI to show how a driving system might represent a city street, track other road users and project a future path. It is a conceptual illustration. The benchmark charts use the survey’s data. Additional design references include [World Models Across the Embodied Loop](https://lzrbit.github.io/wm-eai/), the [VLA survey](https://vla-survey.github.io/) and [Connected Papers](https://www.connectedpapers.com/).
 
 Institutional marks identify the authors’ affiliations. Sources include [HKU](https://www.hku.hk/), [BIT](https://www.bit.edu.cn/), [Tsinghua University](https://www.tsinghua.edu.cn/en/) via the [WM-EAI logo asset](https://lzrbit.github.io/wm-eai/assets/img/logos/tsinghua.svg), and the [University of Glasgow brand toolkit](https://www.gla.ac.uk/myglasgow/staff/brandtoolkit/logo/downloads/). Institutional marks and third-party materials belong to their respective owners. Inter is bundled under the [SIL Open Font License](static/fonts/OFL.txt).
 
