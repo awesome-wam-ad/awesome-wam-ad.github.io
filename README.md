@@ -38,6 +38,3 @@ The overview uses the original [Bench2Drive paper](https://proceedings.neurips.c
 
 The [reference data](static/data/papers.js) follows the survey’s numbering. DOI links refer to the cited edition where available. 
 
-
-Institutional marks identify the authors’ affiliations. Sources include [HKU](https://www.hku.hk/), [BIT](https://www.bit.edu.cn/), [Tsinghua University](https://www.tsinghua.edu.cn/en/) via the [WM-EAI logo asset](https://lzrbit.github.io/wm-eai/assets/img/logos/tsinghua.svg), and the [University of Glasgow brand toolkit](https://www.gla.ac.uk/myglasgow/staff/brandtoolkit/logo/downloads/). Institutional marks and third-party materials belong to their respective owners. Inter is bundled under the [SIL Open Font License](static/fonts/OFL.txt).
-
