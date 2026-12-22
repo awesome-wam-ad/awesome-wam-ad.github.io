@@ -36,8 +36,7 @@ The data in [benchmarks.js](static/data/benchmarks.js) comes from the survey’s
 
 The overview uses the original [Bench2Drive paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/017761f94a1cd66d01c041aff85492c4-Abstract-Datasets_and_Benchmarks_Track.html). The [maintainers’ updated evaluation](https://github.com/Thinklab-SJTU/Bench2DriveZoo) gives revised Driving Scores for both models.
 
-The [reference data](static/data/papers.js) follows the survey’s numbering. DOI links refer to the cited edition where available. Identifiers beginning with `10.48550/arXiv` are for preprints. Version-specific arXiv URLs preserve the title of the cited version where it changed. In particular, [113] uses the author list and title from [AD-L-JEPA v1](https://arxiv.org/abs/2501.04969v1). Public repositories may contain documentation or evaluation scripts only. Links and availability can change.
-
+The [reference data](static/data/papers.js) follows the survey’s numbering. DOI links refer to the cited edition where available. 
 
 
 Institutional marks identify the authors’ affiliations. Sources include [HKU](https://www.hku.hk/), [BIT](https://www.bit.edu.cn/), [Tsinghua University](https://www.tsinghua.edu.cn/en/) via the [WM-EAI logo asset](https://lzrbit.github.io/wm-eai/assets/img/logos/tsinghua.svg), and the [University of Glasgow brand toolkit](https://www.gla.ac.uk/myglasgow/staff/brandtoolkit/logo/downloads/). Institutional marks and third-party materials belong to their respective owners. Inter is bundled under the [SIL Open Font License](static/fonts/OFL.txt).
