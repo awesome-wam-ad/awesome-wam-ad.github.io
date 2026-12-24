@@ -11,23 +11,7 @@
 
 [![The University of Hong Kong (1, 3), Beijing Institute of Technology (2, 6), Tsinghua University (5) and University of Glasgow (4)](static/images/universities.png)](https://awesome-wam-ad.github.io/#overview)
 
-<details>
-<summary>Author affiliations</summary>
 
-1. **Yong Wang, Zian Wang, Guoshun Cai, and Chen Sun**<br>
-   Department of Data and Systems Engineering, The University of Hong Kong, Pok Fu Lam, Hong Kong, China.
-2. **Yangyue Ren, Weixin Shen, Shuo Pei, and Huachun Tan**<br>
-   Energy and Transportation Domain, Beijing Institute of Technology, Zhuhai 519085, China.
-3. **Xintao Yan**<br>
-   Department of Civil Engineering, The University of Hong Kong, Hong Kong, China.
-4. **Dezong Zhao**<br>
-   James Watt School of Engineering, University of Glasgow, Glasgow G12 8QQ, U.K.
-5. **Lei He**<br>
-   School of Vehicle and Mobility, Tsinghua University, Beijing 100084, China.
-6. **Hongwen He**<br>
-   School of Mechanical Engineering, Beijing Institute of Technology, Beijing 100081, China.
-
-</details>
 
 [![A city street with a projected driving path and a LiDAR-style reconstruction](static/images/social.png)](https://awesome-wam-ad.github.io/)
 
