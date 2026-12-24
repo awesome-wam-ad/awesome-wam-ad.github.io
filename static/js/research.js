@@ -81,10 +81,13 @@ const surveyTimeline=(() => {
     return `<button data-year="${2016+i}" style="--tone:${kinds[m.kind][1]}" aria-controls="milestones" aria-label="${2016+i}, ${esc(m.name)} and other milestones">
       <span>${2016+i}</span><i></i><b>${esc(shortLabel(m))}</b></button>`;
   }).join('');
+  rail.insertAdjacentHTML('beforeend',`<span class="timeline-car" aria-hidden="true">${car}</span>`);
   let year=2023;
   const yearButtons=all('.year-rail button');
   function displayYear(next,focus=false) {
     year=next;
+    rail.style.setProperty('--journey',((year-2016+.5)*100/11)+'%');
+    rail.style.setProperty('--distance',(year-2016)*10+'%');
     const rows=MILESTONES.filter(m=>m.year===year),[id,title,summary]=features[year-2016];
     const selected=yearButtons[year-2016];
     yearButtons.forEach(b=>{b.setAttribute('aria-pressed',String(b===selected));b.tabIndex=b===selected?0:-1});

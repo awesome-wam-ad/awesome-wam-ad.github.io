@@ -2,6 +2,14 @@
 const $ = sel => document.querySelector(sel);
 const all = sel => [...document.querySelectorAll(sel)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const car=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 28" class="map-car" aria-hidden="true">
+    <rect x="5" y="1" width="9" height="26" rx="2" fill="#18294a"/><rect x="35" y="1" width="9" height="26" rx="2" fill="#18294a"/>
+    <path d="M7 2H37Q49 2 50 10V18Q49 26 37 26H7Q2 25 2 21V7Q2 3 7 2Z" stroke="#fff" stroke-width="2" fill="currentColor"/>
+    <path d="M29 5L37 4Q43 14 37 24L29 23Q34 14 29 5M11 6L18 5Q16 14 18 23L11 22Z" fill="#122a4b"/>
+    <path d="M17 4H30L27 7H19ZM17 24H30L27 21H19Z" fill="#b3e0fd"/>
+    <path d="M4 7V11M4 17V21" stroke="#ff816b" stroke-width="3"/><path d="M45 6L47 10M47 18L45 22" stroke="#fff" stroke-width="2.4"/>
+    <rect x="20" y="8" width="9" height="12" rx="3" fill="#fff" opacity=".26"/>
+  </svg>`;
 const icons = {
   play:'<path d="M6 4.8Q6 3 7.7 4L20 11.2Q21.3 12 20 12.8L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"/>',
   pause:'<path d="M8.5 5v14M15.5 5v14" stroke-width="4"/>',
@@ -126,7 +134,7 @@ function showPaper(id){
   const scores=results.filter(r=>r.ref===id);
   let html=`<div class="micro">Reference [${p.id}]${p.model?' · '+esc(p.model):''}</div>
     <h2 id="dialog-title">${esc(p.title)}</h2><p>${esc(p.authors)}</p>
-    <div class="detail-meta"><b>${esc(p.venue)} · ${p.year}</b>${tag(p)} ${esc(p.topic)}</div>
+    <div class="detail-meta"><b>${esc(sourceLabel(p))} · ${p.year}</b>${tag(p)} ${esc(p.topic)}</div>
     ${p.doi?`<a class="open-link" href="${esc(identifier(p))}" target="_blank" rel="noopener">${arxivDOI(p)?'Preprint DOI':'DOI'} · ${esc(p.doi)}</a>`:''}
     ${resources(p,true)}`;
   if(m){
@@ -135,7 +143,7 @@ function showPaper(id){
     if(id===53) html+='<p>DreamerV3 is included as a general-control reference.</p>';
   }
   if(scores.length) html+='<h3>Reported scores · Figure 4-2</h3>'+scores.map(r=>`<div class="result-row"><b>${r.protocol.name} · ${r.protocol.metric} · ${r.display}${r.flag}</b><p>${esc(r.model)} · ${BENCHMARKS.classes[r.class]}. ${esc(r.note || BENCHMARKS.flags[r.flag] || '')}</p></div>`).join('');
-  html+='<div class="jump-links"><a href="#paper-'+id+'">'+icon("book")+' Paper Explorer</a><a href="#graph-'+id+'">'+icon("network")+' Related papers</a></div>';
+  html+='<div class="jump-links"><a href="#paper-'+id+'">'+icon("book")+' Paper Explorer</a><a href="#map-'+id+'">'+icon("route")+' Locate on map</a><a href="#graph-'+id+'">'+icon("network")+' Related papers</a></div>';
   openDialog(html);
 }
 $('.close').onclick=()=>dialog.close();
@@ -153,10 +161,22 @@ document.addEventListener('click',e=>{
 });
 
 
-const filters=['q','topic','year','venue','resource','sort','size'];
+const namedFilters=['topic','year',...sourceKeys,'resource'];
+const filters=['q',...namedFilters,'sort','size'];
 const ui=Object.fromEntries(filters.map(key=>[key,document.getElementById(key)]));
 const normalize=s=>String(s).normalize('NFKD').replace(/\p{Mark}/gu,'').replace(/[‐‑‒–—]/g,'-').toLowerCase();
 const searchIndex = new Map(PAPERS.map(p=>[p.id,normalize([`[${p.id}]`,...Object.values(p),...PAPER_GRAPH.tags[p.id],...results.filter(r=>r.ref===p.id).map(r=>r.model)].join(' '))]));
+const compact=s=>normalize(s).replace(/[^a-z0-9]/g,'');
+const aliases=new Map(PAPERS.map(p=>[p.id,[p.model||'',p.title.split(':')[0],milestoneById.get(p.id)?.name||''].filter(Boolean).map(compact)]));
+function paperSearch(input){
+  const tokens=normalize(input.trim()).split(/\s+/).filter(Boolean);
+  return p=>tokens.every(t=>{
+    if(/^(?:#\d+|\[\d+\])$/.test(t))return Number(t.replace(/\D/g,''))===p.id;
+    if(searchIndex.get(p.id).includes(t))return true;
+    const token=compact(t);
+    return token.length>=3&&aliases.get(p.id).some(s=>s.includes(token));
+  });
+}
 const catChoices=['',...Object.keys(categories)];
 const highlight=[69,25,173,16,17,26,175,86,138,238,161,170,45,24,197,85,68,20,174,164,49,163,176,18,185,203,204,35,237,212];
 const rank = id=>highlight.includes(id)?highlight.indexOf(id):highlight.length+id;
@@ -169,7 +189,44 @@ function options(key,label,rows=PAPERS){
 function topics(){
   options('topic','All topics',PAPERS.filter(p=>!category||p.category===category));
 }
-options('venue','All venues'); options('year','All years'); topics();
+const sourceGroups=[...new Set(PAPERS.map(p=>p.publisher))].sort((a,b)=>venueGroups.findIndex(row=>row[0]===a)-venueGroups.findIndex(row=>row[0]===b));
+function filterOptions(key,title,values,labels={}){
+  ui[key].innerHTML=`<option value="">${title}</option>`+values.map(v=>
+    `<option value="${esc(v)}">${esc(labels[v]||v)} (${PAPERS.filter(p=>p[key]===v).length})</option>`).join('');
+}
+filterOptions('publisher','All sources',sourceGroups);
+filterOptions('type','All types',Object.keys(publicationTypes),publicationTypes);
+filterOptions('venue','All venues',[...venueInfo.keys()].sort((a,b)=>a.localeCompare(b)));
+options('year','All years');topics();
+function constrainVenues(){
+  let pool=PAPERS.filter(p=>!ui.publisher.value||p.publisher===ui.publisher.value);
+  for(const key of ['type','venue']){
+    const possible=new Set(pool.map(p=>p[key]));
+    if(!possible.has(ui[key].value))ui[key].value='';
+    for(const opt of ui[key].options){
+      opt.hidden=opt.disabled=!!opt.value&&!possible.has(opt.value);
+      if(key==='type'&&opt.value){
+        const label=publicationTypes[opt.value]+' ('+pool.filter(p=>p.type===opt.value).length+')';
+        if(opt.textContent!==label)opt.textContent=label;
+      }
+    }
+    if(ui[key].value)pool=pool.filter(p=>p[key]===ui[key].value);
+  }
+}
+function namedParams(){
+  const params=new URLSearchParams();
+  if(category)params.set('category',category);
+  for(const k of namedFilters)if(ui[k].value)params.set(k,ui[k].value);
+  return params;
+}
+function restoreFields(params){
+  category=catChoices.includes(params.get('category'))?params.get('category'):'';
+  topics();ui.q.value='';
+  for(const k of namedFilters){
+    const candidate=params.get(k);
+    ui[k].value=[...ui[k].options].some(o=>o.value===candidate)?candidate:'';
+  }
+}
 $('#categories').innerHTML=catChoices.map(c=>`<button data-category="${c}">${c||'All'}<span>${PAPERS.filter(p=>!c || p.category===c).length}</span></button>`).join('');
 function setCategory(value){
   const previous=ui.topic.value;
@@ -189,15 +246,16 @@ function update(){
   if(/^#paper-\d+$/.test(location.hash)&&ui.q.value!=='['+location.hash.split('-')[1]+']'&&document.readyState==='complete'){
     history.replaceState(null,'','#papers');
   }
-  const query=normalize(ui.q.value.trim()).split(/\s+/).filter(Boolean);
+  constrainVenues();
+  const query=paperSearch(ui.q.value);
   const resource=ui.resource.value;
   all('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
-  const beforeYear=PAPERS.filter(p=>{
-    if(category && category!==p.category)return false;
-    if(['topic','venue'].some(k=>ui[k].value && ui[k].value!==String(p[k])))return false;
+  const pool=PAPERS.filter(p=>{
+    if(sourceKeys.some(k=>ui[k].value&&ui[k].value!==p[k]))return false;
     if(resource==='table'?!methods.has(p.id):resource==='scores'?!results.some(r=>r.ref===p.id):resource&&!p[resource])return false;
-    return query.every(part=>searchIndex.get(p.id).includes(part));
+    return query(p);
   });
+  const beforeYear=pool.filter(p=>(!category||category===p.category)&&(!ui.topic.value||ui.topic.value===p.topic));
   matches=beforeYear.filter(p=>through?releaseYear(p)<=through:!ui.year.value||String(p.year)===ui.year.value);
   const sorts={
     featured:(a,b)=>rank(a.id)-rank(b.id),id:(a,b)=>a.id-b.id,
@@ -205,10 +263,10 @@ function update(){
     new:(a,b)=>b.year-a.year,old:(a,b)=>a.year-b.year
   };
   matches.sort(sorts[ui.sort.value]);
-  $('#clear').hidden=!(category || filters.slice(0,5).some(k=>ui[k].value));
+  $('#clear').hidden=!(category||ui.q.value||namedFilters.some(k=>ui[k].value));
   renderRows();
   // The chart includes other years. The graph follows every match across all pages.
-  document.dispatchEvent(new CustomEvent('library-change',{detail:{beforeYear,matches}}));
+  document.dispatchEvent(new CustomEvent('library-change',{detail:{beforeYear,matches,pool}}));
 }
 function renderRows(){
   const size=Number(ui.size.value),total=matches.length, pages=Math.ceil(total/size), offset=(page-1)*size;
@@ -219,7 +277,7 @@ function renderRows(){
   $('#library tbody').innerHTML=matches.slice(offset,offset+size).map(p=>`<tr>
     <td><button class="paper-name" data-ref="${p.id}"><span class="idx">[${p.id}]</span>${esc(p.title)}</button>
     <span class="subtext paper-by">${esc(p.authors)}</span></td>
-    <td><b>${esc(p.venue)}</b><span class="subtext">${p.year}</span></td>
+    <td><b>${esc(p.venue)}</b><span class="subtext">${p.year} · ${esc(p.type==='Web'?'Online':p.type)}</span></td>
     <td>${tag(p)}<span class="subtext">${esc(p.topic)}</span></td>
     <td><div class="row-actions">${resources(p)}<a class="to-graph" href="#graph-${p.id}" aria-label="Related papers for reference ${p.id}" title="View related papers">${icon('network')}</a></div></td></tr>`).join('');
   let visible=[1,page-1,page,page+1,pages];
@@ -240,7 +298,7 @@ $('#filters').onsubmit=e=>e.preventDefault();
 filters.forEach(k=>ui[k].addEventListener(k==='q'?'input':'change',update));
 $('#clear').onclick=$('#empty button').onclick=()=>reset();
 $('#papers-csv').onclick=()=>{
-  const header=['id','model','title','authors','venue','year','category','topic','doi','url','github','project'];
+  const header=['id','model','title','authors','venue','year','category','topic','doi','url','github','project','publisher','type'];
   downloadCSV('wam-ad-references.csv',[header,...matches.map(p=>header.map(k=>p[k]))]);
 };
 update();

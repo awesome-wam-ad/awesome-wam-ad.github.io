@@ -38,17 +38,20 @@
   <link rel="stylesheet" href="static/css/research.css?v=3">
   <link rel="stylesheet" href="static/css/graph.css?v=3">
   <link rel="stylesheet" href="static/css/evolution.css">
+  <link rel="stylesheet" href="static/css/map.css">
   <script defer src="static/data/figures.js"></script>
   <script defer src="static/data/timeline.js"></script>
   <script defer src="static/data/graph.js"></script>
   <script defer src="static/data/benchmarks.js"></script>
   <script defer src="static/data/papers.js"></script>
-  <script defer src="static/js/index.js?v=4"></script>
+  <script defer src="static/js/venues.js"></script>
+  <script defer src="static/js/index.js?v=5"></script>
   <script defer src="static/js/chart.js"></script>
-  <script defer src="static/js/research.js?v=4"></script>
+  <script defer src="static/js/research.js?v=5"></script>
   <script defer src="static/js/layout.js"></script>
-  <script defer src="static/js/evolution.js"></script>
-  <script defer src="static/js/graph.js?v=4"></script>
+  <script defer src="static/js/evolution.js?v=5"></script>
+  <script defer src="static/js/graph.js?v=5"></script>
+  <script defer src="static/js/map.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +59,7 @@
     <div class="wrap bar">
       <a class="brand" href="#overview"><img src="static/images/mark.svg" width="38" height="36" alt="">Awesome <b>WAM-AD</b></a>
       <nav id="nav" aria-label="Main navigation">
-        <a href="#overview" aria-current="location">Overview</a><a href="#timeline">Timeline</a><a href="#taxonomy">Taxonomy</a><a href="#benchmarks">Benchmarks</a><a href="#graph">Paper graph</a><a href="#papers">Paper Explorer</a>
+        <a href="#overview" aria-current="location">Overview</a><a href="#map">Paper map</a><a href="#timeline">Timeline</a><a href="#taxonomy">Taxonomy</a><a href="#benchmarks">Benchmarks</a><a href="#graph">Paper graph</a><a href="#papers">Paper Explorer</a>
       </nav>
       <a class="btn gh" href="https://github.com/awesome-wam-ad/awesome-wam-ad.github.io" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub<i data-icon="upright"></i></a>
       <button type="button" class="hamb" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button>
@@ -78,7 +81,7 @@
             <div class="hero-actions">
               <a class="btn primary" href="#papers"><i data-icon="book"></i>Explore papers<i data-icon="arrow"></i></a>
               <a class="btn" href="#timeline"><i data-icon="time"></i>Timeline</a>
-              <a class="btn" href="#graph"><i data-icon="network"></i>Paper graph</a>
+              <a class="btn" href="#map"><i data-icon="route"></i>Paper map</a>
             </div>
           </div>
         </div>
@@ -116,6 +119,46 @@
         </div>
         <div id="fig-tabs" role="group" aria-label="Choose a survey figure"></div>
         <figure id="plate"></figure>
+      </div>
+    </section>
+    <section class="block" id="map" aria-labelledby="map-title">
+      <div class="wrap">
+        <div class="eyebrow">Research routes</div>
+        <div class="heading">
+          <h2 id="map-title">Paper map</h2>
+          <a class="map-play" href="#evolution?through=2016"><i data-icon="play"></i>Play 2016–2026</a>
+        </div>
+        <p class="lead">Choose a research area, then a topic or year. Each stop shows its paper count. Dashed lines connect related stops.</p>
+        <div class="map-frame">
+          <div class="map-filterbar">
+            <label class="search"><i data-icon="search"></i><input id="map-q" type="search" autocomplete="off" placeholder="Title, author, model or #ID…" aria-label="Search papers on the map" aria-keyshortcuts="/"><kbd>/</kbd></label>
+            <select id="map-publisher" aria-label="Map publisher or source group"></select>
+            <select id="map-type" aria-label="Map publication type"></select>
+            <select id="map-venue" aria-label="Map venue"></select>
+            <button id="map-reset" title="Reset map and Explorer filters" aria-label="Reset map and Explorer filters"><i data-icon="replay"></i></button>
+          </div>
+          <div class="map-layout">
+            <div class="route-panel">
+              <div class="route-head">
+                <div role="group" aria-label="Group map stops by">
+                  <button data-lens="topics" aria-pressed="true"><i data-icon="route"></i>Topics</button>
+                  <button data-lens="years" aria-pressed="false"><i data-icon="time"></i>Years</button>
+                </div>
+                <div id="map-scope" aria-live="polite"></div>
+              </div>
+              <div id="routes" role="group" aria-label="Research lines and stops"></div>
+              <div class="map-key"><span></span><p id="map-hint">Point to a paper to see its route and connections.</p></div>
+            </div>
+            <div class="map-browser">
+              <div class="map-selection">
+                <div id="map-result-count" role="status"></div>
+                <div id="map-choice"></div>
+              </div>
+              <div id="map-results" tabindex="0" role="region" aria-label="Matching papers"></div>
+              <div class="map-out"><a id="map-list" href="#papers"><i data-icon="book"></i>Paper Explorer</a><a id="map-graph" href="#graph"><i data-icon="network"></i>Paper graph</a></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
     <section class="block tinted" id="timeline" aria-labelledby="time-title">
@@ -230,7 +273,7 @@
       <div class="wrap">
         <div class="eyebrow">Survey library</div>
         <div class="heading"><h2 id="paper-title">Paper Explorer <span class="count">292</span></h2><button class="btn small" id="papers-csv"><i data-icon="download"></i>Export CSV</button></div>
-        <p class="lead">Filter the library and graph together. Select a year to narrow the results, a title for details or the graph preview to explore all matches.</p>
+        <p class="lead">Filter the map, graph and library together. Select a year or combine a source group, publication type and venue.</p>
         <div id="library-time" hidden><a href="#evolution"><i data-icon="time"></i><span></span></a><button>Exit timeline</button></div>
         <div class="library-insights">
           <div id="year-histogram" aria-label="References by publication year"></div>
@@ -241,12 +284,15 @@
         </div>
         <div id="categories" role="group" aria-label="Filter by category"></div>
         <form id="filters" role="search">
-          <label class="search"><i data-icon="search"></i><input type="search" id="q" aria-label="Search references" placeholder="Search titles, models, authors, DOIs…" autocomplete="off"></label>
+          <label class="search"><i data-icon="search"></i><input type="search" id="q" aria-label="Search references" placeholder="Search titles, models, authors, DOIs or #ID…" autocomplete="off"></label>
           <select id="topic" aria-label="Topic"></select>
           <select id="year" aria-label="Year"></select>
+          <select id="publisher" aria-label="Publisher or source group"></select>
+          <select id="type" aria-label="Publication type"></select>
           <select id="venue" aria-label="Venue"></select>
           <select id="resource" aria-label="Resource availability"><option value="">All resources</option><option value="github">GitHub</option><option value="project">Project page</option><option value="doi">DOI</option><option value="table">Table IV methods</option><option value="scores">Charted methods</option></select>
         </form>
+        <div class="source-guide"><span>Source groups follow the cited edition. Conference papers include workshops.</span><a id="paper-map-link" href="#map"><i data-icon="route"></i> View on map</a></div>
         <div class="tools">
           <div><span id="summary" role="status"></span><button id="clear" hidden>Clear filters</button></div>
           <label>Sort by <select id="sort"><option value="featured">Survey highlights</option><option value="id">Reference number</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A–Z</option><option value="venue">Venue A–Z</option></select></label>

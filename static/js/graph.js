@@ -239,7 +239,12 @@
     if(through)evolution.inspect();
     if(remember&&selected!==id)past.push(selected);
     selected=id;hideTip();fit();draw();details();
-    if(!through&&(remember||past.length||location.hash.startsWith('#graph-'))&&location.hash!=='#graph-'+id&&document.readyState==='complete')history.replaceState(null,'','#graph-'+id);
+    if(!through&&(remember||past.length||location.hash.startsWith('#graph-'))&&document.readyState==='complete'){
+      const params=namedParams();
+      if(params.size)params.set('paper',String(id));
+      const href=params.size?'#graph?'+params:'#graph-'+id;
+      if(location.hash!==href)history.replaceState(null,'',href);
+    }
   }
   function scope(next) {
     mode=through?'all':next;
@@ -345,16 +350,18 @@
     }else query.removeAttribute('aria-activedescendant');
   }
   function find(){
-    const q=normalize(query.value.trim()),parts=q.split(/\s+/);
+    const q=normalize(query.value.trim());
     if(!q){closeSearch();return}
-    const score=p=>String(p.id)===q||normalize(p.model||'')===q?-2:normalize(p.title).startsWith(q)?-1:rank(p.id);
-    choices=matches.filter(p=>parts.every(t=>searchIndex.get(p.id).includes(t))).sort((a,b)=>score(a)-score(b)).slice(0,16);
+    const score=p=>String(p.id)===q||aliases.get(p.id).includes(compact(q))?-2:normalize(p.title).startsWith(q)?-1:rank(p.id);
+    choices=matches.filter(paperSearch(q)).sort((a,b)=>score(a)-score(b)).slice(0,16);
     index=0;
     options.innerHTML=choices.map(p=>`<button type="button" tabindex="-1" id="result-${p.id}" role="option" data-pick="${p.id}"><b>${esc(p.model||p.venue)} · ${p.year} [${p.id}]</b><span>${esc(p.title)}</span></button>`).join('')||'<p>No matching references</p>';
     options.hidden=false;query.setAttribute('aria-expanded','true');markChoice();
   }
   function choose(id){
+    const keyboard=document.activeElement===query;
     closeSearch();query.value='';query.blur();scope('near');select(id);
+    if(keyboard)canvas.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
   }
   query.oninput=query.onfocus=find;
   query.onkeydown=e=>{
@@ -392,14 +399,12 @@
   }
   // Only named filters go into shareable links. Free text stays in this tab.
   function graphLink(){
-    const params=new URLSearchParams();
-    if(category)params.set('category',category);
-    for(const key of ['topic','year','venue','resource'])if(ui[key].value)params.set(key,ui[key].value);
+    const params=namedParams();
     return params.size&&!ui.q.value.trim()?'#graph?'+params:'#graph';
   }
   let lastYear=0;
   function sync(rows,cohort=rows){
-    const key=JSON.stringify([through,category,ui.topic.value,ui.year.value,ui.venue.value,ui.resource.value,ui.q.value.trim()]);
+    const key=JSON.stringify([through,namedParams().toString(),ui.q.value.trim()]);
     // Sorting and pagination should leave a reader's graph position untouched.
     if(key===filterKey)return;
     const initial=!filterKey;
@@ -411,7 +416,7 @@
     yearSelect.value=ui.year.value;
     const start=+ui.year.value>=2016&&+ui.year.value<2026?+ui.year.value:2016;
     $('#evo-start').innerHTML=icon('play')+'Play '+start+'–2026';
-    const other=['q','venue','resource'].filter(k=>ui[k].value.trim());
+    const other=['q',...sourceKeys,'resource'].filter(k=>ui[k].value.trim());
     $('.net-applied').hidden=!other.length;
     $('.net-applied').innerHTML=other.length?'From Paper Explorer '+other.map(k=>{
       const label=k==='q'?'“'+ui.q.value+'”':ui[k].selectedOptions[0].textContent;
@@ -471,17 +476,10 @@
       if(/^#graph(?:$|\?|-\d+$)/.test(location.hash)){evolution.leave();update()}
     }
     if(location.hash.startsWith('#graph?')){
-      if(graphLink()!==location.hash||ui.q.value.trim()){
-        const params=new URLSearchParams(location.hash.split('?')[1]);
-        category=catChoices.includes(params.get('category'))?params.get('category'):'';
-        ui.q.value='';topics();
-        for(const key of ['topic','year','venue','resource']){
-          const value=params.get(key);
-          ui[key].value=[...ui[key].options].some(o=>o.value===value)?value:'';
-        }
-        update();
-      }
-      if(mode!=='all')scope('all');
+      const params=new URLSearchParams(location.hash.split('?')[1]);
+      if(graphLink()!==location.hash||ui.q.value.trim()){restoreFields(params);update()}
+      if(allowed.has(+params.get('paper')))choose(+params.get('paper'));
+      else if(mode!=='all')scope('all');
       $('.network').scrollIntoView({block:'start'});
       return;
     }
@@ -492,7 +490,7 @@
     if(match[1]==='graph'){
       // A direct paper bookmark initially pins the library to a single ID.
       // Release that pin when following its link to related work.
-      if(!allowed.has(id)||ui.q.value==='['+id+']'){
+      if(!allowed.has(id)||(allowed.size===1&&ui.q.value)){
         if(!allowed.has(id))reset();
         else {ui.q.value='';update()}
       }

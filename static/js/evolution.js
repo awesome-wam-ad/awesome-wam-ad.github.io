@@ -6,13 +6,14 @@ const evolution=(()=>{
   const speed=$('#evo-speed'),network=$('.network'),ticks=$('#evo-ticks');
   const min=2016,max=2026,clamp=y=>Math.max(min,Math.min(max,Math.round(+y)||min));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const vehicle=encodeURIComponent(car.replace('currentColor','#1558ed'));
+  slider.style.setProperty('--vehicle','url("data:image/svg+xml,'+vehicle+'")');
   let timer=null,priorYear='',inspecting=false;
   const dates=Array.from({length:11},(_,i)=>min+i);
   ticks.innerHTML=dates.map(y=>`<button type="button" tabindex="-1" data-tick="${y}" aria-label="Through ${y}">${y}</button>`).join('');
   function url(){
     const p=new URLSearchParams({through:String(through)});
-    if(category)p.set('category',category);
-    for(const k of ['topic','venue','resource'])if(ui[k].value)p.set(k,ui[k].value);
+    for(const [key,value] of namedParams())if(key!=='year')p.set(key,value);
     return '#evolution?'+p;
   }
   function refreshButton(){
@@ -101,12 +102,7 @@ const evolution=(()=>{
   function restore(){
     const params=new URLSearchParams(location.hash.split('?')[1]);
     if(location.hash!==url()){
-      category=catChoices.includes(params.get('category'))?params.get('category'):'';
-      topics();ui.q.value='';
-      for(const k of ['topic','venue','resource']){
-        const v=params.get(k);
-        ui[k].value=[...ui[k].options].some(o=>o.value===v)?v:'';
-      }
+      restoreFields(params);ui.year.value='';
     }
     open(clamp(params.get('through')),false,true);
   }
@@ -192,7 +188,7 @@ const evolution=(()=>{
   document.addEventListener('focusin',e=>{
     if(e.target.closest('#net-canvas,.net-filters,.net-detail,.net-actions,#filters,#categories'))pauseIfPlaying();
   });
-  for(const el of all('.net-filters,.net-window,.net-actions,#filters,#categories,.net-applied,#net-clear')){
+  for(const el of all('.net-filters,.net-window,.net-actions,#filters,#categories,.net-applied,#net-clear,#map')){
     el.addEventListener('pointerdown',pauseIfPlaying,{capture:true});
   }
   return {open,seek,inspect,pause,leave,restore,scroll,url,sync,overview,showOverview,
