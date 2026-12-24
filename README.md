@@ -39,7 +39,5 @@ The [paper graph](static/data/graph.js) uses 102 focus labels drawn from titles 
 
 The data in [benchmarks.js](static/data/benchmarks.js) comes from the survey’s Figure 4-2, Table IV and accompanying discussion. It preserves score precision, variants, nonstandard settings and score direction. The charts summarize published or publicly reported results. No new simulations were run for the website. A missing model in a panel simply means it is outside that displayed set. Compare results within the same evaluation protocol and check training data, planners and post-training before interpreting gaps.
 
-The overview uses the original [Bench2Drive paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/017761f94a1cd66d01c041aff85492c4-Abstract-Datasets_and_Benchmarks_Track.html). The [maintainers’ updated evaluation](https://github.com/Thinklab-SJTU/Bench2DriveZoo) gives revised Driving Scores for both models.
-
 The [reference data](static/data/papers.js) follows the survey’s numbering. DOI links refer to the cited edition where available. 
 
