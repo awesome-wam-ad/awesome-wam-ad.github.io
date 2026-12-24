@@ -2,9 +2,32 @@
 
 [**From Prediction to Action**](https://awesome-wam-ad.github.io/) · A Survey of World Models and World Action Models for Autonomous Driving
 
-Yong Wang, Yangyue Ren, Weixin Shen, Shuo Pei, Zian Wang, Guoshun Cai, Xintao Yan, Chen Sun, Lei He, Huachun Tan, Dezong Zhao and Hongwen He
+<p align="center">
+  Yong Wang<sup>1</sup>, Yangyue Ren<sup>2</sup>, Weixin Shen<sup>2</sup>, Shuo Pei<sup>2</sup>, Zian Wang<sup>1</sup>,<br>
+  Guoshun Cai<sup>1</sup>, Xintao Yan<sup>3</sup>, Chen Sun<sup>1*</sup>, Lei He<sup>5</sup>, Huachun Tan<sup>2</sup>, Dezong Zhao<sup>4</sup>, and Hongwen He<sup>6</sup>
+</p>
 
-The University of Hong Kong · Beijing Institute of Technology · Tsinghua University · University of Glasgow
+<p align="center"><sup>*</sup> Corresponding author · Chen Sun</p>
+
+[![The University of Hong Kong (1, 3), Beijing Institute of Technology (2, 6), Tsinghua University (5) and University of Glasgow (4)](static/images/universities.png)](https://awesome-wam-ad.github.io/#overview)
+
+<details>
+<summary>Author affiliations</summary>
+
+1. **Yong Wang, Zian Wang, Guoshun Cai, and Chen Sun**<br>
+   Department of Data and Systems Engineering, The University of Hong Kong, Pok Fu Lam, Hong Kong, China.
+2. **Yangyue Ren, Weixin Shen, Shuo Pei, and Huachun Tan**<br>
+   Energy and Transportation Domain, Beijing Institute of Technology, Zhuhai 519085, China.
+3. **Xintao Yan**<br>
+   Department of Civil Engineering, The University of Hong Kong, Hong Kong, China.
+4. **Dezong Zhao**<br>
+   James Watt School of Engineering, University of Glasgow, Glasgow G12 8QQ, U.K.
+5. **Lei He**<br>
+   School of Vehicle and Mobility, Tsinghua University, Beijing 100084, China.
+6. **Hongwen He**<br>
+   School of Mechanical Engineering, Beijing Institute of Technology, Beijing 100081, China.
+
+</details>
 
 [![A city street with a projected driving path and a LiDAR-style reconstruction](static/images/social.png)](https://awesome-wam-ad.github.io/)
 
@@ -80,5 +103,8 @@ The [paper graph](static/data/graph.js) uses 102 focus labels drawn from titles 
 
 The data in [benchmarks.js](static/data/benchmarks.js) comes from the survey’s Figure 4-2, Table IV and accompanying discussion. It preserves score precision, variants, nonstandard settings and score direction. The charts summarize published or publicly reported results. No new simulations were run for the website. A missing model in a panel simply means it is outside that displayed set. Compare results within the same evaluation protocol and check training data, planners and post-training before interpreting gaps.
 
-The [reference data](static/data/papers.js) follows the survey’s numbering. DOI links refer to the cited edition where available. 
+The [reference data](static/data/papers.js) follows the survey’s numbering. DOI links refer to the cited edition where available.
 
+---
+
+Website maintained by **Zian Wang** · [@PeterWANGHK](https://github.com/PeterWANGHK) · [peterwang.dase@connect.hku.hk](mailto:peterwang.dase@connect.hku.hk)

@@ -11,6 +11,7 @@ const car=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 28" class="ma
     <rect x="20" y="8" width="9" height="12" rx="3" fill="#fff" opacity=".26"/>
   </svg>`;
 const icons = {
+  mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>',
   play:'<path d="M6 4.8Q6 3 7.7 4L20 11.2Q21.3 12 20 12.8L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"/>',
   pause:'<path d="M8.5 5v14M15.5 5v14" stroke-width="4"/>',
   replay:'<path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/>',
@@ -128,6 +129,7 @@ function openDialog(html){
   $('#dialog-content').innerHTML=html;
   dialog.showModal();dialog.scrollTop=0;
 }
+$('#author-affiliations').onclick=()=>openDialog($('#affiliation-list').innerHTML);
 function showPaper(id){
   const p=reference(id), m=methods.get(id);
   if(!p) return;
