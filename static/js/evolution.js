@@ -1,5 +1,5 @@
 'use strict';
-// One clock for the graph, survey milestones and reference table. A value of
+// One clock for the map, graph, survey milestones and reference table. A value of
 // zero for "through" leaves the original publication-year filter in control.
 const evolution=(()=>{
   const bar=$('#evolution'),slider=$('#evo-year'),toggle=$('#evo-toggle');
@@ -23,6 +23,7 @@ const evolution=(()=>{
     toggle.title=title;
     toggle.innerHTML=icon(playing?'pause':through===max?'replay':'play');
     bar.classList.toggle('running',playing);
+    document.dispatchEvent(new CustomEvent('clock-state',{detail:{playing,title,speed:speed.value}}));
   }
   function pause(){
     clearTimeout(timer);timer=null;
@@ -77,16 +78,21 @@ const evolution=(()=>{
     const target=innerWidth<=865||innerHeight<905?bar:network;
     target.scrollIntoView({block:'start',behavior:'instant'});
   }
-  function open(y,play,linked=false){
+  function open(y,play,linked=false,target='graph'){
     pause();
     if(!through)priorYear=ui.year.value;
     ui.year.value='';
     if(!linked&&/^\[\d+\]$/.test(ui.q.value.trim()))ui.q.value='';
     mode(true);
-    if(!linked&&!location.hash.startsWith('#evolution'))history.pushState(null,'','#evolution');
+    if(!linked){
+      const hash=target==='map'?'#map':'#evolution';
+      if(!location.hash.startsWith(hash)||target==='map'&&!location.hash.includes('through='))history.pushState(null,'',hash);
+    }
     frame(y);
-    if(!linked)toggle.focus({preventScroll:true});
-    scroll();
+    if(target==='graph'){
+      if(!linked)toggle.focus({preventScroll:true});
+      scroll();
+    }
     if(play)schedule();
   }
   function leave(){
@@ -113,13 +119,14 @@ const evolution=(()=>{
   $('#evo-next').onclick=()=>seek(through+1);
   slider.oninput=()=>seek(slider.value);
   ticks.onclick=e=>{const b=e.target.closest('[data-tick]');if(b)seek(b.dataset.tick)};
-  speed.onchange=()=>{if(timer!==null)schedule()};
-  toggle.onclick=()=>{
+  speed.onchange=()=>{if(timer!==null)schedule();else refreshButton()};
+  function playPause(){
     if(timer!==null){pause();return}
     if(through===max)frame(min);
     else if(inspecting){inspecting=false;document.dispatchEvent(new Event('year-overview'))}
     schedule();
-  };
+  }
+  toggle.onclick=playPause;
   function sync(rows,edges,cohort){
     inspecting=false;
     const newCount=rows.filter(p=>releaseYear(p)===through).length;
@@ -189,9 +196,12 @@ const evolution=(()=>{
     if(e.target.closest('#net-canvas,.net-filters,.net-detail,.net-actions,#filters,#categories'))pauseIfPlaying();
   });
   for(const el of all('.net-filters,.net-window,.net-actions,#filters,#categories,.net-applied,#net-clear,#map')){
-    el.addEventListener('pointerdown',pauseIfPlaying,{capture:true});
+    el.addEventListener('pointerdown',e=>{
+      if(!e.target.closest('#ride,.map-play,#ride-depth,#chase-overhead'))pauseIfPlaying();
+    },{capture:true});
   }
-  return {open,seek,inspect,pause,leave,restore,scroll,url,sync,overview,showOverview,
+  return {open,seek,inspect,pause,playPause,exit,leave,restore,scroll,url,sync,overview,showOverview,
+    get playing(){return timer!==null},get speed(){return Number(speed.value)},
     get inspecting(){return inspecting},get motion(){return !reduced.matches}};
 })();
 

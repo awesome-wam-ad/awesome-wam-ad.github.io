@@ -39,6 +39,7 @@
   <link rel="stylesheet" href="static/css/graph.css?v=3">
   <link rel="stylesheet" href="static/css/evolution.css">
   <link rel="stylesheet" href="static/css/map.css">
+  <link rel="stylesheet" href="static/css/ride.css">
   <script defer src="static/data/figures.js"></script>
   <script defer src="static/data/timeline.js"></script>
   <script defer src="static/data/graph.js"></script>
@@ -49,9 +50,13 @@
   <script defer src="static/js/chart.js"></script>
   <script defer src="static/js/research.js?v=5"></script>
   <script defer src="static/js/layout.js"></script>
-  <script defer src="static/js/evolution.js?v=5"></script>
+  <script defer src="static/js/evolution.js?v=6"></script>
   <script defer src="static/js/graph.js?v=5"></script>
-  <script defer src="static/js/map.js"></script>
+  <script defer src="static/js/vehicle.js"></script>
+  <script defer src="static/js/chase-car.js"></script>
+  <script defer src="static/js/chase.js"></script>
+  <script defer src="static/js/ride.js"></script>
+  <script defer src="static/js/map.js?v=6"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -126,9 +131,9 @@
         <div class="eyebrow">Research routes</div>
         <div class="heading">
           <h2 id="map-title">Paper map</h2>
-          <a class="map-play" href="#evolution?through=2016"><i data-icon="play"></i>Play 2016–2026</a>
+          <button class="map-play" aria-controls="ride"><i data-icon="play"></i>Play 2016–2026</button>
         </div>
-        <p class="lead">Choose a research area, then a topic or year. Each stop shows its paper count. Dashed lines connect related stops.</p>
+        <p class="lead">Choose a topic or year to find papers. Play the timeline to follow a featured paper each year and watch new connections appear.</p>
         <div class="map-frame">
           <div class="map-filterbar">
             <label class="search"><i data-icon="search"></i><input id="map-q" type="search" autocomplete="off" placeholder="Title, author, model or #ID…" aria-label="Search papers on the map" aria-keyshortcuts="/"><kbd>/</kbd></label>
@@ -136,6 +141,22 @@
             <select id="map-type" aria-label="Map publication type"></select>
             <select id="map-venue" aria-label="Map venue"></select>
             <button id="map-reset" title="Reset map and Explorer filters" aria-label="Reset map and Explorer filters"><i data-icon="replay"></i></button>
+          </div>
+          <div id="ride" role="group" aria-label="Paper map playback" hidden>
+            <div class="ride-actions">
+              <button id="ride-prev" title="Previous year" aria-label="Previous map year"><i data-icon="prev"></i></button>
+              <button id="ride-toggle" title="Play" aria-label="Play map timeline"><i data-icon="play"></i></button>
+              <button id="ride-next" title="Next year" aria-label="Next map year"><i data-icon="next"></i></button>
+            </div>
+            <strong id="ride-current">2016</strong>
+            <div class="ride-scrub">
+              <input id="ride-year" type="range" min="2016" max="2026" step="1" value="2016" aria-label="Show map through year">
+              <div id="ride-ticks"></div>
+            </div>
+            <select id="ride-speed" aria-label="Map playback speed" title="Playback speed">
+              <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+            </select>
+            <button id="ride-exit" aria-label="Exit map playback" title="Return to the full map"><i data-icon="close"></i></button>
           </div>
           <div class="map-layout">
             <div class="route-panel">
@@ -145,8 +166,27 @@
                   <button data-lens="years" aria-pressed="false"><i data-icon="time"></i>Years</button>
                 </div>
                 <div id="map-scope" aria-live="polite"></div>
+                <div class="ride-totals" aria-live="polite" aria-atomic="true">
+                  <span><b id="ride-topics"></b> topics</span>
+                  <span><b id="ride-total"></b> papers <em id="ride-add"></em></span>
+                  <span><b id="ride-links"></b> links <em id="ride-connected"></em></span>
+                </div>
+                <button id="ride-depth" aria-pressed="true" title="Switch between the chase camera and full map" aria-label="3D chase camera">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D chase
+                </button>
               </div>
+              <div id="chase">
+                <canvas id="chase-scene" aria-hidden="true"></canvas>
+                <button id="chase-sign" aria-label="Open featured paper"></button>
+                <button id="chase-overhead" title="Full map view"><i data-icon="route"></i> Full map</button>
+              </div>
+              <div id="ride-key" aria-hidden="true" hidden></div>
               <div id="routes" role="group" aria-label="Research lines and stops"></div>
+              <div class="ride-caption">
+                <div id="ride-focus"></div>
+                <div id="ride-hint"></div>
+                <span>Arcs link stops. Rings connect papers at one stop.</span>
+              </div>
               <div class="map-key"><span></span><p id="map-hint">Point to a paper to see its route and connections.</p></div>
             </div>
             <div class="map-browser">
@@ -158,6 +198,11 @@
               <div class="map-out"><a id="map-list" href="#papers"><i data-icon="book"></i>Paper Explorer</a><a id="map-graph" href="#graph"><i data-icon="network"></i>Paper graph</a></div>
             </div>
           </div>
+        </div>
+        <div class="map-foot">
+          <span class="ride-explain">Milestones use first release dates. Other papers use the cited year. The drive illustrates the survey timeline.</span>
+          <span class="map-explain">Hover over a title to trace related papers or open it for details.</span>
+          <a href="static/images/paper-map.svg" target="_blank" rel="noopener"><i data-icon="route"></i> Complete map (SVG) <i data-icon="upright"></i></a>
         </div>
       </div>
     </section>

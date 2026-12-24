@@ -8,10 +8,35 @@ The University of Hong Kong · Beijing Institute of Technology · Tsinghua Unive
 
 [![A city street with a projected driving path and a LiDAR-style reconstruction](static/images/social.png)](https://awesome-wam-ad.github.io/)
 
+## Paper map
+
+[**Open the interactive map**](https://awesome-wam-ad.github.io/#map) · [**Start in 2016**](https://awesome-wam-ad.github.io/#map?through=2016) · [Browse by publication year](https://awesome-wam-ad.github.io/#map?view=years) · [Survey figures](#selected-survey-figures)
+
+[![Six research routes connect 24 topics. Each stop shows its share of the 292 references. Open the interactive paper map.](static/images/paper-map.svg)](https://awesome-wam-ad.github.io/#map)
+
+Choose **Start in 2016**, then press **Play**. The **3D chase** camera follows the car toward each year's featured paper. Select its overhead sign to open the paper, or choose **Full map** to see the topic labels. The drive illustrates the survey timeline. Shared playback links open paused.
+
+Each stop counts papers through the selected year. Arcs group links between stops, while rings mark links within a stop. The green badges show annual additions. Try the [2023 map](https://awesome-wam-ad.github.io/#map?through=2023) or open the [complete map as an SVG](static/images/paper-map.svg).
+
+<details>
+<summary>Jump to any of the 24 topics</summary>
+
+Each link opens the matching references on the map. Counts include earlier foundational work.
+
+| Research area | Topics |
+| --- | --- |
+| [World models (85)](https://awesome-wam-ad.github.io/#map?category=World+models) | [Generation (45)](https://awesome-wam-ad.github.io/#map?category=World+models&topic=Generation) · [Simulation (25)](https://awesome-wam-ad.github.io/#map?category=World+models&topic=Simulation) · [Driving policies (15)](https://awesome-wam-ad.github.io/#map?category=World+models&topic=Driving+policies) |
+| [World action models (66)](https://awesome-wam-ad.github.io/#map?category=World+action+models) | [Assisted policy learning (19)](https://awesome-wam-ad.github.io/#map?category=World+action+models&topic=Assisted+policy+learning) · [Cascaded prediction and planning (27)](https://awesome-wam-ad.github.io/#map?category=World+action+models&topic=Cascaded+prediction+and+planning) · [Joint world–action generation (20)](https://awesome-wam-ad.github.io/#map?category=World+action+models&topic=Joint+world%E2%80%93action+generation) |
+| [Evaluation (41)](https://awesome-wam-ad.github.io/#map?category=Evaluation) | [Datasets (15)](https://awesome-wam-ad.github.io/#map?category=Evaluation&topic=Datasets) · [Simulators (3)](https://awesome-wam-ad.github.io/#map?category=Evaluation&topic=Simulators) · [Metrics (3)](https://awesome-wam-ad.github.io/#map?category=Evaluation&topic=Metrics) · [Generation and response (13)](https://awesome-wam-ad.github.io/#map?category=Evaluation&topic=Generation+and+response) · [Planning benchmarks (7)](https://awesome-wam-ad.github.io/#map?category=Evaluation&topic=Planning+benchmarks) |
+| [Foundations (46)](https://awesome-wam-ad.github.io/#map?category=Foundations) | [Representations and prediction (24)](https://awesome-wam-ad.github.io/#map?category=Foundations&topic=Representations+and+prediction) · [Model-based RL (16)](https://awesome-wam-ad.github.io/#map?category=Foundations&topic=Model-based+RL) · [Driving architectures (5)](https://awesome-wam-ad.github.io/#map?category=Foundations&topic=Driving+architectures) · [Robot learning (1)](https://awesome-wam-ad.github.io/#map?category=Foundations&topic=Robot+learning) |
+| [Surveys (22)](https://awesome-wam-ad.github.io/#map?category=Surveys) | [Autonomous driving (8)](https://awesome-wam-ad.github.io/#map?category=Surveys&topic=Autonomous+driving) · [Driving world models (8)](https://awesome-wam-ad.github.io/#map?category=Surveys&topic=Driving+world+models) · [Embodied intelligence (6)](https://awesome-wam-ad.github.io/#map?category=Surveys&topic=Embodied+intelligence) |
+| [Open challenges (32)](https://awesome-wam-ad.github.io/#map?category=Open+challenges) | [Language and vehicle control (10)](https://awesome-wam-ad.github.io/#map?category=Open+challenges&topic=Language+and+vehicle+control) · [Unstructured environments (6)](https://awesome-wam-ad.github.io/#map?category=Open+challenges&topic=Unstructured+environments) · [Vehicle dynamics (5)](https://awesome-wam-ad.github.io/#map?category=Open+challenges&topic=Vehicle+dynamics) · [Traffic interaction (5)](https://awesome-wam-ad.github.io/#map?category=Open+challenges&topic=Traffic+interaction) · [Imitation and reinforcement learning (3)](https://awesome-wam-ad.github.io/#map?category=Open+challenges&topic=Imitation+and+reinforcement+learning) · [Independent evaluation (3)](https://awesome-wam-ad.github.io/#map?category=Open+challenges&topic=Independent+evaluation) |
+
+</details>
+
 ## Explore the survey
 
-- The [figure gallery](https://awesome-wam-ad.github.io/#figures) presents six diagrams from the survey. Select a figure to enlarge it, then use the arrow keys to move between diagrams.
-- The [paper map](https://awesome-wam-ad.github.io/#map) groups 24 topics into six research areas. Select a stop to see its papers, or switch to [publication years](https://awesome-wam-ad.github.io/#map?view=years). Hover over a title or focus it with the keyboard to trace connections across stops. On phones, tap a research area to expand its route.
+- On the [paper map](https://awesome-wam-ad.github.io/#map), select a stop to see its papers. Hover over a title or focus it with the keyboard to trace connections across stops.
 - [Timeline](https://awesome-wam-ad.github.io/#timeline) follows 54 milestones from 2016 to 2026. Each milestone links to a paper record. Dates follow first public releases, so a date can precede the publication year in the library. The selection includes the 52 entries in Figure 3-2, plus CARLA in 2017 and P3 in 2020.
 - [Graph playback](https://awesome-wam-ad.github.io/#evolution?through=2016) shows the survey literature accumulating year by year. Press Play, step through the dates, or drag the slider to a year of interest. Selecting a topic highlights its papers. Choose a paper to inspect its connections.
 - [Taxonomy](https://awesome-wam-ad.github.io/#taxonomy) explains when a forecast influences the driving decision. It covers world model-assisted learning, cascaded prediction and planning, and joint world–action generation.
@@ -27,11 +52,27 @@ Source groups follow the edition cited in the survey. An [IEEE conference paper]
 
 For example, open [world action models published in 2025](https://awesome-wam-ad.github.io/#graph?category=World+action+models&year=2025) or compare the [four dataset papers from 2023](https://awesome-wam-ad.github.io/#graph?category=Evaluation&topic=Datasets&year=2023). Use **View graph** in the library to open the entire selection. You can share the link for a selection made with the dropdowns or category buttons. Free-text searches stay in the current tab.
 
+## Selected survey figures
+
+Select a figure to open the full image or [browse all six figures](https://awesome-wam-ad.github.io/#figures).
+
+[![A vision–language–action policy outputs a trajectory, a world model forecasts a scene, and a joint world action model predicts both.](static/images/fig-2-1.webp)](https://awesome-wam-ad.github.io/static/images/fig-2-1.webp)
+
+**Figure 2-1. Prediction and action.** A joint world action model uses a shared representation to predict both the vehicle’s trajectory and the scene it will encounter.
+
+[![Driving models grouped by generation, simulation and policy learning above a separate timeline of general world models.](static/images/fig-3-2.webp)](https://awesome-wam-ad.github.io/static/images/fig-3-2.webp)
+
+**Figure 3-2. Milestones from 2016 to 2026.** The two timelines use different time scales. The [interactive timeline](https://awesome-wam-ad.github.io/#timeline) links each milestone to its paper.
+
+[![Nine architectures grouped into assisted policy learning, cascaded prediction and planning, and joint world–action generation.](static/images/fig-4-1.webp)](https://awesome-wam-ad.github.io/static/images/fig-4-1.webp)
+
+**Figure 4-1. Nine world action model designs.** The [three families](https://awesome-wam-ad.github.io/#taxonomy) differ in how predictions guide policy training, inform a planner or emerge alongside actions.
+
 ## How to read the data
 
-Playback starts with six earlier references and two papers from 2016. Each new paper appears in its milestone year if it has one, otherwise in the publication year of the cited edition. A link appears as soon as both papers are present. Rings indicate new papers. The topic panel shows the four topics with the most additions that year, with cumulative totals and annual changes. Counts reflect coverage in this survey.
+Playback starts with six earlier references and two papers from 2016. Each new paper appears in its milestone year if it has one, otherwise in the publication year of the cited edition. The graph adds a link as soon as both papers are present. Rings in the graph indicate new papers. The topic panel shows the four topics with the most additions that year, with cumulative totals and annual changes. Counts reflect coverage in this survey.
 
-For example, compare the [2023 graph](https://awesome-wam-ad.github.io/#evolution?through=2023) with the [2026 graph](https://awesome-wam-ad.github.io/#evolution?through=2026), or [follow world action models from 2023](https://awesome-wam-ad.github.io/#evolution?through=2023&category=World+action+models). The table, graph and CSV export share the same cumulative selection. Exit playback to restore the previous publication-year filter. Shared playback links open paused.
+For example, compare the [2023 graph](https://awesome-wam-ad.github.io/#evolution?through=2023) with the [2026 graph](https://awesome-wam-ad.github.io/#evolution?through=2026), or [follow world action models from 2023](https://awesome-wam-ad.github.io/#evolution?through=2023&category=World+action+models). The map, table, graph and CSV export share the same cumulative selection. Exit playback to restore the previous publication-year filter.
 
 The three classes describe how a model uses prediction. The reference index assigns one primary browsing topic to each entry. A method can serve several purposes in practice. The research focus spans 2016–2026, with earlier citations for context.
 
