@@ -8,6 +8,12 @@ const evolution=(()=>{
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const vehicle=encodeURIComponent(car.replace('currentColor','#1558ed'));
   slider.style.setProperty('--vehicle','url("data:image/svg+xml,'+vehicle+'")');
+  // Preserve the position within a year across a pause or speed change.
+  const period=3400;
+  let elapsed=0, timestamp=0, rate=1;
+  function progress(){
+    return Math.min(1,(elapsed+(timer===null?0:(performance.now()-timestamp)*rate))/period);
+  }
   let timer=null,priorYear='',inspecting=false;
   const dates=Array.from({length:11},(_,i)=>min+i);
   ticks.innerHTML=dates.map(y=>`<button type="button" tabindex="-1" data-tick="${y}" aria-label="Through ${y}">${y}</button>`).join('');
@@ -26,13 +32,19 @@ const evolution=(()=>{
     document.dispatchEvent(new CustomEvent('clock-state',{detail:{playing,title,speed:speed.value}}));
   }
   function pause(){
+    elapsed=progress()*period;
     clearTimeout(timer);timer=null;
     refreshButton();
   }
   function schedule(){
+    elapsed=progress()*period;
     clearTimeout(timer);
     if(!through||through>=max){pause();return}
-    timer=setTimeout(()=>{frame(through+1);schedule()},3400/Number(speed.value));
+    timestamp=performance.now();rate=Number(speed.value);
+    timer=setTimeout(()=>{
+      frame(through+1);
+      schedule();
+    },(period-elapsed)/rate);
     refreshButton();
   }
   function mode(active){
@@ -50,6 +62,7 @@ const evolution=(()=>{
   function frame(year){
     const next=clamp(year);
     const returnToYear=through===next&&inspecting;
+    elapsed=0;timestamp=performance.now();
     through=next;inspecting=false;
     slider.value=String(next);
     slider.setAttribute('aria-valuetext','Through '+next);
@@ -197,10 +210,10 @@ const evolution=(()=>{
   });
   for(const el of all('.net-filters,.net-window,.net-actions,#filters,#categories,.net-applied,#net-clear,#map')){
     el.addEventListener('pointerdown',e=>{
-      if(!e.target.closest('#ride,.map-play,#ride-depth,#chase-overhead'))pauseIfPlaying();
+      if(!e.target.closest('#ride,.map-play,#ride-depth,.road-tools'))pauseIfPlaying();
     },{capture:true});
   }
-  return {open,seek,inspect,pause,playPause,exit,leave,restore,scroll,url,sync,overview,showOverview,
+  return {open,progress,seek,inspect,pause,playPause,exit,leave,restore,scroll,url,sync,overview,showOverview,
     get playing(){return timer!==null},get speed(){return Number(speed.value)},
     get inspecting(){return inspecting},get motion(){return !reduced.matches}};
 })();

@@ -62,11 +62,28 @@ const mapRide=(()=>{
   };
   depth.onclick=()=>{
     three=!three;depth.setAttribute('aria-pressed',String(three));
+    if(!three)setWide(false);
     root.classList.toggle('depth',three);
     chase.show(featured,three);
     if(place)paint(place,true);
   };
   $('#chase-overhead').onclick=()=>{depth.click();depth.focus({preventScroll:true})};
+  const wide=$('#chase-wide');
+  function setWide(on){
+    root.classList.toggle('wide',on);
+    wide.title=on?'Restore split view':'Enlarge driving view';
+    wide.setAttribute('aria-label',wide.title);
+    wide.setAttribute('aria-pressed',String(on));
+    wide.innerHTML=icon(on?'fit':'expand');
+  }
+  wide.onclick=()=>{
+    setWide(!root.classList.contains('wide'));
+    if(place)paint(place,true);
+    bar.scrollIntoView({block:'start',behavior:'instant'});
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&root.classList.contains('wide')&&root.contains(document.activeElement))wide.click();
+  });
   function prepare(papers){
     cancelAnimationFrame(raf);trip=null;paused=false;
     root.classList.toggle('ride-on',!!through);
@@ -74,6 +91,7 @@ const mapRide=(()=>{
     bar.hidden=!through;
     state({playing:evolution.playing,title:$('#evo-toggle').title,speed:String(evolution.speed)});
     if(!through){
+      if(root.classList.contains('wide'))setWide(false);
       chase.show(null,false);
       place=oldStop=null;oldYear=0;visible=[];edges=[];
       return papers;
@@ -201,7 +219,8 @@ const mapRide=(()=>{
   }
   function drive(now){
     if(!trip||paused||!trip.car.isConnected)return;
-    trip.elapsed+=Math.max(0,now-trip.time)*evolution.speed;
+    // A slow first frame while the road shaders compile must not skip a stop.
+    trip.elapsed+=Math.min(100,Math.max(0,now-trip.time))*evolution.speed;
     trip.time=now;
     const t=Math.min(1,trip.elapsed/trip.duration);
     position(t);

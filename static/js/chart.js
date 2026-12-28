@@ -33,11 +33,12 @@
       `<span style="${position(t)}">${p.id === 'nuscenes' ? t.toFixed(1) : t}</span>`
     ).join('');
     const rows = p.results.map(r => {
-      const note = [r.note || flags[r.flag], 'Open reference ' + r.ref].filter(Boolean).join(' ');
-      const description = [r.model, r.display, classes[r.class], flags[r.flag], r.note, 'Open reference ' + r.ref].filter(Boolean).join('. ');
+      const access = r.publicMarker ? 'Public code or weights marked in Figure 7' : '';
+      const note = [r.note || flags[r.flag], access, 'Open reference ' + r.ref].filter(Boolean).join(' · ');
+      const description = [r.model, r.display, classes[r.class], flags[r.flag], r.note, access, 'Open reference ' + r.ref].filter(Boolean).join('. ');
       return `<button type="button" class="bm-row" data-ref="${r.ref}" aria-label="${description}" title="${note}">
         <span class="bm-model">${r.model}<sup>${r.flag}</sup> <span>[${r.ref}]</span></span>
-        <span class="bm-track"><i class="bm-point bm-${r.class}" style="${position(r.score)}"></i></span>
+        <span class="bm-track"><i class="bm-point bm-${r.class}${r.publicMarker ? ' bm-open' : ''}" style="${position(r.score)}"></i></span>
         <strong>${r.display}</strong>
       </button>`;
     }).join('');
@@ -60,7 +61,7 @@
           ${rows}
         </div>
         ${p.human == null ? '' : `<div class="bm-human">Human reference · ${p.human}</div>`}
-        ${notes ? `<p class="bm-notes">${notes}</p>` : ''}
+        <p class="bm-notes"><span><i class="bm-point bm-A bm-open" aria-hidden="true"></i> Hollow markers indicate public code or weights in Figure 7 (${p.results.filter(r=>r.publicMarker).length} of 10).</span>${notes}</p>
       </div>
       <aside class="bm-insights">
         <div>
@@ -90,10 +91,10 @@
     });
   });
   document.getElementById('scores-csv').addEventListener('click', () => {
-    const header = ['Protocol', 'Protocol ref', 'Metric', 'Direction', 'Model', 'Method ref', 'Class', 'Score', 'Setting', 'Notes', 'Human reference', 'Survey date'];
+    const header = ['Protocol', 'Protocol ref', 'Metric', 'Direction', 'Model', 'Method ref', 'Class', 'Score', 'Setting', 'Notes', 'Human reference', 'Survey date', 'Public code or weights in Figure 7'];
     const rows = protocols.flatMap(p => p.results.map(r => [
       p.name, p.ref, p.metric, direction(p), r.model, r.ref, classNames[r.class], r.display,
-      flags[r.flag] || '', r.note, p.human ?? '', BENCHMARKS.asOf
+      flags[r.flag] || '', r.note, p.human ?? '', BENCHMARKS.asOf, r.publicMarker ? 'Marked' : 'Unmarked'
     ]));
     downloadCSV('benchmark-results.csv', [header, ...rows]);
   });

@@ -86,8 +86,8 @@ const methods = new Map(BENCHMARKS.methods.map(m=>[m.ref,m]));
 const results = BENCHMARKS.protocols.flatMap(p=>p.results.map(r=>({...r,protocol:p})));
 const taxonomy = {
  A:{topic:'Assisted policy learning',title:'Prediction teaches the policy',desc:'The policy learns from future observations, an extra prediction task or imagined drives. Once deployed, it can act without producing an explicit forecast.',flow:[['layers','Driving data'],['target','Predictive training'],['route','Trained policy']],examples:[69,24,17]},
- B:{topic:'Cascaded prediction and planning',title:'A forecast guides the planner',desc:'At each decision, the planner uses a predicted scene to propose or refine a path. It can also compare how traffic might react to different candidate paths.',flow:[['layers','Scene history'],['globe','World forecast'],['route','Selected plan']],examples:[45,25,170]},
- C:{topic:'Joint world–action generation',title:'One model generates the scene and the action',desc:'The model generates the vehicle’s motion together with the future scene it implies. When it produces several pairs, a selector chooses a plan.',flow:[['layers','Scene history'],['merge','Joint generation'],['route','Scene + motion']],examples:[26,173,176]}
+ B:{topic:'Cascaded prediction and planning',title:'A forecast guides the planner',desc:'At each decision, the planner uses a predicted scene to propose or refine a path. It can also compare how traffic might react to different candidate paths.',flow:[['layers','Scene history'],['globe','World forecast'],['route','Selected plan']],examples:[45,25,167]},
+ C:{topic:'Joint world–action generation',title:'One model generates the scene and the action',desc:'The model generates the vehicle’s motion together with the future scene it implies. When it produces several pairs, a selector chooses a plan.',flow:[['layers','Scene history'],['merge','Joint generation'],['route','Scene + motion']],examples:[26,170,173]}
 };
 const keys=Object.keys(taxonomy);
 $('#tax-options').innerHTML=keys.map(k=>`<button style="--color:var(--${k.toLowerCase()})" data-class="${k}" aria-controls="tax-detail"><b>${k}</b>${BENCHMARKS.classNames[k]}${icon('next')}</button>`).join('');
@@ -119,7 +119,7 @@ function resources(p,long=false){
   const a=/arxiv.org\//.test(p.url);
   if(p.url && ![p.github,p.project,p.doi?identifier(p):''].map(cleanURL).includes(cleanURL(p.url))) add(p.url,'file',a?(p.url.endsWith('v1')?'arXiv v1':'arXiv'):'Source');
   if(p.doi && !long) add(identifier(p),'',arxivDOI(p)?'Preprint DOI':'DOI','DOI');
-  if(p.github) add(p.github,'github',p.id===163?'GitHub · evaluation only':'GitHub');
+  if(p.github) add(p.github,'github',p.id===160?'GitHub · evaluation only':'GitHub');
   if(p.project) add(p.project,'globe','Project page');
   return `<div class="links">${links.join('')}</div>`;
 }
@@ -144,7 +144,7 @@ function showPaper(id){
     html+=`<h3>${esc(m.model)} · Survey Table IV</h3><div class="detail-grid">${fields.map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join('')}</div>`;
     if(id===53) html+='<p>DreamerV3 is included as a general-control reference.</p>';
   }
-  if(scores.length) html+='<h3>Reported scores · Figure 4-2</h3>'+scores.map(r=>`<div class="result-row"><b>${r.protocol.name} · ${r.protocol.metric} · ${r.display}${r.flag}</b><p>${esc(r.model)} · ${BENCHMARKS.classes[r.class]}. ${esc(r.note || BENCHMARKS.flags[r.flag] || '')}</p></div>`).join('');
+  if(scores.length) html+='<h3>Reported scores · Figure 7</h3>'+scores.map(r=>`<div class="result-row"><b>${r.protocol.name} · ${r.protocol.metric} · ${r.display}${r.flag}</b><p>${esc(r.model)} · ${BENCHMARKS.classes[r.class]}. ${esc(r.note || BENCHMARKS.flags[r.flag] || '')}</p></div>`).join('');
   html+='<div class="jump-links"><a href="#paper-'+id+'">'+icon("book")+' Paper Explorer</a><a href="#map-'+id+'">'+icon("route")+' Locate on map</a><a href="#graph-'+id+'">'+icon("network")+' Related papers</a></div>';
   openDialog(html);
 }
@@ -180,7 +180,7 @@ function paperSearch(input){
   });
 }
 const catChoices=['',...Object.keys(categories)];
-const highlight=[69,25,173,16,17,26,175,86,138,238,161,170,45,24,197,85,68,20,174,164,49,163,176,18,185,203,204,35,237,212];
+const highlight=[69,25,170,16,17,26,172,84,136,234,158,167,45,24,193,83,68,20,171,161,49,160,173,18,182,199,200,35,233,208];
 const rank = id=>highlight.includes(id)?highlight.indexOf(id):highlight.length+id;
 let category='', page=1, matches=[];
 function options(key,label,rows=PAPERS){

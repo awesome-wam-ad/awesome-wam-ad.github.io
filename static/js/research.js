@@ -61,17 +61,17 @@ const surveyTimeline=(() => {
 
   // Release years and the bibliographic years in the library can differ.
   const features=[
-   [155,'Predicting the next road scene','Early driving video models ask how a road view changes as the driver steers or accelerates.'],
-   [229,'Testing in a virtual city','A configurable simulator makes it possible to repeat a drive with different traffic or weather.'],
+   [152,'Predicting the next road scene','Early driving video models ask how a road view changes as the driver steers or accelerates.'],
+   [225,'Testing in a virtual city','A configurable simulator makes it possible to repeat a drive with different traffic or weather.'],
    [11,'Learning a compact world','A controller can learn from a compressed model of its environment. This idea extends beyond driving.'],
    [52,'Learning in imagination','An agent can try out actions in a learned model before applying them in its environment.'],
    [15,'Planning around moving traffic','An occupancy forecast gives the planner a way to compare the costs of possible paths.'],
-   [158,'Modeling the surrounding traffic','Some models treat other drivers as following a recording. Others let them react as the vehicle moves.'],
-   [83,'Learning dynamics from demonstrations','A driving model can learn how scenes change and how an expert acts from the same video.'],
+   [155,'Modeling the surrounding traffic','Some models treat other drivers as following a recording. Others let them react as the vehicle moves.'],
+   [81,'Learning dynamics from demonstrations','A driving model can learn how scenes change and how an expert acts from the same video.'],
    [16,'From generation to interaction','Driving models generate video, simulate reacting road users and predict vehicle motion together with the scene.'],
    [17,'Learning to act in a simulated world','Researchers train policies on imagined experience and test them in scenes reconstructed from real streets.'],
    [25,'Comparing candidate maneuvers','A planner can ask what would happen under each possible action and use those forecasts to choose a path.'],
-   [175,'Connecting prediction and action','Some policies learn from predictions during training. Others forecast at each decision or generate motion and a scene together.']
+   [172,'Connecting prediction and action','Some policies learn from predictions during training. Others forecast at each decision or generate motion and a scene together.']
   ];
   const kinds={WM:['World model','#1758ed'],WAM:['World action model','#7945bf'],Foundation:['Foundation','#425573'],Driving:['Planning','#017970'],Evaluation:['Simulator','#017970']};
   const rail=$('.year-rail');

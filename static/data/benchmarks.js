@@ -10,8 +10,8 @@ const BENCHMARKS = {
     "B": "Cascaded prediction and planning",
     "C": "Joint world–action generation"
   },
-  "source": "Figure 4-2, Section IV-D and Tables IV, VI and VII of From Prediction to Action.",
-  "summary": "Six protocols, ten reported results each, covering 37 methods. The papers used different training data, planners and evaluation settings. Compare scores within a protocol. Missing entries fall outside the displayed results.",
+  "source": "Figure 7, Section IV-D and Tables IV, VI and VII of From Prediction to Action.",
+  "summary": "Six protocols with ten reported results each. The papers used different training data, planners and evaluation settings. Compare scores within a protocol. Missing entries fall outside the displayed results.",
   "flags": {
     "†": "Modified setting, such as reinforcement learning, safety post-training, extra data, a different base planner or refinement.",
     "‡": "Score reported only on a closed-source project page."
@@ -33,7 +33,7 @@ const BENCHMARKS = {
       "results": [
         {
           "model": "DriveZero",
-          "ref": 204,
+          "ref": 200,
           "score": 95.3,
           "display": "95.3",
           "flag": "†",
@@ -42,7 +42,7 @@ const BENCHMARKS = {
         },
         {
           "model": "Xiaomi WM2.0",
-          "ref": 259,
+          "ref": 255,
           "score": 95.3,
           "display": "95.3",
           "flag": "†",
@@ -51,7 +51,7 @@ const BENCHMARKS = {
         },
         {
           "model": "MM-Future",
-          "ref": 161,
+          "ref": 158,
           "score": 94.0,
           "display": "94.0",
           "flag": "",
@@ -60,16 +60,17 @@ const BENCHMARKS = {
         },
         {
           "model": "World4Scorer",
-          "ref": 185,
+          "ref": 182,
           "score": 94.0,
           "display": "94.0",
           "flag": "",
           "note": "",
-          "class": "B"
+          "class": "B",
+          "publicMarker": true
         },
         {
           "model": "AR-WAM+RL",
-          "ref": 190,
+          "ref": 187,
           "score": 94.0,
           "display": "94.0",
           "flag": "†",
@@ -78,12 +79,13 @@ const BENCHMARKS = {
         },
         {
           "model": "PlanWAM",
-          "ref": 170,
+          "ref": 167,
           "score": 93.8,
           "display": "93.8",
           "flag": "",
           "note": "",
-          "class": "B"
+          "class": "B",
+          "publicMarker": true
         },
         {
           "model": "Drive-JEPA",
@@ -92,29 +94,32 @@ const BENCHMARKS = {
           "display": "93.7",
           "flag": "",
           "note": "",
-          "class": "A"
+          "class": "A",
+          "publicMarker": true
         },
         {
           "model": "DA-WAM",
-          "ref": 168,
+          "ref": 165,
           "score": 93.7,
           "display": "93.7",
           "flag": "",
           "note": "",
-          "class": "B"
+          "class": "B",
+          "publicMarker": true
         },
         {
           "model": "CodeWAM",
-          "ref": 188,
+          "ref": 185,
           "score": 93.6,
           "display": "93.6",
           "flag": "",
           "note": "",
-          "class": "B"
+          "class": "B",
+          "publicMarker": true
         },
         {
           "model": "InteractVLA",
-          "ref": 164,
+          "ref": 161,
           "score": 93.2,
           "display": "93.2",
           "flag": "†",
@@ -126,7 +131,7 @@ const BENCHMARKS = {
     {
       "id": "navsim-v2",
       "name": "NAVSIM v2 navtest",
-      "ref": 237,
+      "ref": 233,
       "metric": "EPDMS",
       "domain": [
         90,
@@ -139,7 +144,7 @@ const BENCHMARKS = {
       "results": [
         {
           "model": "WorldGPT",
-          "ref": 203,
+          "ref": 199,
           "score": 93.57,
           "display": "93.57",
           "flag": "‡",
@@ -148,16 +153,17 @@ const BENCHMARKS = {
         },
         {
           "model": "NegWAM",
-          "ref": 199,
+          "ref": 195,
           "score": 93.3,
           "display": "93.3",
           "flag": "†",
           "note": "Safety post-training focuses on failures.",
-          "class": "C"
+          "class": "C",
+          "publicMarker": true
         },
         {
           "model": "AR-WAM+RL",
-          "ref": 190,
+          "ref": 187,
           "score": 92.2,
           "display": "92.2",
           "flag": "†",
@@ -166,16 +172,17 @@ const BENCHMARKS = {
         },
         {
           "model": "CodeWAM",
-          "ref": 188,
+          "ref": 185,
           "score": 92.1,
           "display": "92.1",
           "flag": "",
           "note": "",
-          "class": "B"
+          "class": "B",
+          "publicMarker": true
         },
         {
           "model": "EponaX",
-          "ref": 178,
+          "ref": 175,
           "score": 91.8,
           "display": "91.8",
           "flag": "†",
@@ -184,7 +191,7 @@ const BENCHMARKS = {
         },
         {
           "model": "DriveRSI",
-          "ref": 206,
+          "ref": 202,
           "score": 91.8,
           "display": "91.8",
           "flag": "†",
@@ -193,7 +200,7 @@ const BENCHMARKS = {
         },
         {
           "model": "InteractVLA",
-          "ref": 164,
+          "ref": 161,
           "score": 91.7,
           "display": "91.7",
           "flag": "†",
@@ -202,12 +209,13 @@ const BENCHMARKS = {
         },
         {
           "model": "WA-JEPA",
-          "ref": 197,
+          "ref": 193,
           "score": 91.7,
           "display": "91.7",
           "flag": "",
           "note": "",
-          "class": "C"
+          "class": "C",
+          "publicMarker": true
         },
         {
           "model": "ActWorld-JEPA",
@@ -216,11 +224,12 @@ const BENCHMARKS = {
           "display": "91.6",
           "flag": "",
           "note": "",
-          "class": "B"
+          "class": "B",
+          "publicMarker": true
         },
         {
           "model": "EvoAD",
-          "ref": 205,
+          "ref": 201,
           "score": 91.5,
           "display": "91.5",
           "flag": "†",
@@ -232,29 +241,29 @@ const BENCHMARKS = {
     {
       "id": "navhard",
       "name": "NAVSIM v2 navhard",
-      "ref": 237,
+      "ref": 233,
       "metric": "Two-stage EPDMS",
       "domain": [
         30,
         52
       ],
       "scope": "The second stage uses precomputed scenes away from the logged path. These scores exclude test-time reranking.",
-      "takeaway": "EponaX reaches 48.3 after reinforcement learning. DriveMoT-DINO scores 41.0 by default and 43.9 with 1,000 extra hours of unlabeled video.",
+      "takeaway": "Figure 7 reports 48.3 for EponaX†. DriveMoT-DINO scores 41.0 by default and 43.9 with 1,000 extra hours of unlabeled video.",
       "human": null,
       "lowerBetter": false,
       "results": [
         {
           "model": "EponaX",
-          "ref": 178,
+          "ref": 175,
           "score": 48.3,
           "display": "48.3",
           "flag": "†",
-          "note": "Flow-GRPO post-training.",
+          "note": "Modified setting, as marked in Figure 7(c).",
           "class": "A"
         },
         {
           "model": "DriveMoT-DINO",
-          "ref": 175,
+          "ref": 172,
           "score": 43.9,
           "display": "43.9",
           "flag": "†",
@@ -263,7 +272,7 @@ const BENCHMARKS = {
         },
         {
           "model": "InteractVLA",
-          "ref": 164,
+          "ref": 161,
           "score": 41.2,
           "display": "41.2",
           "flag": "†",
@@ -272,7 +281,7 @@ const BENCHMARKS = {
         },
         {
           "model": "DriveMoT-DINO",
-          "ref": 175,
+          "ref": 172,
           "score": 41.0,
           "display": "41.0",
           "flag": "",
@@ -281,7 +290,7 @@ const BENCHMARKS = {
         },
         {
           "model": "DriveMoT-Depth",
-          "ref": 175,
+          "ref": 172,
           "score": 40.5,
           "display": "40.5",
           "flag": "",
@@ -290,16 +299,17 @@ const BENCHMARKS = {
         },
         {
           "model": "NegWAM",
-          "ref": 199,
+          "ref": 195,
           "score": 40.4,
           "display": "40.4",
           "flag": "†",
           "note": "Safety post-training focuses on failures.",
-          "class": "C"
+          "class": "C",
+          "publicMarker": true
         },
         {
           "model": "DriveMoT-Base",
-          "ref": 175,
+          "ref": 172,
           "score": 39.9,
           "display": "39.9",
           "flag": "",
@@ -308,7 +318,7 @@ const BENCHMARKS = {
         },
         {
           "model": "ReWAM",
-          "ref": 198,
+          "ref": 194,
           "score": 39.3,
           "display": "39.3",
           "flag": "",
@@ -317,11 +327,11 @@ const BENCHMARKS = {
         },
         {
           "model": "PhysWAM",
-          "ref": 176,
+          "ref": 173,
           "score": 38.1,
           "display": "38.1",
           "flag": "",
-          "note": "Single sample. Selecting the medoid of eight samples gives 39.8.",
+          "note": "",
           "class": "C"
         },
         {
@@ -331,14 +341,15 @@ const BENCHMARKS = {
           "display": "37.6",
           "flag": "",
           "note": "",
-          "class": "A"
+          "class": "A",
+          "publicMarker": true
         }
       ]
     },
     {
       "id": "bench2drive",
       "name": "Bench2Drive",
-      "ref": 238,
+      "ref": 234,
       "metric": "Driving Score",
       "domain": [
         78,
@@ -351,7 +362,7 @@ const BENCHMARKS = {
       "results": [
         {
           "model": "MOVER",
-          "ref": 167,
+          "ref": 164,
           "score": 96.52,
           "display": "96.52",
           "flag": "†",
@@ -360,7 +371,7 @@ const BENCHMARKS = {
         },
         {
           "model": "AgentMoT",
-          "ref": 202,
+          "ref": 198,
           "score": 94.48,
           "display": "94.48",
           "flag": "",
@@ -369,7 +380,7 @@ const BENCHMARKS = {
         },
         {
           "model": "TrajWAM",
-          "ref": 163,
+          "ref": 160,
           "score": 91.53,
           "display": "91.53",
           "flag": "",
@@ -378,7 +389,7 @@ const BENCHMARKS = {
         },
         {
           "model": "InteractVLA",
-          "ref": 164,
+          "ref": 161,
           "score": 91.13,
           "display": "91.13",
           "flag": "†",
@@ -387,7 +398,7 @@ const BENCHMARKS = {
         },
         {
           "model": "OccWAM",
-          "ref": 174,
+          "ref": 171,
           "score": 90.45,
           "display": "90.45",
           "flag": "",
@@ -396,7 +407,7 @@ const BENCHMARKS = {
         },
         {
           "model": "ResWorld",
-          "ref": 166,
+          "ref": 163,
           "score": 88.73,
           "display": "88.73",
           "flag": "†",
@@ -405,7 +416,7 @@ const BENCHMARKS = {
         },
         {
           "model": "DynVLA",
-          "ref": 254,
+          "ref": 250,
           "score": 88.34,
           "display": "88.34",
           "flag": "",
@@ -414,16 +425,17 @@ const BENCHMARKS = {
         },
         {
           "model": "SafeDriveVLA",
-          "ref": 184,
+          "ref": 181,
           "score": 88.16,
           "display": "88.16",
           "flag": "",
           "note": "",
-          "class": "B"
+          "class": "B",
+          "publicMarker": true
         },
         {
           "model": "AgentWorld",
-          "ref": 273,
+          "ref": 269,
           "score": 81.17,
           "display": "81.17",
           "flag": "",
@@ -432,7 +444,7 @@ const BENCHMARKS = {
         },
         {
           "model": "LVDrive",
-          "ref": 169,
+          "ref": 166,
           "score": 80.71,
           "display": "80.71",
           "flag": "",
@@ -444,7 +456,7 @@ const BENCHMARKS = {
     {
       "id": "hugsim",
       "name": "HUGSIM",
-      "ref": 138,
+      "ref": 136,
       "metric": "HD-Score",
       "domain": [
         30,
@@ -457,16 +469,17 @@ const BENCHMARKS = {
       "results": [
         {
           "model": "LaDrive+",
-          "ref": 207,
+          "ref": 203,
           "score": 54.3,
           "display": "54.3",
           "flag": "†",
           "note": "This variant uses additional training clips.",
-          "class": "C"
+          "class": "C",
+          "publicMarker": true
         },
         {
           "model": "WorldGPT",
-          "ref": 203,
+          "ref": 199,
           "score": 50.6,
           "display": "50.6",
           "flag": "‡",
@@ -475,7 +488,7 @@ const BENCHMARKS = {
         },
         {
           "model": "DriveMoT-DINO",
-          "ref": 175,
+          "ref": 172,
           "score": 50.2,
           "display": "50.2",
           "flag": "",
@@ -484,7 +497,7 @@ const BENCHMARKS = {
         },
         {
           "model": "DriveMoT-Depth",
-          "ref": 175,
+          "ref": 172,
           "score": 49.3,
           "display": "49.3",
           "flag": "",
@@ -493,25 +506,27 @@ const BENCHMARKS = {
         },
         {
           "model": "DriveVA",
-          "ref": 173,
+          "ref": 170,
           "score": 48.8,
           "display": "48.8",
           "flag": "",
           "note": "",
-          "class": "C"
+          "class": "C",
+          "publicMarker": true
         },
         {
           "model": "LaDrive",
-          "ref": 207,
+          "ref": 203,
           "score": 48.5,
           "display": "48.5",
           "flag": "",
           "note": "",
-          "class": "C"
+          "class": "C",
+          "publicMarker": true
         },
         {
           "model": "DriveMoT-Base",
-          "ref": 175,
+          "ref": 172,
           "score": 48.3,
           "display": "48.3",
           "flag": "",
@@ -520,7 +535,7 @@ const BENCHMARKS = {
         },
         {
           "model": "DriveZero",
-          "ref": 204,
+          "ref": 200,
           "score": 46.6,
           "display": "46.6",
           "flag": "†",
@@ -529,16 +544,17 @@ const BENCHMARKS = {
         },
         {
           "model": "WA-JEPA",
-          "ref": 197,
+          "ref": 193,
           "score": 44.62,
           "display": "44.62",
           "flag": "",
           "note": "",
-          "class": "C"
+          "class": "C",
+          "publicMarker": true
         },
         {
           "model": "DriveRSI",
-          "ref": 206,
+          "ref": 202,
           "score": 38.8,
           "display": "38.8",
           "flag": "†",
@@ -550,7 +566,7 @@ const BENCHMARKS = {
     {
       "id": "nuscenes",
       "name": "nuScenes open-loop",
-      "ref": 212,
+      "ref": 208,
       "metric": "L2 error (m)",
       "domain": [
         0.8,
@@ -563,16 +579,17 @@ const BENCHMARKS = {
       "results": [
         {
           "model": "DriveVA",
-          "ref": 173,
+          "ref": 170,
           "score": 0.84,
           "display": "0.84",
           "flag": "",
           "note": "",
-          "class": "C"
+          "class": "C",
+          "publicMarker": true
         },
         {
           "model": "DriveMoT-Depth",
-          "ref": 175,
+          "ref": 172,
           "score": 0.9,
           "display": "0.90",
           "flag": "",
@@ -581,7 +598,7 @@ const BENCHMARKS = {
         },
         {
           "model": "DriveMoT-DINO",
-          "ref": 175,
+          "ref": 172,
           "score": 0.9,
           "display": "0.90",
           "flag": "",
@@ -590,7 +607,7 @@ const BENCHMARKS = {
         },
         {
           "model": "DriveMoT-Base",
-          "ref": 175,
+          "ref": 172,
           "score": 0.92,
           "display": "0.92",
           "flag": "",
@@ -604,7 +621,8 @@ const BENCHMARKS = {
           "display": "0.96",
           "flag": "",
           "note": "",
-          "class": "B"
+          "class": "B",
+          "publicMarker": true
         },
         {
           "model": "SimWAM",
@@ -613,20 +631,22 @@ const BENCHMARKS = {
           "display": "0.96",
           "flag": "",
           "note": "",
-          "class": "A"
+          "class": "A",
+          "publicMarker": true
         },
         {
           "model": "Epona",
-          "ref": 88,
+          "ref": 86,
           "score": 1.25,
           "display": "1.25",
           "flag": "",
           "note": "",
-          "class": "A"
+          "class": "A",
+          "publicMarker": true
         },
         {
           "model": "GeoWAM",
-          "ref": 183,
+          "ref": 180,
           "score": 1.26,
           "display": "1.26",
           "flag": "",
@@ -640,7 +660,8 @@ const BENCHMARKS = {
           "display": "1.40",
           "flag": "",
           "note": "",
-          "class": "C"
+          "class": "C",
+          "publicMarker": true
         },
         {
           "model": "DriveVLA-W0",
@@ -649,7 +670,8 @@ const BENCHMARKS = {
           "display": "1.43",
           "flag": "",
           "note": "",
-          "class": "A"
+          "class": "A",
+          "publicMarker": true
         }
       ]
     }
@@ -671,7 +693,7 @@ const BENCHMARKS = {
     },
     {
       "model": "VaVAM",
-      "ref": 84,
+      "ref": 82,
       "date": "2025-02",
       "input": "Video, route",
       "backbone": "VaViM",
@@ -699,7 +721,7 @@ const BENCHMARKS = {
     },
     {
       "model": "Latent-WAM",
-      "ref": 162,
+      "ref": 159,
       "date": "2026-03",
       "input": "RGB, ego",
       "backbone": "DINOv2 ViT-B",
@@ -727,7 +749,7 @@ const BENCHMARKS = {
     },
     {
       "model": "TrajWAM",
-      "ref": 163,
+      "ref": 160,
       "date": "2026-11",
       "input": "RGB, ego, route",
       "backbone": "Qwen2.5-VL",
@@ -783,7 +805,7 @@ const BENCHMARKS = {
     },
     {
       "model": "InteractVLA",
-      "ref": 164,
+      "ref": 161,
       "date": "2026-12",
       "input": "RGB, route",
       "backbone": "Dual Transformer",
@@ -797,7 +819,7 @@ const BENCHMARKS = {
     },
     {
       "model": "DriveLaW",
-      "ref": 165,
+      "ref": 162,
       "date": "2025-12",
       "input": "RGB, ego",
       "backbone": "Video DiT",
@@ -811,7 +833,7 @@ const BENCHMARKS = {
     },
     {
       "model": "ResWorld",
-      "ref": 166,
+      "ref": 163,
       "date": "2026-02",
       "input": "RGB views",
       "backbone": "ResNet-50",
@@ -839,7 +861,7 @@ const BENCHMARKS = {
     },
     {
       "model": "MOVER",
-      "ref": 167,
+      "ref": 164,
       "date": "2026-11",
       "input": "BEV history",
       "backbone": "Residual WM",
@@ -867,7 +889,7 @@ const BENCHMARKS = {
     },
     {
       "model": "DA-WAM",
-      "ref": 168,
+      "ref": 165,
       "date": "2026-08",
       "input": "RGB, plans",
       "backbone": "V-JEPA 2.1",
@@ -895,7 +917,7 @@ const BENCHMARKS = {
     },
     {
       "model": "LVDrive",
-      "ref": 169,
+      "ref": 166,
       "date": "2026-05",
       "input": "RGB, route",
       "backbone": "VLM",
@@ -909,7 +931,7 @@ const BENCHMARKS = {
     },
     {
       "model": "PlanWAM",
-      "ref": 170,
+      "ref": 167,
       "date": "2026-10",
       "input": "RGB, ego, route",
       "backbone": "DINOv2 ViT-S",
@@ -923,7 +945,7 @@ const BENCHMARKS = {
     },
     {
       "model": "ManeuverFlow",
-      "ref": 171,
+      "ref": 168,
       "date": "2026-10",
       "input": "RGB, LiDAR",
       "backbone": "TransFuser",
@@ -965,7 +987,7 @@ const BENCHMARKS = {
     },
     {
       "model": "Uni-World VLA",
-      "ref": 172,
+      "ref": 169,
       "date": "2026-03",
       "input": "RGB, ego, route",
       "backbone": "Show-o",
@@ -979,7 +1001,7 @@ const BENCHMARKS = {
     },
     {
       "model": "DriveVA",
-      "ref": 173,
+      "ref": 170,
       "date": "2026-04",
       "input": "RGB, ego, text",
       "backbone": "Unified DiT",
@@ -993,7 +1015,7 @@ const BENCHMARKS = {
     },
     {
       "model": "OccWAM",
-      "ref": 174,
+      "ref": 171,
       "date": "2026-10",
       "input": "Scene history",
       "backbone": "Three experts",
@@ -1007,7 +1029,7 @@ const BENCHMARKS = {
     },
     {
       "model": "DriveMoT",
-      "ref": 175,
+      "ref": 172,
       "date": "2026-12",
       "input": "RGB, ego, text",
       "backbone": "Paired DiTs",
@@ -1021,7 +1043,7 @@ const BENCHMARKS = {
     },
     {
       "model": "MM-Future",
-      "ref": 161,
+      "ref": 158,
       "date": "2026-09",
       "input": "RGB, ego, route",
       "backbone": "MM-DiT",
@@ -1035,7 +1057,7 @@ const BENCHMARKS = {
     },
     {
       "model": "PhysWAM",
-      "ref": 176,
+      "ref": 173,
       "date": "2026-09",
       "input": "RGB, ego, route",
       "backbone": "Cosmos",
@@ -1048,22 +1070,5 @@ const BENCHMARKS = {
       "class": "C"
     }
   ],
-  "methodNotes": "Table IV lists 27 driving methods and one general-control reference, DreamerV3. Dates indicate the first arXiv submission. Code means a public implementation, Eval means evaluation code, and N/A means the authors could not verify either by the review date.",
-  "comparison": {
-    "ref": 238,
-    "source": "Section V-A, original Bench2Drive comparison",
-    "entries": [
-      {
-        "model": "UniAD-Tiny",
-        "openLoopL2m": 0.8,
-        "drivingScore": 32.0
-      },
-      {
-        "model": "VAD",
-        "openLoopL2m": 0.91,
-        "drivingScore": 39.42
-      }
-    ],
-    "takeaway": "UniAD-Tiny follows the logged path more closely, but VAD earns a higher Driving Score when the simulator runs the policy."
-  }
+  "methodNotes": "Table IV lists 27 driving methods and one general-control reference, DreamerV3. Dates indicate the first arXiv submission. Code means a public implementation, Eval means evaluation code, and N/A means the authors could not verify either by the review date."
 };

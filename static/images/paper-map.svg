@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="832" viewBox="0 0 1240 832"
      role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
   <title id="title">Awesome WAM-AD · Complete paper map</title>
-  <desc id="desc">Six routes group 292 references into 24 topics. Circles show the number of references assigned to each topic. Each reference appears once.</desc>
+  <desc id="desc">Six routes group 288 references into 24 topics. Circles show the number of references assigned to each topic. Each reference appears once.</desc>
   <defs>
     <linearGradient id="ground" x2="0%" y2="100%">
       <stop stop-color="#f6faff"/><stop offset="1" stop-color="#ffffff"/>
@@ -33,10 +33,10 @@
   <g font-size="21" fill="#475e80">
     <text x="710" y="57"><tspan fill="#173463" font-size="28" font-weight="700">6</tspan> areas</text>
     <text x="850" y="57"><tspan fill="#173463" font-size="28" font-weight="700">24</tspan> topics</text>
-    <text x="1015" y="57"><tspan fill="#173463" font-size="28" font-weight="700">292</tspan> references</text>
+    <text x="1015" y="57"><tspan fill="#173463" font-size="28" font-weight="700">288</tspan> references</text>
     <path d="M820 34V65 M985 34V65" stroke="#c1d0e6" stroke-width="2"/>
   </g>
-  <g data-area="World models" data-count="85" color="#1558c5">
+  <g data-area="World models" data-count="84" color="#1558c5">
     <path d="M42 432.5L42 432.5V181Q42 174 48 168L55 161Q61 155 68 155H1063" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
     <path d="M357 155H1063" stroke="#fff" stroke-width="2" stroke-dasharray="11 10" opacity=".58"/>
     <rect x="112" y="127" width="245" height="78" rx="13" fill="currentColor" opacity=".14"/>
@@ -44,7 +44,7 @@
     <rect x="112" y="123" width="245" height="78" rx="13" fill="currentColor" opacity=".06"/>
     <path d="M112 136a13 13 0 0 1 13-13v78a13 13 0 0 1-13-13Z" fill="currentColor"/>
     <text x="142" y="158" font-size="20" font-weight="700" fill="currentColor">World models</text>
-    <text x="142" y="185" font-size="18" fill="#364863">85 references</text>
+    <text x="142" y="185" font-size="18" fill="#364863">84 references</text>
     <g transform="translate(499 155)" data-topic="Generation" data-count="45" text-anchor="middle">
       <circle cy="3" r="24" fill="currentColor" opacity=".18"/>
       <circle r="24" fill="#fff"/>
@@ -59,11 +59,11 @@
       <text y="7" font-size="20" font-weight="700" fill="currentColor">25</text>
       <text y="49" font-size="19" fill="#152b4b">Simulation</text>
     </g>
-    <g transform="translate(1063 155)" data-topic="Driving policies" data-count="15" text-anchor="middle">
+    <g transform="translate(1063 155)" data-topic="Driving policies" data-count="14" text-anchor="middle">
       <circle cy="3" r="24" fill="currentColor" opacity=".18"/>
       <circle r="24" fill="#fff"/>
       <circle r="20" fill="#fff" stroke="currentColor" stroke-width="4"/>
-      <text y="7" font-size="20" font-weight="700" fill="currentColor">15</text>
+      <text y="7" font-size="20" font-weight="700" fill="currentColor">14</text>
       <text y="49" font-size="19" fill="#152b4b">Driving policies</text>
     </g>
   </g>
@@ -148,7 +148,7 @@
       <text y="71" font-size="19" fill="#152b4b">benchmarks</text>
     </g>
   </g>
-  <g data-area="Foundations" data-count="46" color="#455b78">
+  <g data-area="Foundations" data-count="43" color="#455b78">
     <path d="M42 432.5L74 464.5V462Q74 469 80 475L87 482Q93 488 100 488H1099" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
     <path d="M357 488H1099" stroke="#fff" stroke-width="2" stroke-dasharray="11 10" opacity=".58"/>
     <rect x="112" y="460" width="245" height="78" rx="13" fill="currentColor" opacity=".14"/>
@@ -156,7 +156,7 @@
     <rect x="112" y="456" width="245" height="78" rx="13" fill="currentColor" opacity=".06"/>
     <path d="M112 469a13 13 0 0 1 13-13v78a13 13 0 0 1-13-13Z" fill="currentColor"/>
     <text x="142" y="491" font-size="20" font-weight="700" fill="currentColor">Foundations</text>
-    <text x="142" y="518" font-size="18" fill="#364863">46 references</text>
+    <text x="142" y="518" font-size="18" fill="#364863">43 references</text>
     <g transform="translate(464 488)" data-topic="Representations and prediction" data-count="24" text-anchor="middle">
       <circle cy="3" r="24" fill="currentColor" opacity=".18"/>
       <circle r="24" fill="#fff"/>
@@ -165,11 +165,11 @@
       <text y="49" font-size="19" fill="#152b4b">Representations</text>
       <text y="71" font-size="19" fill="#152b4b">and prediction</text>
     </g>
-    <g transform="translate(675 488)" data-topic="Model-based RL" data-count="16" text-anchor="middle">
+    <g transform="translate(675 488)" data-topic="Model-based RL" data-count="13" text-anchor="middle">
       <circle cy="3" r="24" fill="currentColor" opacity=".18"/>
       <circle r="24" fill="#fff"/>
       <circle r="20" fill="#fff" stroke="currentColor" stroke-width="4"/>
-      <text y="7" font-size="20" font-weight="700" fill="currentColor">16</text>
+      <text y="7" font-size="20" font-weight="700" fill="currentColor">13</text>
       <text y="49" font-size="19" fill="#152b4b">Model-based RL</text>
     </g>
     <g transform="translate(887 488)" data-topic="Driving architectures" data-count="5" text-anchor="middle">

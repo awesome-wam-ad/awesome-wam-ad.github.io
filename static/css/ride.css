@@ -76,11 +76,27 @@
 .ride-on #routes[data-lens=years] .station.gap-stop>i{height:7px;width:7px;border:1px solid #acbdd8;box-shadow:none}
 #chase{display:none}
 .ride-on.depth #chase{display:block;position:relative;margin:0 14px 6px;border-radius:12px;overflow:hidden;background:#173359;isolation:isolate}
-#chase-scene{width:100%;height:clamp(232px,32vh,346px);display:block}
-#chase-overhead{position:absolute;display:flex;align-items:center;gap:6px;top:10px;right:10px;padding:5px 9px;border:1px solid #e5f4ff66;color:white;background:#071d41be;border-radius:7px;font-size:11.5px;font-weight:590}
-#chase-overhead:hover{background:#123d75}
-#chase-sign{position:absolute;outline-offset:1px}
-#chase-sign:focus-visible{outline-color:white}
+#chase-scene{width:100%;height:clamp(249px,35vh,376px);display:block}
+.ride-on.depth.wide .map-layout{grid-template-columns:minmax(0,1fr)}
+.ride-on.depth.wide .map-browser{contain:initial;border:0;border-top:1px solid var(--line)}
+.ride-on.depth.wide #map-results{height:300px;flex:none}
+.ride-on.depth.wide #chase-scene{height:clamp(245px,min(68vw,60vh),650px)}
+#chase.road-loading:after{position:absolute;inset:45% 0 auto;content:"Loading road scene…";color:white;font-size:13px;text-align:center}
+#chase:before{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(#061d3836,transparent 24%,transparent 78%,#04162970)}
+.road-tools,#chase-sign,#chase-location{position:absolute;display:flex;align-items:center;gap:6px;z-index:1;color:white}
+.road-tools{top:11px;right:11px}
+.road-tools.road-switches{top:auto;bottom:11px}
+.road-tools button,#chase-sign{display:flex;align-items:center;gap:6px;border:1px solid #e5f4ff66;color:white;background:#051b32d9;border-radius:7px;font-size:11.5px;padding:6px 9px;line-height:16px;font-weight:590;outline-offset:1px;backdrop-filter:blur(6px)}
+#chase-sign{top:11px;left:11px;max-width:49%;font-size:13px;gap:8px}
+#chase-sign b{font-variant-numeric:tabular-nums;color:#63f6da;border-right:1px solid #d2fffc61;padding-right:8px}
+#chase-sign span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#chase .ico{flex-shrink:0;width:15px;height:15px}
+#chase button:focus-visible{outline-color:white}
+#chase button:hover{background:#113e65}
+#chase-vision[aria-pressed=true]{color:#74f6e8;border-color:#7ce4d6b8}
+#chase-location{left:13px;bottom:12px;align-items:flex-start;flex-direction:column;font-size:13px;line-height:1.25;gap:2px;text-shadow:0 1px 5px #030d16,0 1px 2px #030d16;pointer-events:none}
+#chase-location span{text-transform:uppercase;font-size:9px;font-weight:700;letter-spacing:.1em}
+.road-range{position:absolute;left:0;top:0;color:#a8fff6;background:#043338da;font:600 10px/1.3 ui-monospace,monospace;border-radius:3px;padding:1px 4px;pointer-events:none}
 .ride-on.depth .route-panel{--row:clamp(32px,4.5vh,43px)}
 .ride-on.depth .route-name{min-height:0;flex-direction:row;align-items:center;justify-content:space-between;padding:4px 7px;line-height:1.05;border-radius:6px;gap:2px}
 .ride-on.depth .route-name span{font-size:11px;letter-spacing:-.025em}
@@ -144,9 +160,15 @@
  #ride-key span:not(:first-child) b{display:none}
  .ride-on #routes[data-lens=years] .station.destination>i{outline-width:1px;outline-offset:1px}
  .ride-on.depth #chase{margin:5px 7px 4px;border-radius:8px}
- #chase-overhead{font-size:10px;top:6px;right:6px;padding:4px 6px}
- #chase-overhead .ico{display:none}
- #chase-scene{height:clamp(154px,48vw,247px)}
+ .road-tools{top:6px;right:6px;gap:4px}
+ .road-tools.road-switches{bottom:6px}
+ #chase-overhead .ico,#chase-vision span,#chase-camera span{display:none}
+ #chase-sign,.road-tools button{font-size:10px;gap:4px;padding:5px 7px}
+ #chase-sign{left:6px;top:6px;max-width:calc(100% - 122px);font-size:11px}
+ #chase-sign b{padding-right:5px}
+ #chase-location{left:8px;bottom:7px;font-size:11px}
+ #chase-location span{font-size:8px}
+ #chase-scene{height:clamp(182px,55vw,288px)}
  .ride-on.depth .route-panel{--row:clamp(30px,4.65vh,39px)}
  .ride-on.depth .route-name{padding:3px 2px 3px 4px}
  .ride-on.depth .route-name span{font-size:10px}

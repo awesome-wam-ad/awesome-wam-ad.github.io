@@ -61,10 +61,10 @@ const PAPERS = [
     "id": 6,
     "authors": "J.-J. Hwang et al.",
     "title": "EMMA: End-to-End Multimodal Model for Autonomous Driving",
-    "year": 2024,
-    "venue": "arXiv",
+    "year": 2025,
+    "venue": "TMLR",
     "url": "https://arxiv.org/abs/2410.23262",
-    "doi": "10.48550/arXiv.2410.23262",
+    "doi": null,
     "category": "Foundations",
     "topic": "Driving architectures",
     "model": "EMMA",
@@ -149,7 +149,7 @@ const PAPERS = [
   },
   {
     "id": 13,
-    "authors": "Y. Guan et al.",
+    "authors": "Y. Guan, H. Liao, Z. Li, J. Hu, R. Yuan, Y. Li, G. Zhang, and C. Xu",
     "title": "World Models for Autonomous Driving: An Initial Survey",
     "year": 2024,
     "venue": "IEEE T-IV",
@@ -337,7 +337,7 @@ const PAPERS = [
   },
   {
     "id": 28,
-    "authors": "S. Tu et al.",
+    "authors": "S. Tu, X. Zhou, D. Liang, X. Jiang, Y. Zhang, X. Li, and X. Bai",
     "title": "The role of world models in shaping autonomous driving: A comprehensive survey",
     "year": 2026,
     "venue": "Front. Comput. Sci.",
@@ -383,12 +383,12 @@ const PAPERS = [
   },
   {
     "id": 32,
-    "authors": "B. Hou et al.",
+    "authors": "B. Hou, G. Li, J. Jia, T. An, X. Guo, S. Leng, H. Geng, Y. Ze, T. Harada, P. Torr, O. Mees, M. Pollefeys, Z. Liu, J. Wu, P. Abbeel, J. Malik, Y. Du, and J. Yang",
     "title": "World Model for Robot Learning: A Comprehensive Survey",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "Int. J. Robot. Res.",
     "url": "https://arxiv.org/abs/2605.00080",
-    "doi": "10.48550/arXiv.2605.00080",
+    "doi": "10.1177/02783649261488980",
     "category": "Surveys",
     "topic": "Embodied intelligence",
     "project": "https://ntumars.github.io/wm-robot-survey/",
@@ -547,9 +547,9 @@ const PAPERS = [
     "authors": "C. Shi, J. Xu, S. Shi, K. Sheng, B. Zhang, and L. Jiang",
     "title": "DriveWAM: Video Generative Priors Enable Scalable World-Action Modeling for Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2605.28544",
-    "doi": "10.48550/arXiv.2605.28544",
+    "doi": null,
     "category": "World action models",
     "topic": "Cascaded prediction and planning",
     "model": "DriveWAM",
@@ -558,12 +558,12 @@ const PAPERS = [
   },
   {
     "id": 46,
-    "authors": "F. Jia et al.",
+    "authors": "F. Jia, L. Liu, Z. Song, C. Jia, H. Ye, X. Hao, and L. Chen",
     "title": "DriveWorld-VLA: Unified Latent-Space World Modeling with Vision-Language-Action for Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "ICML",
     "url": "https://arxiv.org/abs/2602.06521",
-    "doi": "10.48550/arXiv.2602.06521",
+    "doi": null,
     "category": "World action models",
     "topic": "Cascaded prediction and planning",
     "model": "DriveWorld-VLA",
@@ -622,10 +622,10 @@ const PAPERS = [
     "id": 51,
     "authors": "V. Micheli, E. Alonso, and F. Fleuret",
     "title": "Transformers are Sample-Efficient World Models",
-    "year": 2022,
-    "venue": "arXiv",
+    "year": 2023,
+    "venue": "ICLR",
     "url": "https://arxiv.org/abs/2209.00588",
-    "doi": "10.48550/arXiv.2209.00588",
+    "doi": null,
     "category": "Foundations",
     "topic": "Representations and prediction",
     "model": "IRIS",
@@ -661,12 +661,12 @@ const PAPERS = [
   },
   {
     "id": 54,
-    "authors": "A. v. d. Oord, O. Vinyals, and K. Kavukcuoglu",
+    "authors": "A. van den Oord, O. Vinyals, and K. Kavukcuoglu",
     "title": "Neural Discrete Representation Learning",
     "year": 2017,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/1711.00937",
-    "doi": "10.48550/arXiv.1711.00937",
+    "doi": null,
     "category": "Foundations",
     "topic": "Representations and prediction",
     "model": "VQ-VAE",
@@ -691,9 +691,9 @@ const PAPERS = [
     "authors": "J. Ho, T. Salimans, A. Gritsenko, W. Chan, M. Norouzi, and D. J. Fleet",
     "title": "Video Diffusion Models",
     "year": 2022,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2204.03458",
-    "doi": "10.48550/arXiv.2204.03458",
+    "doi": "10.52202/068431-0628",
     "category": "Foundations",
     "topic": "Representations and prediction",
     "project": "https://video-diffusion.github.io/",
@@ -757,10 +757,10 @@ const PAPERS = [
     "id": 61,
     "authors": "X. Liu, C. Gong, and Q. Liu",
     "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
-    "year": 2022,
-    "venue": "arXiv",
+    "year": 2023,
+    "venue": "ICLR",
     "url": "https://arxiv.org/abs/2209.03003",
-    "doi": "10.48550/arXiv.2209.03003",
+    "doi": null,
     "category": "Foundations",
     "topic": "Representations and prediction",
     "model": "Rectified flow",
@@ -826,9 +826,9 @@ const PAPERS = [
     "authors": "A. Bardes, Q. Garrido, J. Ponce, X. Chen, M. Rabbat, Y. LeCun, M. Assran, and N. Ballas",
     "title": "Revisiting Feature Prediction for Learning Visual Representations from Video",
     "year": 2024,
-    "venue": "arXiv",
+    "venue": "TMLR",
     "url": "https://arxiv.org/abs/2404.08471",
-    "doi": "10.48550/arXiv.2404.08471",
+    "doi": null,
     "category": "Foundations",
     "topic": "Representations and prediction",
     "model": "V-JEPA",
@@ -878,17 +878,6 @@ const PAPERS = [
   },
   {
     "id": 70,
-    "authors": "J. Schmidhuber",
-    "title": "Making the world differentiable: On using self-supervised fully recurrent neural networks for dynamic reinforcement learning and planning in non-stationary environments",
-    "year": 1990,
-    "venue": "TU Munich",
-    "url": "https://people.idsia.ch/~juergen/FKI-126-90ocr.pdf",
-    "doi": null,
-    "category": "Foundations",
-    "topic": "Model-based RL"
-  },
-  {
-    "id": 71,
     "authors": "S. Zeng et al.",
     "title": "FutureSightDrive: Thinking Visually with Spatio-Temporal CoT for Autonomous Driving",
     "year": 2025,
@@ -902,7 +891,7 @@ const PAPERS = [
     "project": "https://miv-xjtu.github.io/FSDrive.github.io/"
   },
   {
-    "id": 72,
+    "id": 71,
     "authors": "T. M. Moerland, J. Broekens, A. Plaat, and C. M. Jonker",
     "title": "Model-based Reinforcement Learning: A Survey",
     "year": 2023,
@@ -913,19 +902,7 @@ const PAPERS = [
     "topic": "Embodied intelligence"
   },
   {
-    "id": 73,
-    "authors": "R. S. Sutton",
-    "title": "Dyna, an integrated architecture for learning, planning, and reacting",
-    "year": 1991,
-    "venue": "ACM SIGART Bulletin",
-    "url": "https://doi.org/10.1145/122344.122377",
-    "doi": "10.1145/122344.122377",
-    "category": "Foundations",
-    "topic": "Model-based RL",
-    "model": "Dyna"
-  },
-  {
-    "id": 74,
+    "id": 72,
     "authors": "N. Hansen, H. Su, and X. Wang",
     "title": "TD-MPC2: Scalable, robust world models for continuous control",
     "year": 2024,
@@ -939,7 +916,7 @@ const PAPERS = [
     "project": "https://www.tdmpc2.com/"
   },
   {
-    "id": 75,
+    "id": 73,
     "authors": "V. Feinberg, A. Wan, I. Stoica, M. I. Jordan, J. E. Gonzalez, and S. Levine",
     "title": "Model-Based Value Estimation for Efficient Model-Free Reinforcement Learning",
     "year": 2018,
@@ -951,13 +928,13 @@ const PAPERS = [
     "model": "MVE"
   },
   {
-    "id": 76,
-    "authors": "N. Hansen, X. Wang, and H. Su",
+    "id": 74,
+    "authors": "N. A. Hansen, H. Su, and X. Wang",
     "title": "Temporal Difference Learning for Model Predictive Control",
     "year": 2022,
-    "venue": "arXiv",
+    "venue": "ICML",
     "url": "https://arxiv.org/abs/2203.04955",
-    "doi": "10.48550/arXiv.2203.04955",
+    "doi": null,
     "category": "Foundations",
     "topic": "Model-based RL",
     "model": "TD-MPC",
@@ -965,7 +942,7 @@ const PAPERS = [
     "project": "https://www.nicklashansen.com/td-mpc/"
   },
   {
-    "id": 77,
+    "id": 75,
     "authors": "M. Janner, J. Fu, M. Zhang, and S. Levine",
     "title": "When to Trust Your Model: Model-Based Policy Optimization",
     "year": 2019,
@@ -979,13 +956,13 @@ const PAPERS = [
     "project": "https://jannerm.github.io/mbpo-www/"
   },
   {
-    "id": 78,
+    "id": 76,
     "authors": "R. Kidambi, A. Rajeswaran, P. Netrapalli, and T. Joachims",
     "title": "MOReL: Model-Based Offline Reinforcement Learning",
     "year": 2020,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2005.05951",
-    "doi": "10.48550/arXiv.2005.05951",
+    "doi": null,
     "category": "Foundations",
     "topic": "Model-based RL",
     "model": "MOReL",
@@ -993,19 +970,19 @@ const PAPERS = [
     "github": "https://github.com/aravindr93/mjrl/tree/v2/projects/morel"
   },
   {
-    "id": 79,
+    "id": 77,
     "authors": "T. Yu, A. Kumar, R. Rafailov, A. Rajeswaran, S. Levine, and C. Finn",
     "title": "COMBO: Conservative Offline Model-Based Policy Optimization",
     "year": 2021,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2102.08363",
-    "doi": "10.48550/arXiv.2102.08363",
+    "doi": null,
     "category": "Foundations",
     "topic": "Model-based RL",
     "model": "COMBO"
   },
   {
-    "id": 80,
+    "id": 78,
     "authors": "T. Yu et al.",
     "title": "MOPO: Model-based offline policy optimization",
     "year": 2020,
@@ -1018,7 +995,7 @@ const PAPERS = [
     "github": "https://github.com/tianheyu927/mopo"
   },
   {
-    "id": 81,
+    "id": 79,
     "authors": "J. Schrittwieser et al.",
     "title": "Mastering Atari, Go, chess and shogi by planning with a learned model",
     "year": 2020,
@@ -1031,13 +1008,13 @@ const PAPERS = [
     "project": "https://deepmind.google/blog/muzero-mastering-go-chess-shogi-and-atari-without-rules/"
   },
   {
-    "id": 82,
+    "id": 80,
     "authors": "K. Chua, R. Calandra, R. McAllister, and S. Levine",
     "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
     "year": 2018,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/1805.12114",
-    "doi": "10.48550/arXiv.1805.12114",
+    "doi": null,
     "category": "Foundations",
     "topic": "Model-based RL",
     "model": "PETS",
@@ -1045,7 +1022,7 @@ const PAPERS = [
     "project": "https://sites.google.com/view/drl-in-a-handful-of-trials/"
   },
   {
-    "id": 83,
+    "id": 81,
     "authors": "A. Hu et al.",
     "title": "Model-Based Imitation Learning for Urban Driving",
     "year": 2022,
@@ -1059,7 +1036,7 @@ const PAPERS = [
     "project": "https://wayve.ai/thinking/learning-a-world-model-and-a-driving-policy/"
   },
   {
-    "id": 84,
+    "id": 82,
     "authors": "F. Bartoccioni, E. Ramzi, V. Besnier, S. Venkataramanan, T.-H. Vu, Y. Xu, L. Chambon, S. Gidaris, S. Odabas, D. Hurych et al.",
     "title": "VaViM and VaVAM: Autonomous Driving through Video Generative Modeling",
     "year": 2025,
@@ -1073,7 +1050,7 @@ const PAPERS = [
     "github": "https://github.com/valeoai/VideoActionModel"
   },
   {
-    "id": 85,
+    "id": 83,
     "authors": "X. Wang, Z. Zhu, G. Huang, X. Chen, J. Zhu, and J. Lu",
     "title": "DriveDreamer: Towards Real-World-Drive World Models for Autonomous Driving",
     "year": 2024,
@@ -1087,7 +1064,7 @@ const PAPERS = [
     "project": "https://drivedreamer.github.io/"
   },
   {
-    "id": 86,
+    "id": 84,
     "authors": "S. Gao et al.",
     "title": "Vista: A Generalizable Driving World Model with High Fidelity and Versatile Controllability",
     "year": 2024,
@@ -1101,7 +1078,7 @@ const PAPERS = [
     "project": "https://opendrivelab.com/Vista/"
   },
   {
-    "id": 87,
+    "id": 85,
     "authors": "L. Russell, A. Hu, L. Bertoni, G. Fedoseev, J. Shotton, E. Arani, and G. Corrado",
     "title": "GAIA-2: A Controllable Multi-View Generative World Model for Autonomous Driving",
     "year": 2025,
@@ -1114,7 +1091,7 @@ const PAPERS = [
     "project": "https://wayve.ai/thinking/gaia-2/"
   },
   {
-    "id": 88,
+    "id": 86,
     "authors": "K. Zhang et al.",
     "title": "Epona: Autoregressive Diffusion World Model for Autonomous Driving",
     "year": 2025,
@@ -1128,13 +1105,13 @@ const PAPERS = [
     "github": "https://github.com/Kevin-thu/Epona"
   },
   {
-    "id": 89,
+    "id": 87,
     "authors": "S. Mittal, A. Mousakhan, S. Galesso, K. Farid, J. Dienert, R. Sahay, and T. Brox",
     "title": "Orbis 2: A Hierarchical World Model for Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2607.15898v1",
-    "doi": "10.48550/arXiv.2607.15898",
+    "doi": null,
     "category": "World models",
     "topic": "Generation",
     "model": "Orbis 2",
@@ -1142,7 +1119,7 @@ const PAPERS = [
     "github": "https://github.com/lmb-freiburg/orbis2"
   },
   {
-    "id": 90,
+    "id": 88,
     "authors": "Z. Liao, P. Wei, R. Zhang, S. Chen, H. Wang, and Z. Ren",
     "title": "I2-World: Intra-Inter Tokenization for Efficient Dynamic 4D Scene Forecasting",
     "year": 2025,
@@ -1155,7 +1132,7 @@ const PAPERS = [
     "github": "https://github.com/lzzzzzm/II-World"
   },
   {
-    "id": 91,
+    "id": 89,
     "authors": "S. Gu, W. Yin, B. Jin, X. Guo, J. Wang, H. Li, Q. Zhang, and X. Long",
     "title": "DOME: Taming Diffusion Model into High-Fidelity Controllable Occupancy World Model",
     "year": 2024,
@@ -1169,7 +1146,7 @@ const PAPERS = [
     "github": "https://github.com/gusongen/DOME"
   },
   {
-    "id": 92,
+    "id": 90,
     "authors": "J. Du, Y. Zhao, Z. Guo, Y. Pan, W. Hou, Z. Hao, K. Zhan, and Q. Chen",
     "title": "SparseWorld-TC: Trajectory-Conditioned Sparse Occupancy World Model",
     "year": 2026,
@@ -1182,7 +1159,7 @@ const PAPERS = [
     "github": "https://github.com/MrPicklesGG/SparseWorld-TC"
   },
   {
-    "id": 93,
+    "id": 91,
     "authors": "Y. Hu et al.",
     "title": "Solving Motion Planning Tasks with a Scalable Generative Model",
     "year": 2024,
@@ -1195,13 +1172,13 @@ const PAPERS = [
     "github": "https://github.com/HorizonRobotics/GUMP"
   },
   {
-    "id": 94,
+    "id": 92,
     "authors": "W. Wu, X. Feng, Z. Gao, and Y. Kan",
     "title": "SMART: Scalable Multi-agent Real-time Motion Generation via Next-token Prediction",
     "year": 2024,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2405.15677",
-    "doi": "10.48550/arXiv.2405.15677",
+    "doi": "10.52202/079017-3622",
     "category": "World models",
     "topic": "Generation",
     "model": "SMART",
@@ -1209,7 +1186,7 @@ const PAPERS = [
     "project": "https://smart-motion.github.io/smart/"
   },
   {
-    "id": 95,
+    "id": 93,
     "authors": "L. Rowe, R. Girgis, A. Gosselin, L. Paull, C. Pal, and F. Heide",
     "title": "Scenario Dreamer: Vectorized Latent Diffusion for Generating Driving Simulation Environments",
     "year": 2025,
@@ -1223,13 +1200,13 @@ const PAPERS = [
     "project": "https://princeton-computational-imaging.github.io/scenario-dreamer/"
   },
   {
-    "id": 96,
+    "id": 94,
     "authors": "C. Jiang, D. Zhou, J. Liu, and L. Sun",
     "title": "VectorWorld: Efficient Streaming World Model via Diffusion Flow on Vector Graphs",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "ICML",
     "url": "https://arxiv.org/abs/2603.17652",
-    "doi": "10.48550/arXiv.2603.17652",
+    "doi": null,
     "category": "World models",
     "topic": "Generation",
     "model": "VectorWorld",
@@ -1237,7 +1214,7 @@ const PAPERS = [
     "project": "https://jiangchaokang.github.io/VectorWorld/"
   },
   {
-    "id": 97,
+    "id": 95,
     "authors": "E. Karypidis, I. Kakogeorgiou, S. Gidaris, and N. Komodakis",
     "title": "DINO-Foresight: Looking into the Future with DINO",
     "year": 2025,
@@ -1251,7 +1228,7 @@ const PAPERS = [
     "github": "https://github.com/Sta8is/DINO-Foresight"
   },
   {
-    "id": 98,
+    "id": 96,
     "authors": "J. Chen, G. Xu, A. Huang, H. Zhang, Y. Li, and W. Pan",
     "title": "DF3: World modeling via decoder-free feature forecasting in autonomous navigation",
     "year": 2026,
@@ -1263,7 +1240,7 @@ const PAPERS = [
     "model": "DF3"
   },
   {
-    "id": 99,
+    "id": 97,
     "authors": "G. Boduljak, Y. Lan, C. Rupprecht, and A. Vedaldi",
     "title": "VFMF: Dense forecasting by generating vision foundation model features",
     "year": 2026,
@@ -1277,7 +1254,7 @@ const PAPERS = [
     "project": "https://vfmf.gabrijel-boduljak.com/"
   },
   {
-    "id": 100,
+    "id": 98,
     "authors": "D. Bogdoll, Y. Yang, T. Joseph, M. Yazgan, and J. M. Zöllner",
     "title": "MUVO: A Multimodal Generative World Model for Autonomous Driving with Geometric Representations",
     "year": 2025,
@@ -1290,7 +1267,7 @@ const PAPERS = [
     "github": "https://github.com/fzi-forschungszentrum-informatik/muvo"
   },
   {
-    "id": 101,
+    "id": 99,
     "authors": "G. Zhao, Y. Wang, X. Wang, Z. Zhu, Y. Tingdong, G. Huang, Y. Zai, J. Jiao, C. Xue, X. Wang et al.",
     "title": "UniDriveDreamer: A Single-Stage Multimodal World Model for Autonomous Driving",
     "year": 2026,
@@ -1302,7 +1279,7 @@ const PAPERS = [
     "model": "UniDriveDreamer"
   },
   {
-    "id": 102,
+    "id": 100,
     "authors": "Z. Liao, P. Wei, K. Mao, and S. Chen",
     "title": "LO-World: Unified BEV Latent Modeling for Joint 4D Occupancy and LiDAR Forecasting",
     "year": 2026,
@@ -1316,7 +1293,7 @@ const PAPERS = [
     "project": "https://lzzzzzm.github.io/LO-World/"
   },
   {
-    "id": 103,
+    "id": 101,
     "authors": "B. Li, J. Guo, H. Liu, Y. Zou, Y. Ding, X. Chen, H. Zhu, F. Tan, C. Zhang, T. Wang et al.",
     "title": "UniScene: Unified Occupancy-centric Driving Scene Generation",
     "year": 2025,
@@ -1330,13 +1307,13 @@ const PAPERS = [
     "project": "https://arlo0o.github.io/uniscene/"
   },
   {
-    "id": 104,
+    "id": 102,
     "authors": "R. Gao, K. Chen, E. Xie, L. Hong, Z. Li, D.-Y. Yeung, and Q. Xu",
     "title": "MagicDrive: Street View Generation with Diverse 3D Geometry Control",
-    "year": 2023,
-    "venue": "arXiv",
+    "year": 2024,
+    "venue": "ICLR",
     "url": "https://arxiv.org/abs/2310.02601",
-    "doi": "10.48550/arXiv.2310.02601",
+    "doi": null,
     "category": "World models",
     "topic": "Generation",
     "model": "MagicDrive",
@@ -1344,20 +1321,20 @@ const PAPERS = [
     "project": "https://gaoruiyuan.com/magicdrive/"
   },
   {
-    "id": 105,
+    "id": 103,
     "authors": "J. Bruce et al.",
     "title": "Genie: Generative Interactive Environments",
     "year": 2024,
-    "venue": "arXiv",
+    "venue": "ICML",
     "url": "https://arxiv.org/abs/2402.15391",
-    "doi": "10.48550/arXiv.2402.15391",
+    "doi": null,
     "category": "World models",
     "topic": "Generation",
     "model": "Genie",
     "project": "https://sites.google.com/view/genie-2024/home"
   },
   {
-    "id": 106,
+    "id": 104,
     "authors": "NVIDIA et al.",
     "title": "Cosmos World Foundation Model Platform for Physical AI",
     "year": 2025,
@@ -1371,7 +1348,7 @@ const PAPERS = [
     "github": "https://github.com/NVIDIA/Cosmos"
   },
   {
-    "id": 107,
+    "id": 105,
     "authors": "X. Ren, Y. Lu, T. Cao, R. Gao, S. Huang, A. Sabour, T. Shen, T. Pfaff, J. Z. Wu, R. Chen, S. W. Kim, J. Gao, L. Leal-Taixe, M. Chen, S. Fidler, and H. Ling",
     "title": "Cosmos-Drive-Dreams: Scalable Synthetic Driving Data Generation with World Foundation Models",
     "year": 2025,
@@ -1385,7 +1362,7 @@ const PAPERS = [
     "github": "https://github.com/nv-tlabs/Cosmos-Drive-Dreams"
   },
   {
-    "id": 108,
+    "id": 106,
     "authors": "H. Bian, L. Kong, H. Xie, L. Pan, Y. Qiao, and Z. Liu",
     "title": "DynamicCity: Large-scale 4D occupancy generation from dynamic scenes",
     "year": 2025,
@@ -1399,7 +1376,7 @@ const PAPERS = [
     "github": "https://github.com/3DTopia/DynamicCity"
   },
   {
-    "id": 109,
+    "id": 107,
     "authors": "X. Xu, A. Liang, Y. Liu, L. Li, L. Kong, Z. Liu, and Q. Liu",
     "title": "U4D: Uncertainty-Aware 4D World Modeling from LiDAR Sequences",
     "year": 2026,
@@ -1412,13 +1389,13 @@ const PAPERS = [
     "github": "https://github.com/worldbench/U4D"
   },
   {
-    "id": 110,
+    "id": 108,
     "authors": "V. Zyrianov, H. Che, Z. Liu, and S. Wang",
     "title": "LiDARDM: Generative LiDAR Simulation in a Generated World",
-    "year": 2024,
-    "venue": "arXiv",
+    "year": 2025,
+    "venue": "ICRA",
     "url": "https://arxiv.org/abs/2404.02903",
-    "doi": "10.48550/arXiv.2404.02903",
+    "doi": "10.1109/icra55743.2025.11128001",
     "category": "World models",
     "topic": "Generation",
     "model": "LiDARDM",
@@ -1426,7 +1403,7 @@ const PAPERS = [
     "project": "https://zyrianov.org/lidardm/"
   },
   {
-    "id": 111,
+    "id": 109,
     "authors": "A. Liang, Y. Liu, Y. Yang, D. Lu, L. Li, L. Kong, H. Zhao, and W. T. Ooi",
     "title": "LiDARCrafter: Dynamic 4D World Modeling from LiDAR Sequences",
     "year": 2026,
@@ -1440,7 +1417,7 @@ const PAPERS = [
     "github": "https://github.com/worldbench/LiDARCrafter"
   },
   {
-    "id": 112,
+    "id": 110,
     "authors": "C. Diehl, Q. Sykora, B. Agro, T. Gilles, S. Casas, and R. Urtasun",
     "title": "DIO: Decomposable Implicit 4D Occupancy-Flow World Model",
     "year": 2025,
@@ -1453,13 +1430,13 @@ const PAPERS = [
     "project": "https://waabi.ai/research/dio"
   },
   {
-    "id": 113,
-    "authors": "H. Zhu, Z. Dong, K. Topollai, and A. Choromanska",
-    "title": "AD-L-JEPA: Self-Supervised Spatial World Models with Joint Embedding Predictive Architecture for Autonomous Driving with LiDAR Data",
-    "year": 2025,
-    "venue": "arXiv",
-    "url": "https://arxiv.org/abs/2501.04969v1",
-    "doi": "10.48550/arXiv.2501.04969",
+    "id": 111,
+    "authors": "H. Zhu, Z. Dong, K. Topollai, B. Sha, and A. Choromanska",
+    "title": "Self-Supervised Representation Learning with Joint Embedding Predictive Architecture for Automotive LiDAR Object Detection",
+    "year": 2026,
+    "venue": "AAAI",
+    "url": "https://arxiv.org/abs/2501.04969",
+    "doi": "10.1609/aaai.v40i16.38402",
     "category": "World models",
     "topic": "Generation",
     "model": "AD-L-JEPA",
@@ -1467,7 +1444,7 @@ const PAPERS = [
     "project": "https://ad-l-jepa.github.io/"
   },
   {
-    "id": 114,
+    "id": 112,
     "authors": "H. Zhu and A. Choromanska",
     "title": "Self-Supervised JEPA-based World Models for LiDAR Occupancy Completion and Forecasting",
     "year": 2026,
@@ -1478,7 +1455,7 @@ const PAPERS = [
     "topic": "Generation"
   },
   {
-    "id": 115,
+    "id": 113,
     "authors": "Z. Wu, J. Ni, X. Wang, Y. Guo, R. Chen, L. Lu, J. Dai, and Y. Xiong",
     "title": "HoloDrive: Holistic 2D-3D Multi-Modal Street Scene Generation for Autonomous Driving",
     "year": 2024,
@@ -1490,7 +1467,7 @@ const PAPERS = [
     "model": "HoloDrive"
   },
   {
-    "id": 116,
+    "id": 114,
     "authors": "X. Guo, Z. Wu, K. Xiong, Z. Xu, L. Zhou, G. Xu, S. Xu, H. Sun, B. Wang, G. Chen et al.",
     "title": "Genesis: Multimodal Driving Scene Generation with Spatio-Temporal and Cross-Modal Consistency",
     "year": 2025,
@@ -1504,7 +1481,7 @@ const PAPERS = [
     "project": "https://xiaomi-research.github.io/genesis/"
   },
   {
-    "id": 117,
+    "id": 115,
     "authors": "J. Feng, C. Liu, Z. Zhang, Y. Li, M. Zhou, K. Zhan, and Q. Wang",
     "title": "LanDV: Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture",
     "year": 2026,
@@ -1518,7 +1495,7 @@ const PAPERS = [
     "github": "https://github.com/fjscfy/LandV"
   },
   {
-    "id": 118,
+    "id": 116,
     "authors": "J. Guo, Y. Ding, X. Chen, S. Chen, B. Li, Y. Zou, X. Lyu, F. Tan, X. Qi, Z. Li et al.",
     "title": "DiST-4D: Disentangled Spatiotemporal Diffusion with Metric Depth for 4D Driving Scene Generation",
     "year": 2025,
@@ -1532,7 +1509,7 @@ const PAPERS = [
     "github": "https://github.com/royalmelon0505/dist4d"
   },
   {
-    "id": 119,
+    "id": 117,
     "authors": "Z. Zhu, Z. Wu, Z. Zhu, L. Zhou, H. Sun, B. Wang, K. Ma, G. Chen, H. Ye, J. Xie et al.",
     "title": "WorldSplat: Gaussian-centric feed-forward 4D scene generation for autonomous driving",
     "year": 2026,
@@ -1546,8 +1523,8 @@ const PAPERS = [
     "project": "https://wm-research.github.io/worldsplat/"
   },
   {
-    "id": 120,
-    "authors": "T. Deng, X. Chen, Y. Chen, Q. Chen, Y. Xu, L. Yang, L. Xu, Y. Zhang, B. Zhang, W. Huang et al.",
+    "id": 118,
+    "authors": "T. Deng, X. Chen, Y. Chen, Q. Chen, Y. Xu, L. Yang, L. Xu, Y. Zhang, B. Zhang, W. Huang, and H. Wang",
     "title": "GaussianDWM: 3D Gaussian Driving World Model for Unified Scene Understanding and Multi-Modal Generation",
     "year": 2026,
     "venue": "CVPR",
@@ -1559,7 +1536,7 @@ const PAPERS = [
     "github": "https://github.com/dtc111111/GaussianDWM"
   },
   {
-    "id": 121,
+    "id": 119,
     "authors": "X. Hu, M. Jia, X. Guo, Q. Zhang, X. x. Long, and W. Yin",
     "title": "DrivingWorld: Constructing World Model for Autonomous Driving via Video GPT",
     "year": 2026,
@@ -1573,13 +1550,13 @@ const PAPERS = [
     "project": "https://huxiaotaostasy.github.io/DrivingWorld/index.html"
   },
   {
-    "id": 122,
+    "id": 120,
     "authors": "B. Li, X. Jin, H. Zhu, H. Liu, R. Li, J. Guo, K. Cai, C. Ma, Y. Jin, H. Zhao, X. Yang, and W. Zeng",
     "title": "Scaling Up Occupancy-centric Driving Scene Generation: Dataset and Method",
-    "year": 2025,
-    "venue": "arXiv",
+    "year": 2026,
+    "venue": "IEEE TPAMI",
     "url": "https://arxiv.org/abs/2510.22973",
-    "doi": "10.48550/arXiv.2510.22973",
+    "doi": "10.1109/tpami.2026.3696126",
     "category": "World models",
     "topic": "Generation",
     "github": "https://github.com/Arlo0o/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/tree/v2",
@@ -1587,13 +1564,13 @@ const PAPERS = [
     "model": "UniScene v2"
   },
   {
-    "id": 123,
+    "id": 121,
     "authors": "A. Mousakhan, S. Mittal, S. Galesso, K. Farid, and T. Brox",
     "title": "Orbis: Overcoming Challenges of Long-Horizon Prediction in Driving World Models",
     "year": 2025,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2507.13162",
-    "doi": "10.48550/arXiv.2507.13162",
+    "doi": "10.52202/085713-0167",
     "category": "World models",
     "topic": "Generation",
     "model": "Orbis",
@@ -1601,26 +1578,26 @@ const PAPERS = [
     "github": "https://github.com/lmb-freiburg/orbis"
   },
   {
-    "id": 124,
+    "id": 122,
     "authors": "J. Wang, Y. Yao, X. Feng, H. Wu, Y. Wang, Q. Huang, Y. Ma, and X. Zhu",
     "title": "STAGE: A Stream-Centric Generative World Model for Long-Horizon Driving-Scene Simulation",
     "year": 2025,
-    "venue": "arXiv",
+    "venue": "IROS",
     "url": "https://arxiv.org/abs/2506.13138",
-    "doi": "10.48550/arXiv.2506.13138",
+    "doi": "10.1109/iros60139.2025.11246734",
     "category": "World models",
     "topic": "Generation",
     "model": "STAGE",
     "project": "https://4dvlab.github.io/STAGE/"
   },
   {
-    "id": 125,
+    "id": 123,
     "authors": "R. Gao, K. Chen, B. Xiao, L. Hong, Z. Li, and Q. Xu",
     "title": "MagicDrive-V2: High-Resolution Long Video Generation for Autonomous Driving with Adaptive Control",
-    "year": 2024,
-    "venue": "arXiv",
+    "year": 2025,
+    "venue": "ICCV",
     "url": "https://arxiv.org/abs/2411.13807",
-    "doi": "10.48550/arXiv.2411.13807",
+    "doi": "10.1109/iccv51701.2025.02612",
     "category": "World models",
     "topic": "Generation",
     "model": "MagicDrive-V2",
@@ -1628,7 +1605,7 @@ const PAPERS = [
     "github": "https://github.com/flymin/MagicDrive-V2"
   },
   {
-    "id": 126,
+    "id": 124,
     "authors": "J. Bae and H. Y. Kim",
     "title": "Do Occupancy World Models Really Follow Actions?",
     "year": 2026,
@@ -1639,7 +1616,7 @@ const PAPERS = [
     "topic": "Generation and response"
   },
   {
-    "id": 127,
+    "id": 125,
     "authors": "C. M. Jiang et al.",
     "title": "SceneDiffuser: Efficient and Controllable Driving Simulation Initialization and Rollout",
     "year": 2024,
@@ -1652,7 +1629,7 @@ const PAPERS = [
     "project": "https://waymo.com/research/scenediffuser-efficient-and-controllable-driving-simulation-initialization/"
   },
   {
-    "id": 128,
+    "id": 126,
     "authors": "S. Tan, J. Lambert, H. Jeon, S. Kulshrestha, Y. Bai, J. Luo, D. Anguelov, M. Tan, and C. M. Jiang",
     "title": "SceneDiffuser++: City-Scale Traffic Simulation via a Generative World Model",
     "year": 2025,
@@ -1665,7 +1642,7 @@ const PAPERS = [
     "project": "https://waymo.com/research/scenediffuser-city-scale-traffic-simulation-via-a-generative-world-model/"
   },
   {
-    "id": 129,
+    "id": 127,
     "authors": "M. Pourkeshavarz, T. Liu, and N. Rhinehart",
     "title": "AutoWorld: Learning Multi-Agent Traffic Simulation with Self-Supervised World Models",
     "year": 2026,
@@ -1678,7 +1655,7 @@ const PAPERS = [
     "project": "https://leaf.utias.utoronto.ca/publication/pourkeshavarz-2026-autoworld/"
   },
   {
-    "id": 130,
+    "id": 128,
     "authors": "T. Liu, S. Zhao, M. Pourkeshavarz, W. Li, and N. Rhinehart",
     "title": "OccSim: Multi-kilometer Simulation with Long-horizon Occupancy World Models",
     "year": 2026,
@@ -1692,7 +1669,7 @@ const PAPERS = [
     "github": "https://github.com/Orbis36/OccSim"
   },
   {
-    "id": 131,
+    "id": 129,
     "authors": "C. Feng, J. Wang, H. Wang, P. Feng, X. Bai, H. He, and X. Liu",
     "title": "WorldOcc: A Real-Time Occupancy Simulator Towards Closed-Loop Evaluation with Diverse and Learnable Traffic Behaviors",
     "year": 2026,
@@ -1704,7 +1681,7 @@ const PAPERS = [
     "model": "WorldOcc"
   },
   {
-    "id": 132,
+    "id": 130,
     "authors": "Z. Yang, Y. Chen, J. Wang, S. Manivasagam, W.-C. Ma, A. J. Yang, and R. Urtasun",
     "title": "UniSim: A Neural Closed-Loop Sensor Simulator",
     "year": 2023,
@@ -1717,13 +1694,13 @@ const PAPERS = [
     "project": "https://waabi.ai/research/unisim"
   },
   {
-    "id": 133,
+    "id": 131,
     "authors": "X. Yang et al.",
     "title": "DriveArena: A Closed-loop Generative Simulation Platform for Autonomous Driving",
-    "year": 2024,
-    "venue": "arXiv",
+    "year": 2025,
+    "venue": "ICCV",
     "url": "https://arxiv.org/abs/2408.00415",
-    "doi": "10.48550/arXiv.2408.00415",
+    "doi": "10.1109/iccv51701.2025.02500",
     "category": "World models",
     "topic": "Simulation",
     "model": "DriveArena",
@@ -1731,13 +1708,13 @@ const PAPERS = [
     "project": "https://pjlab-adg.github.io/DriveArena/"
   },
   {
-    "id": 134,
+    "id": 132,
     "authors": "B. Li et al.",
     "title": "OmniNWM: Omniscient Driving Navigation World Models",
-    "year": 2025,
-    "venue": "arXiv",
+    "year": 2026,
+    "venue": "ECCV",
     "url": "https://arxiv.org/abs/2510.18313",
-    "doi": "10.48550/arXiv.2510.18313",
+    "doi": "10.1007/978-3-032-37624-4_12",
     "category": "World models",
     "topic": "Simulation",
     "model": "OmniNWM",
@@ -1745,7 +1722,7 @@ const PAPERS = [
     "github": "https://github.com/Ma-Zhuang/OmniNWM"
   },
   {
-    "id": 135,
+    "id": 133,
     "authors": "J. Hu, Y. Chang, P. Wang, Z. Fu, C. Liu, C. Yu, and J. Lai",
     "title": "Making the World React Realistically: A Closed-Loop Interactive World Model for Autonomous Driving",
     "year": 2026,
@@ -1756,7 +1733,7 @@ const PAPERS = [
     "topic": "Simulation"
   },
   {
-    "id": 136,
+    "id": 134,
     "authors": "S. Hagedorn, L. Donkov, A. Distelzweig, and A. P. Condurache",
     "title": "When Planners Meet Reality: How Learned, Reactive Traffic Agents Shift nuPlan Benchmarks",
     "year": 2025,
@@ -1768,7 +1745,7 @@ const PAPERS = [
     "github": "https://github.com/boschresearch/interactive-closed-loop"
   },
   {
-    "id": 137,
+    "id": 135,
     "authors": "Z. Zhang et al.",
     "title": "ReactSim-Bench: Benchmarking Reactive Behavior World Model Simulation in Autonomous Driving",
     "year": 2026,
@@ -1781,13 +1758,13 @@ const PAPERS = [
     "github": "https://github.com/Thinklab-SJTU/ReactSim-Bench"
   },
   {
-    "id": 138,
-    "authors": "H. Zhou et al.",
+    "id": 136,
+    "authors": "H. Zhou, L. Lin, J. Wang, Y. Lu, D. Bai, B. Liu, Y. Wang, A. Geiger, and Y. Liao",
     "title": "HUGSIM: A Real-Time, Photo-Realistic and Closed-Loop Simulator for Autonomous Driving",
-    "year": 2024,
-    "venue": "arXiv",
+    "year": 2026,
+    "venue": "IEEE TPAMI",
     "url": "https://arxiv.org/abs/2412.01718",
-    "doi": "10.48550/arXiv.2412.01718",
+    "doi": "10.1109/tpami.2025.3647952",
     "category": "World models",
     "topic": "Simulation",
     "model": "HUGSIM",
@@ -1795,13 +1772,13 @@ const PAPERS = [
     "project": "https://xdimlab.github.io/HUGSIM/"
   },
   {
-    "id": 139,
+    "id": 137,
     "authors": "J. Yang, K. Chitta, S. Gao, L. Chen, Y. Shao, X. Jia, H. Li, A. Geiger, X. Yue, and L. Chen",
     "title": "ReSim: Reliable World Simulation for Autonomous Driving",
     "year": 2025,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2506.09981",
-    "doi": "10.48550/arXiv.2506.09981",
+    "doi": "10.52202/085713-5591",
     "category": "World models",
     "topic": "Simulation",
     "model": "ReSim",
@@ -1809,7 +1786,7 @@ const PAPERS = [
     "project": "https://opendrivelab.com/ReSim"
   },
   {
-    "id": 140,
+    "id": 138,
     "authors": "T. Yang, C. Wang, Z. Wen, T. Luo, T. Chen, Z. Zhou, J. Gao, and W. Chen",
     "title": "DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation",
     "year": 2026,
@@ -1823,7 +1800,7 @@ const PAPERS = [
     "github": "https://github.com/young-tianyi/driveverse"
   },
   {
-    "id": 141,
+    "id": 139,
     "authors": "A. Basant, A. Kar, D. Paschalidou, F. Wei, F. Ferroni, G. G. Cobo, H. Turki, H. Ling, J. Seo, J. Lucas, J. Z. Wu, J. Wang, J. Lorraine, J. Gao, K. He, K. Tothova, K. Xie, M. Tyszkiewicz, Q. Wu, R. de Lutio, R. Li, S. Fidler, S. W. Kim, T. Shen, T. Cao, T. Pfaff, W. Lew, X. Wu, X. Ren, Y. Lu, Y. Zhang, Z. Gojcic, and Z. Wang",
     "title": "NVIDIA OmniDreams: Real-Time Generative World Model for Closed-Loop Autonomous Vehicle Simulation",
     "year": 2026,
@@ -1837,7 +1814,7 @@ const PAPERS = [
     "github": "https://github.com/nv-tlabs/omni-dreams"
   },
   {
-    "id": 142,
+    "id": 140,
     "authors": "J. Wang, Z. Zhang, H. Guan, T. Zhou, H. Cui, Z. Zhu, Y. Zheng, C. Wang, X. Chen, Z. Yang et al.",
     "title": "BehaviorWorldGen: Closing the Loop between Action Models and World Simulators via Controllable Behavior-Aware Structured World Generation",
     "year": 2026,
@@ -1850,7 +1827,7 @@ const PAPERS = [
     "project": "https://behaviorworldgen.github.io/"
   },
   {
-    "id": 143,
+    "id": 141,
     "authors": "GWM Team, XPeng Inc.",
     "title": "X-World: Controllable Ego-Centric Multi-Camera World Models for Scalable End-to-End Driving",
     "year": 2026,
@@ -1863,7 +1840,7 @@ const PAPERS = [
     "project": "https://x-world-1.github.io/"
   },
   {
-    "id": 144,
+    "id": 142,
     "authors": "T. Li, L. Chen, C. Wang, H. Liu, K. Chitta, Z. Yang, Y. Lu, N. Ye, Y. Qiu, Y. Wang et al.",
     "title": "World Engine: Towards the Era of Post-Training for Autonomous Driving",
     "year": 2026,
@@ -1877,7 +1854,7 @@ const PAPERS = [
     "github": "https://github.com/OpenDriveLab/WorldEngine"
   },
   {
-    "id": 145,
+    "id": 143,
     "authors": "H. Lin et al.",
     "title": "RoXDrive: Closed-Loop Reinforcement Learning for End-to-End Autonomous Driving via Action-Faithful Rollouts",
     "year": 2026,
@@ -1891,7 +1868,7 @@ const PAPERS = [
     "github": "https://github.com/Hongbin98/RoXDrive"
   },
   {
-    "id": 146,
+    "id": 144,
     "authors": "Z. Sheng, Z. Huang, Y. Luo, Z. Wan, B. Wang, S. Ahn, D. A. Noyce, and S. Chen",
     "title": "Breaking survivorship bias in driving world models",
     "year": 2026,
@@ -1903,18 +1880,7 @@ const PAPERS = [
     "project": "https://zihaosheng.github.io/NWM/"
   },
   {
-    "id": 147,
-    "authors": "G. Bari and L. Palkovics",
-    "title": "Self driving algorithm for an active four wheel drive racecar",
-    "year": 2025,
-    "venue": "arXiv",
-    "url": "https://arxiv.org/abs/2506.06077",
-    "doi": "10.48550/arXiv.2506.06077",
-    "category": "World models",
-    "topic": "Driving policies"
-  },
-  {
-    "id": 148,
+    "id": 145,
     "authors": "Y. Qu, J. Chen, and S. Labi",
     "title": "Jev with Foresight: Safe Language-Guided Autonomous Driving via a Language World Model",
     "year": 2026,
@@ -1927,20 +1893,20 @@ const PAPERS = [
     "project": "https://ys-qu.github.io/jev-ad-website/"
   },
   {
-    "id": 149,
+    "id": 146,
     "authors": "Z. Xiong, X. Ye, B. Yaman, S. Cheng, Y. Lu, J. Luo, N. Jacobs, and L. Ren",
     "title": "UniDrive-WM: Unified Understanding, Planning and Generation World Model for Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "ECCV",
     "url": "https://arxiv.org/abs/2601.04453",
-    "doi": "10.48550/arXiv.2601.04453",
+    "doi": "10.1007/978-3-032-37252-9_21",
     "category": "World models",
     "topic": "Driving policies",
     "model": "UniDrive-WM",
     "project": "https://unidrive-wm.github.io/UniDrive-WM/"
   },
   {
-    "id": 150,
+    "id": 147,
     "authors": "M. Goff, G. Hogan, G. Hotz, A. du Parc Locmaria, K. Raczy, H. Schäfer, A. Shihadeh, W. Zhang, and Y. Yousfi",
     "title": "Learning to Drive from a World Model",
     "year": 2025,
@@ -1952,7 +1918,7 @@ const PAPERS = [
     "project": "https://blog.comma.ai/mlsim/"
   },
   {
-    "id": 151,
+    "id": 148,
     "authors": "J. DeCastro, T. Balch, E. Sumner, D. Gopinath, L. Dees, P. R. Gomez, E. Weiss, M. Applegate-Kenton, T. Rowell, J. Leonard, A. Balachandran, and G. Rosman",
     "title": "Dream to Assist: Intent-Conditioned World Models for Shared Vehicle Control",
     "year": 2026,
@@ -1964,20 +1930,20 @@ const PAPERS = [
     "model": "Dream2Assist"
   },
   {
-    "id": 152,
+    "id": 149,
     "authors": "X. Gui, M. Zhang, T. Yan, W. Han, J. Gong, F. Tan, C. z. Xu, and J. Shen",
     "title": "Bridging Scene Generation and Planning: Driving with World Model via Unifying Vision and Motion Representation",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2603.14948",
-    "doi": "10.48550/arXiv.2603.14948",
+    "doi": null,
     "category": "World models",
     "topic": "Driving policies",
     "model": "WorldDrive",
     "github": "https://github.com/TabGuigui/WorldDrive"
   },
   {
-    "id": 153,
+    "id": 150,
     "authors": "Z. Yao et al.",
     "title": "Discrete-WAM: Unified Discrete Vision-Action Token Editing for World-Policy Learning",
     "year": 2026,
@@ -1989,7 +1955,7 @@ const PAPERS = [
     "model": "Discrete-WAM"
   },
   {
-    "id": 154,
+    "id": 151,
     "authors": "A. Liang, Y. Liu, M. Li, W. Chow, L. Kong, Y. Liao, D. Lu, Y. Yang, W. Yin, and R. Chen",
     "title": "VITAL: Visually Grounded Action Tokens for One-Step Driving Planning",
     "year": 2026,
@@ -2003,7 +1969,7 @@ const PAPERS = [
     "github": "https://github.com/worldbench/VITAL"
   },
   {
-    "id": 155,
+    "id": 152,
     "authors": "E. Santana and G. Hotz",
     "title": "Learning a Driving Simulator",
     "year": 2016,
@@ -2015,7 +1981,7 @@ const PAPERS = [
     "github": "https://github.com/commaai/research"
   },
   {
-    "id": 156,
+    "id": 153,
     "authors": "Y. LeCun",
     "title": "A path towards autonomous machine intelligence",
     "year": 2022,
@@ -2026,7 +1992,7 @@ const PAPERS = [
     "topic": "Representations and prediction"
   },
   {
-    "id": 157,
+    "id": 154,
     "authors": "NVIDIA",
     "title": "NVIDIA launches Cosmos 3, the open frontier foundation model for physical AI",
     "year": 2026,
@@ -2039,7 +2005,7 @@ const PAPERS = [
     "project": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai"
   },
   {
-    "id": 158,
+    "id": 155,
     "authors": "A. Hu, Z. Murez, N. Mohan, S. Dudas, J. Hawke, V. Badrinarayanan, R. Cipolla, and A. Kendall",
     "title": "FIERY: Future Instance Prediction in Bird’s-Eye View from Surround Monocular Cameras",
     "year": 2021,
@@ -2053,19 +2019,19 @@ const PAPERS = [
     "project": "https://anthonyhu.github.io/fiery"
   },
   {
-    "id": 159,
+    "id": 156,
     "authors": "L. Bergamini, Y. Ye, O. Scheel, L. Chen, C. Hu, L. D. Pero, B. Osinski, H. Grimmett, and P. Ondruska",
     "title": "SimNet: Learning Reactive Self-driving Simulations from Real-world Observations",
     "year": 2021,
-    "venue": "arXiv",
+    "venue": "ICRA",
     "url": "https://arxiv.org/abs/2105.12332",
-    "doi": "10.48550/arXiv.2105.12332",
+    "doi": "10.1109/icra48506.2021.9561666",
     "category": "World models",
     "topic": "Simulation",
     "model": "SimNet"
   },
   {
-    "id": 160,
+    "id": 157,
     "authors": "D. Chen, V. Koltun, and P. Krähenbühl",
     "title": "Learning to drive from a world on rails",
     "year": 2021,
@@ -2079,7 +2045,7 @@ const PAPERS = [
     "github": "https://github.com/dotchen/WorldOnRails"
   },
   {
-    "id": 161,
+    "id": 158,
     "authors": "S. Liu et al.",
     "title": "MM-Future: Multi-Mode Joint World-Action Modeling for Autonomous Driving",
     "year": 2026,
@@ -2091,20 +2057,20 @@ const PAPERS = [
     "model": "MM-Future"
   },
   {
-    "id": 162,
+    "id": 159,
     "authors": "L. Wang et al.",
     "title": "Latent-WAM: Latent World Action Modeling for End-to-End Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "ACM MM",
     "url": "https://arxiv.org/abs/2603.24581",
-    "doi": "10.48550/arXiv.2603.24581",
+    "doi": "10.1145/3767308.3835210",
     "category": "World action models",
     "topic": "Assisted policy learning",
     "model": "Latent-WAM",
     "github": "https://github.com/yukki555/Latent-WAM"
   },
   {
-    "id": 163,
+    "id": 160,
     "authors": "X. Fang, G. Kezierbieke, C. Wangxing, and H. Li",
     "title": "TrajWAM: Trajectory-Conditioned Future Learning for Vision-Language Driving",
     "year": 2026,
@@ -2117,7 +2083,7 @@ const PAPERS = [
     "github": "https://github.com/FangWD520/TrajWAM"
   },
   {
-    "id": 164,
+    "id": 161,
     "authors": "P. Tang, G. Wang, X. Ren, H. Zhao, G. Zhao, L. Hou, and C. Ma",
     "title": "InteractVLA: Self-Improving Autonomous Driving through Imagined Interaction",
     "year": 2026,
@@ -2129,8 +2095,8 @@ const PAPERS = [
     "model": "InteractVLA"
   },
   {
-    "id": 165,
-    "authors": "T. Xia et al.",
+    "id": 162,
+    "authors": "T. Xia, Y. Li, L. Zhou, J. Yao, K. Xiong, H. Sun, B. Wang, K. Ma, G. Chen, H. Ye, W. Liu, and X. Wang",
     "title": "DriveLaW: Unifying Planning and Video Generation in a Latent Driving World",
     "year": 2026,
     "venue": "CVPR",
@@ -2143,20 +2109,20 @@ const PAPERS = [
     "project": "https://xiaomi-research.github.io/drivelaw/"
   },
   {
-    "id": 166,
+    "id": 163,
     "authors": "J. Zhang, Z. Fu, Z. Xu, W. Dai, Q. Liu, and Y. Wang",
     "title": "ResWorld: Temporal Residual World Model for End-to-End Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "ICLR",
     "url": "https://arxiv.org/abs/2602.10884",
-    "doi": "10.48550/arXiv.2602.10884",
+    "doi": null,
     "category": "World action models",
     "topic": "Cascaded prediction and planning",
     "model": "ResWorld",
     "github": "https://github.com/mengtan00/ResWorld"
   },
   {
-    "id": 167,
+    "id": 164,
     "authors": "X. Li, Y. Jiang, T. Wang, L. He, Q. Huang, and Z. Guo",
     "title": "MOVER: Planning Beyond Motion",
     "year": 2026,
@@ -2168,7 +2134,7 @@ const PAPERS = [
     "model": "MOVER"
   },
   {
-    "id": 168,
+    "id": 165,
     "authors": "R. Zhong, B. Ma, X. Chen, L. Zhang, M. Feng, Y. Wang, P. Liu, and J. Ma",
     "title": "DA-WAM: Decision-Aligned Future Latents for Driving World Models",
     "year": 2026,
@@ -2181,7 +2147,7 @@ const PAPERS = [
     "github": "https://github.com/LeapWM/da-wam"
   },
   {
-    "id": 169,
+    "id": 166,
     "authors": "X. Mei, D. Zhang, H. Xie, G. Chen, H. Ye, and D. Xu",
     "title": "LVDrive: Latent Visual Representation Enhanced Vision-Language-Action Autonomous Driving Model",
     "year": 2026,
@@ -2193,7 +2159,7 @@ const PAPERS = [
     "model": "LVDrive"
   },
   {
-    "id": 170,
+    "id": 167,
     "authors": "J. Xu et al.",
     "title": "PlanWAM: Planning-Shaped Future Representations for End-to-End Autonomous Driving",
     "year": 2026,
@@ -2206,7 +2172,7 @@ const PAPERS = [
     "project": "https://jinchan9.github.io/PlanWAM_project_page/"
   },
   {
-    "id": 171,
+    "id": 168,
     "authors": "Y. Wei et al.",
     "title": "ManeuverFlow: Maneuver Hypothesis Generation with Future Evidence for Trajectory Evaluation and Refinement in End-to-End Autonomous Driving",
     "year": 2026,
@@ -2219,12 +2185,12 @@ const PAPERS = [
     "github": "https://github.com/wyh-autonomy/maneuverflow"
   },
   {
-    "id": 172,
+    "id": 169,
     "authors": "Q. Liu et al.",
-    "title": "Uni-World VLA: Interleaved World Modeling and Planning for Autonomous Driving",
+    "title": "Uni-World VLA: Depth-Aware Interleaved World Modeling and Planning for Autonomous Driving",
     "year": 2026,
     "venue": "arXiv",
-    "url": "https://arxiv.org/abs/2603.27287v1",
+    "url": "https://arxiv.org/abs/2603.27287",
     "doi": "10.48550/arXiv.2603.27287",
     "category": "World action models",
     "topic": "Joint world–action generation",
@@ -2232,20 +2198,20 @@ const PAPERS = [
     "github": "https://github.com/LogosIntelligenceLab/UniWorldVLA"
   },
   {
-    "id": 173,
+    "id": 170,
     "authors": "M. Liu et al.",
     "title": "DriveVA: Video Action Models are Zero-Shot Drivers",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "ECCV",
     "url": "https://arxiv.org/abs/2604.04198",
-    "doi": "10.48550/arXiv.2604.04198",
+    "doi": "10.1007/978-3-032-37718-0_19",
     "category": "World action models",
     "topic": "Joint world–action generation",
     "model": "DriveVA",
     "github": "https://github.com/xiaomi-mlab/DriveVA"
   },
   {
-    "id": 174,
+    "id": 171,
     "authors": "Q. Huang et al.",
     "title": "OccWAM: Occupancy World-Action Models with Joint Scene-to-Ego Flow Matching",
     "year": 2026,
@@ -2257,7 +2223,7 @@ const PAPERS = [
     "model": "OccWAM"
   },
   {
-    "id": 175,
+    "id": 172,
     "authors": "J. Liu, X. Ye, P. Jacobson, S. Park, L. Merino, Z. Li, Y. Zhang, and B. Yaman",
     "title": "DriveMoT: A Mixture of Transformers with Plug-in Visual Experts for Driving World Action Modeling",
     "year": 2026,
@@ -2270,7 +2236,7 @@ const PAPERS = [
     "project": "https://jiamingliu-jeremy.github.io/DriveMoT/"
   },
   {
-    "id": 176,
+    "id": 173,
     "authors": "D. Parikh et al.",
     "title": "PhysWAM: Physically Consistent World Action Model for Autonomous Driving",
     "year": 2026,
@@ -2282,7 +2248,7 @@ const PAPERS = [
     "model": "PhysWAM"
   },
   {
-    "id": 177,
+    "id": 174,
     "authors": "Y. Li, L. Fan, J. He, Y. Wang, Y. Chen, Z. Zhang, and T. Tan",
     "title": "Enhancing end-to-end autonomous driving with latent world model",
     "year": 2025,
@@ -2295,7 +2261,7 @@ const PAPERS = [
     "github": "https://github.com/BraveGroup/LAW"
   },
   {
-    "id": 178,
+    "id": 175,
     "authors": "Horizon Robotics World Model Team",
     "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
     "year": 2026,
@@ -2308,7 +2274,7 @@ const PAPERS = [
     "project": "https://garlicba.github.io/EponaX/"
   },
   {
-    "id": 179,
+    "id": 176,
     "authors": "J. Cui, P. Wu, T. Yang, X. Zhou, S. Zhang, and J. Zhang",
     "title": "Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching",
     "year": 2026,
@@ -2320,13 +2286,13 @@ const PAPERS = [
     "model": "MinSu-WAM"
   },
   {
-    "id": 180,
+    "id": 177,
     "authors": "D. Hafner, T. Lillicrap, M. Norouzi, and J. Ba",
     "title": "Mastering Atari with Discrete World Models",
-    "year": 2020,
-    "venue": "arXiv",
+    "year": 2021,
+    "venue": "ICLR",
     "url": "https://arxiv.org/abs/2010.02193",
-    "doi": "10.48550/arXiv.2010.02193",
+    "doi": null,
     "category": "Foundations",
     "topic": "Model-based RL",
     "model": "DreamerV2",
@@ -2334,7 +2300,7 @@ const PAPERS = [
     "project": "https://danijar.com/dreamer2"
   },
   {
-    "id": 181,
+    "id": 178,
     "authors": "D. Hafner, W. Yan, and T. Lillicrap",
     "title": "Training Agents Inside of Scalable World Models",
     "year": 2025,
@@ -2347,20 +2313,20 @@ const PAPERS = [
     "project": "https://danijar.com/dreamer4"
   },
   {
-    "id": 182,
+    "id": 179,
     "authors": "P. Yang, Y. Zheng, D. Qian, Z. Xing, Q. Zhang, L. Wang, Y. Zhang, S. Guo, Z. Xia, Q. Chen et al.",
     "title": "DreamerAD: Efficient Reinforcement Learning via Latent World Model for Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "ECCV",
     "url": "https://arxiv.org/abs/2603.24587",
-    "doi": "10.48550/arXiv.2603.24587",
+    "doi": null,
     "category": "World action models",
     "topic": "Assisted policy learning",
     "model": "DreamerAD",
     "github": "https://github.com/pengxuanyang/DreamerAD"
   },
   {
-    "id": 183,
+    "id": 180,
     "authors": "Y. Lu et al.",
     "title": "GeoWAM: Visual Geometry World Action Models for Autonomous Driving",
     "year": 2026,
@@ -2373,13 +2339,13 @@ const PAPERS = [
     "project": "https://yiren-lu.com/project_pages/geowam/"
   },
   {
-    "id": 184,
+    "id": 181,
     "authors": "S. Xie, Z. Zhang, J. Wang, J. Qu, X. Liang, L. Kong, J. Lu, H. I. Christensen, and Q. A. Chen",
     "title": "SafeDriveVLA: Navigation-Conditioned World Model Dreaming for Conflict-Aware End-to-End Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "CoRL",
     "url": "https://arxiv.org/abs/2610.20609",
-    "doi": "10.48550/arXiv.2610.20609",
+    "doi": null,
     "category": "World action models",
     "topic": "Cascaded prediction and planning",
     "model": "SafeDriveVLA",
@@ -2387,7 +2353,7 @@ const PAPERS = [
     "github": "https://github.com/ASGuard-UCI/safedrive-vla"
   },
   {
-    "id": 185,
+    "id": 182,
     "authors": "J. Pei, M. Lu, S. Ang, Y. Zhao, Z. Hu, M. Xu, H. Ding, W. Li, Z. You, J. Zheng, L. Yu, Y. Pan, J. Tao, R. Zhang, and Y. Wang",
     "title": "World4Scorer: Outcome-Grounded World Modeling for Autonomous Driving",
     "year": 2026,
@@ -2401,7 +2367,7 @@ const PAPERS = [
     "github": "https://github.com/World4Scorer/World4Scorer"
   },
   {
-    "id": 186,
+    "id": 183,
     "authors": "Y. Zheng, P. Yang, Z. Xing, Q. Zhang, Y. Zheng, Y. Gao, P. Li, T. Zhang, Z. Xia, P. Jia, X. Lang, and D. Zhao",
     "title": "World4Drive: End-to-End Autonomous Driving via Intention-Aware Physical Latent World Model",
     "year": 2025,
@@ -2414,20 +2380,20 @@ const PAPERS = [
     "github": "https://github.com/ucaszyp/World4Drive"
   },
   {
-    "id": 187,
+    "id": 184,
     "authors": "J. Li, B. Zhang, X. Jin, J. Deng, X. Zhu, and L. Zhang",
     "title": "ImagiDrive: A Unified Imagination-and-Planning Framework for Autonomous Driving",
-    "year": 2025,
-    "venue": "arXiv",
+    "year": 2026,
+    "venue": "ICRA",
     "url": "https://arxiv.org/abs/2508.11428",
-    "doi": "10.48550/arXiv.2508.11428",
+    "doi": "10.1109/icra57385.2026.11696410",
     "category": "World action models",
     "topic": "Cascaded prediction and planning",
     "model": "ImagiDrive",
     "github": "https://github.com/LogosIntelligenceLab/ImagiDrive"
   },
   {
-    "id": 188,
+    "id": 185,
     "authors": "Z. Chen, J. Wang, B. Lou, Z. Xie, H. Wu, R. Qian, K. Wang, and V. W. H. Wong",
     "title": "CodeWAM: A Code World Action Model for End-to-End Autonomous Driving",
     "year": 2026,
@@ -2439,19 +2405,19 @@ const PAPERS = [
     "model": "CodeWAM"
   },
   {
-    "id": 189,
+    "id": 186,
     "authors": "J. Wang, J. Zhang, and Q. Liu",
     "title": "Trajectory Evaluation via Rollout-Free World Model for End-to-end Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2611.05072",
-    "doi": "10.48550/arXiv.2611.05072",
+    "doi": null,
     "category": "World action models",
     "topic": "Cascaded prediction and planning",
     "model": "RFWorld"
   },
   {
-    "id": 190,
+    "id": 187,
     "authors": "B. Luo, S. Mishra, A. Moradipari, and N. Ammar",
     "title": "AR-WAM: efficient streaming world-action modeling for autonomous driving",
     "year": 2026,
@@ -2463,7 +2429,7 @@ const PAPERS = [
     "model": "AR-WAM"
   },
   {
-    "id": 191,
+    "id": 188,
     "authors": "J. Wang et al.",
     "title": "SWIFT: Slow World, Instant Freshness, and Timely Action for Asynchronous Autonomous Driving",
     "year": 2026,
@@ -2475,24 +2441,13 @@ const PAPERS = [
     "model": "SWIFT"
   },
   {
-    "id": 192,
-    "authors": "A. Alrasheed, B. Azam, and N. Akhtar",
-    "title": "The Planning Limits of Latent World Models",
-    "year": 2026,
-    "venue": "arXiv",
-    "url": "https://arxiv.org/abs/2609.39235",
-    "doi": "10.48550/arXiv.2609.39235",
-    "category": "Foundations",
-    "topic": "Model-based RL"
-  },
-  {
-    "id": 193,
+    "id": 189,
     "authors": "Y. Zhou, X. Wang, H. Shao, L. Wang, G. Zhao, J. Shao, J. Zhu, T. Yu, Z. Zhu, G. Huang et al.",
     "title": "DriveDreamer-Policy: A Geometry-Grounded World-Action Model for Unified Generation and Planning",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2604.01765",
-    "doi": "10.48550/arXiv.2604.01765",
+    "doi": null,
     "category": "World action models",
     "topic": "Joint world–action generation",
     "model": "DriveDreamer-Policy",
@@ -2500,7 +2455,7 @@ const PAPERS = [
     "github": "https://github.com/youngzhou1999/DriveDreamer-Policy"
   },
   {
-    "id": 194,
+    "id": 190,
     "authors": "Z. Zhao, T. Fu, Y. Wang, L. Wang, and H. Lu",
     "title": "From Forecasting to Planning: Policy World Model for Collaborative State-Action Prediction",
     "year": 2025,
@@ -2514,7 +2469,7 @@ const PAPERS = [
     "project": "https://6550zhao.github.io/Policy-World-Model/"
   },
   {
-    "id": 195,
+    "id": 191,
     "authors": "X. Zhong, H. Zheng, C. Zhao, T. Lv, H. Fan, B. Wang, Y. Liu, L. Gao, Z. Liao, L. Luo et al.",
     "title": "ForgeDrive: Bidirectional Cross-Conditioning for Unified Visual-Action Generation in Autonomous Driving",
     "year": 2026,
@@ -2526,20 +2481,20 @@ const PAPERS = [
     "model": "ForgeDrive"
   },
   {
-    "id": 196,
+    "id": 192,
     "authors": "M. Liu, D. Zhang, J. Liu, J. Cui, H. Xie, G. Chen, H. Ye, F. Nex, H. Cheng, and M. Y. Yang",
     "title": "UNIVERSE: Unified Video Action Models for Autonomous Driving with Flexible Mask-Modulated Modality Generation",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2607.05133",
-    "doi": "10.48550/arXiv.2607.05133",
+    "doi": null,
     "category": "World action models",
     "topic": "Joint world–action generation",
     "model": "UNIVERSE",
     "github": "https://github.com/xiaomi-mlab/UNIVERSE"
   },
   {
-    "id": 197,
+    "id": 193,
     "authors": "X. Wang, Y. Xiang, Y. Zhou, J. Wang, M. Huang, J. Huang, D. Wei, T. Zhou, X. Wang, G. Chen, Z. Xu, F. Tan, H. Zhou, and M. Yang",
     "title": "WA-JEPA: Rethinking the Video JEPA Paradigm for World-Action Modeling in Autonomous Driving",
     "year": 2026,
@@ -2553,7 +2508,7 @@ const PAPERS = [
     "github": "https://github.com/AFARI-Research/WA-JEPA"
   },
   {
-    "id": 198,
+    "id": 194,
     "authors": "D. Wei, M. Huang, T. Zhou, H. Zhou, F. Tan, M. Yang, and P. Liu",
     "title": "ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling",
     "year": 2026,
@@ -2567,7 +2522,7 @@ const PAPERS = [
     "github": "https://github.com/AFARI-Research/ReWAM"
   },
   {
-    "id": 199,
+    "id": 195,
     "authors": "Z. Zhang, X. Zhang, B. Zeng, X. Chen, Z. Li, B. Yu, and Z. Pu",
     "title": "Reinforcing End-to-End Autonomous Driving Safety via Negative-Aware Planning in a Unified World-Action Model",
     "year": 2026,
@@ -2580,7 +2535,7 @@ const PAPERS = [
     "github": "https://github.com/Zizizi-hao/NegWAM"
   },
   {
-    "id": 200,
+    "id": 196,
     "authors": "S. Ang, Y. Yang, and Y. Wang",
     "title": "Adaptive-WAM: Quality-Guided Early-Exit Planning from Intermediate Video-Diffusion Features",
     "year": 2026,
@@ -2592,7 +2547,7 @@ const PAPERS = [
     "model": "Adaptive-WAM"
   },
   {
-    "id": 201,
+    "id": 197,
     "authors": "S. Wang, H. Li, S. Li, C. Wu, Y. Sun, L. Hou, W. Liu, and X. Wang",
     "title": "DriveWLA: Unifying Future Dynamics and Scene Semantics through World-Language-Action Modeling for Autonomous Driving",
     "year": 2026,
@@ -2604,7 +2559,7 @@ const PAPERS = [
     "model": "DriveWLA"
   },
   {
-    "id": 202,
+    "id": 198,
     "authors": "Q. Huang, C. Chua, Y. Yan, S. Fang, Z. Chen, H. Xu, Z. Li, and C. Lv",
     "title": "AgentMoT: An Agentic Mixture-of-Transformers for End-to-End Autonomous Driving",
     "year": 2026,
@@ -2616,7 +2571,7 @@ const PAPERS = [
     "model": "AgentMoT"
   },
   {
-    "id": 203,
+    "id": 199,
     "authors": "XPENG",
     "title": "WorldGPT: One World Action Model for Everything That Moves",
     "year": 2026,
@@ -2629,7 +2584,7 @@ const PAPERS = [
     "project": "https://worldgpt-1.github.io/"
   },
   {
-    "id": 204,
+    "id": 200,
     "authors": "H. He, C. Hu, Z. Su, H. Zhang, H. Liu, J. Li, H. Tian, Z. Shen, H. Li, Z. Li, Y. Yang, B. Huang, S. Zhang, K. Chen, X. Zhang, W. Dai, H. Dai, S. Liu, Z. Huang, and N. Wang",
     "title": "DriveZero: End-to-End Driving Beyond Human Demonstrations",
     "year": 2026,
@@ -2643,7 +2598,7 @@ const PAPERS = [
     "github": "https://github.com/XiaomiAutoL3/DriveZero"
   },
   {
-    "id": 205,
+    "id": 201,
     "authors": "J. Yang, Q. Zhang, Y. Li, S. Shen, Y. Huang, Y. Sheng, W. Xu, Z. Shi, T. Li, Y. Chen, Y. Wang, J. Ma, X. Zheng, H. Lu, and H. Yang",
     "title": "EvoAD: Self-Evolving Autonomous Driving via Latent World-Model Guided Post-hoc Reflection",
     "year": 2026,
@@ -2655,7 +2610,7 @@ const PAPERS = [
     "model": "EvoAD"
   },
   {
-    "id": 206,
+    "id": 202,
     "authors": "Z. Yang, X. Wang, H. Tian, C. Wang, S. Zhang, and X. Jia",
     "title": "DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving",
     "year": 2026,
@@ -2669,7 +2624,7 @@ const PAPERS = [
     "github": "https://github.com/DriveRSI/DriveRSI"
   },
   {
-    "id": 207,
+    "id": 203,
     "authors": "E. Karypidis, E. Zablocki, A. Boulch, A. Bursuc, N. Komodakis, M. Cord, and S. Gidaris",
     "title": "LaDrive: End-to-End Driving Can Be Simpler Than You Think with World-Action Models",
     "year": 2026,
@@ -2683,7 +2638,7 @@ const PAPERS = [
     "project": "https://ladrive-wam.github.io/ladrive/"
   },
   {
-    "id": 208,
+    "id": 204,
     "authors": "S. Yang, H. Lu, Z. Wang, J. Qi, J. Zhao, and J. Cheng",
     "title": "GaLaDrive: An Efficient World-Action Model in Semantic Gaussian Latent Space",
     "year": 2026,
@@ -2696,7 +2651,7 @@ const PAPERS = [
     "github": "https://github.com/SYangKay/GaLaDrive"
   },
   {
-    "id": 209,
+    "id": 205,
     "authors": "Y. Li et al.",
     "title": "Datasets, Metrics, Benchmarks and Future Research in Autonomous Driving: A Review",
     "year": 2026,
@@ -2707,18 +2662,18 @@ const PAPERS = [
     "topic": "Autonomous driving"
   },
   {
-    "id": 210,
+    "id": 206,
     "authors": "M. Liu et al.",
     "title": "A Survey on Autonomous Driving Datasets: Statistics, Annotation Quality, and a Future Outlook",
     "year": 2024,
-    "venue": "arXiv",
+    "venue": "IEEE T-IV",
     "url": "https://arxiv.org/abs/2401.01454",
-    "doi": "10.48550/arXiv.2401.01454",
+    "doi": "10.1109/tiv.2024.3394735",
     "category": "Surveys",
     "topic": "Autonomous driving"
   },
   {
-    "id": 211,
+    "id": 207,
     "authors": "A. Geiger, P. Lenz, and R. Urtasun",
     "title": "Are we ready for autonomous driving? The KITTI vision benchmark suite",
     "year": 2012,
@@ -2731,7 +2686,7 @@ const PAPERS = [
     "project": "https://www.cvlibs.net/datasets/kitti/"
   },
   {
-    "id": 212,
+    "id": 208,
     "authors": "H. Caesar et al.",
     "title": "nuScenes: A Multimodal Dataset for Autonomous Driving",
     "year": 2020,
@@ -2745,7 +2700,7 @@ const PAPERS = [
     "github": "https://github.com/nutonomy/nuscenes-devkit"
   },
   {
-    "id": 213,
+    "id": 209,
     "authors": "X. Tian et al.",
     "title": "Occ3D: A Large-Scale 3D Occupancy Prediction Benchmark for Autonomous Driving",
     "year": 2023,
@@ -2759,20 +2714,20 @@ const PAPERS = [
     "project": "https://tsinghua-mars-lab.github.io/Occ3D/"
   },
   {
-    "id": 214,
+    "id": 210,
     "authors": "J. Ma et al.",
     "title": "Cam4DOcc: Benchmark for Camera-Only 4D Occupancy Forecasting in Autonomous Driving Applications",
-    "year": 2023,
-    "venue": "arXiv",
+    "year": 2024,
+    "venue": "CVPR",
     "url": "https://arxiv.org/abs/2311.17663",
-    "doi": "10.48550/arXiv.2311.17663",
+    "doi": "10.1109/cvpr52733.2024.02030",
     "category": "Evaluation",
     "topic": "Datasets",
     "model": "Cam4DOcc",
     "github": "https://github.com/haomo-ai/Cam4DOcc"
   },
   {
-    "id": 215,
+    "id": 211,
     "authors": "P. Sun et al.",
     "title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset",
     "year": 2020,
@@ -2786,7 +2741,7 @@ const PAPERS = [
     "github": "https://github.com/waymo-research/waymo-open-dataset"
   },
   {
-    "id": 216,
+    "id": 212,
     "authors": "S. Ettinger et al.",
     "title": "Large Scale Interactive Motion Forecasting for Autonomous Driving: The Waymo Open Motion Dataset",
     "year": 2021,
@@ -2800,7 +2755,7 @@ const PAPERS = [
     "project": "https://waymo.com/open/"
   },
   {
-    "id": 217,
+    "id": 213,
     "authors": "B. Wilson et al.",
     "title": "Argoverse 2: Next generation datasets for self-driving perception and forecasting",
     "year": 2021,
@@ -2814,7 +2769,7 @@ const PAPERS = [
     "github": "https://github.com/argoverse/av2-api"
   },
   {
-    "id": 218,
+    "id": 214,
     "authors": "H. Caesar et al.",
     "title": "nuPlan: A closed-loop ML-based planning benchmark for autonomous vehicles",
     "year": 2021,
@@ -2828,7 +2783,7 @@ const PAPERS = [
     "github": "https://github.com/motional/nuplan-devkit"
   },
   {
-    "id": 219,
+    "id": 215,
     "authors": "OpenScene Contributors",
     "title": "OpenScene: The largest up-to-date 3D occupancy prediction benchmark in autonomous driving",
     "year": 2023,
@@ -2841,7 +2796,7 @@ const PAPERS = [
     "github": "https://github.com/OpenDriveLab/OpenScene"
   },
   {
-    "id": 220,
+    "id": 216,
     "authors": "J. Yang et al.",
     "title": "Generalized Predictive Model for Autonomous Driving",
     "year": 2024,
@@ -2854,20 +2809,20 @@ const PAPERS = [
     "github": "https://github.com/OpenDriveLab/DriveAGI"
   },
   {
-    "id": 221,
+    "id": 217,
     "authors": "H. Arai et al.",
     "title": "CoVLA: Comprehensive Vision-Language-Action Dataset for Autonomous Driving",
-    "year": 2024,
-    "venue": "arXiv",
+    "year": 2025,
+    "venue": "WACV",
     "url": "https://arxiv.org/abs/2408.10845",
-    "doi": "10.48550/arXiv.2408.10845",
+    "doi": "10.1109/wacv61041.2025.00195",
     "category": "Evaluation",
     "topic": "Datasets",
     "model": "CoVLA",
     "project": "https://turingmotors.github.io/covla-ad/"
   },
   {
-    "id": 222,
+    "id": 218,
     "authors": "X. Wang, Z. Zhu, W. Xu, Y. Zhang, Y. Wei, X. Chi, Y. Ye, D. Du, J. Lu, and X. Wang",
     "title": "OpenOccupancy: A Large Scale Benchmark for Surrounding Semantic Occupancy Perception",
     "year": 2023,
@@ -2880,7 +2835,7 @@ const PAPERS = [
     "github": "https://github.com/JeffWang987/OpenOccupancy"
   },
   {
-    "id": 223,
+    "id": 219,
     "authors": "Y. Wang, X. Huang, X. Sun, M. Yan, S. Xing, Z. Tu, and J. Li",
     "title": "UniOcc: A Unified Benchmark for Occupancy Forecasting and Prediction in Autonomous Driving",
     "year": 2025,
@@ -2894,8 +2849,8 @@ const PAPERS = [
     "github": "https://github.com/tasl-lab/UniOcc"
   },
   {
-    "id": 224,
-    "authors": "R. Xu et al.",
+    "id": 220,
+    "authors": "R. Xu, H. Lin, W. Jeon, H. Feng, Y. Zou, L. Sun, J. Gorman, K. Tolstaya, S. Tang, B. White, B. Sapp, M. Tan, J.-J. Hwang, and D. Anguelov",
     "title": "WOD-E2E: Waymo Open Dataset for End-to-End Driving in Challenging Long-tail Scenarios",
     "year": 2026,
     "venue": "CVPR",
@@ -2908,7 +2863,7 @@ const PAPERS = [
     "github": "https://github.com/waymo-research/waymo-open-dataset"
   },
   {
-    "id": 225,
+    "id": 221,
     "authors": "N. Montali et al.",
     "title": "The Waymo Open Sim Agents Challenge",
     "year": 2023,
@@ -2922,13 +2877,13 @@ const PAPERS = [
     "project": "https://waymo.com/open/challenges/2023/sim-agents/"
   },
   {
-    "id": 226,
+    "id": 222,
     "authors": "Y. Zhou, H. Shao, L. Wang, Z. Zong, H. Li, and S. L. Waslander",
     "title": "DrivingGen: A Comprehensive Benchmark for Generative Video World Models in Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "ICLR",
     "url": "https://arxiv.org/abs/2601.01528",
-    "doi": "10.48550/arXiv.2601.01528",
+    "doi": null,
     "category": "Evaluation",
     "topic": "Generation and response",
     "model": "DrivingGen",
@@ -2936,7 +2891,7 @@ const PAPERS = [
     "github": "https://github.com/youngzhou1999/DrivingGen"
   },
   {
-    "id": 227,
+    "id": 223,
     "authors": "Y. Wang, K. Cheng, J. He, Q. Wang, H. Dai, Y. Chen, F. Xia, and Z. Zhang",
     "title": "DrivingDojo Dataset: Advancing Interactive and Knowledge-Enriched Driving World Model",
     "year": 2024,
@@ -2950,7 +2905,7 @@ const PAPERS = [
     "project": "https://drivingdojo.github.io/"
   },
   {
-    "id": 228,
+    "id": 224,
     "authors": "C. Min et al.",
     "title": "Advancing Off-Road Autonomous Driving: The Large-Scale ORAD-3D Dataset and Comprehensive Benchmarks",
     "year": 2026,
@@ -2963,7 +2918,7 @@ const PAPERS = [
     "github": "https://github.com/chaytonmin/ORAD-3D-Dataset-For-Off-Road-AD"
   },
   {
-    "id": 229,
+    "id": 225,
     "authors": "A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun",
     "title": "CARLA: An open urban driving simulator",
     "year": 2017,
@@ -2977,10 +2932,10 @@ const PAPERS = [
     "project": "https://carla.org/"
   },
   {
-    "id": 230,
+    "id": 226,
     "authors": "Q. Li, Z. Peng, L. Feng, Q. Zhang, Z. Xue, and B. Zhou",
     "title": "MetaDrive: Composing Diverse Driving Scenarios for Generalizable Reinforcement Learning",
-    "year": 2022,
+    "year": 2023,
     "venue": "IEEE TPAMI",
     "url": "https://arxiv.org/abs/2109.12674",
     "doi": "10.1109/tpami.2022.3190471",
@@ -2991,7 +2946,7 @@ const PAPERS = [
     "project": "https://metadriverse.github.io/metadrive/"
   },
   {
-    "id": 231,
+    "id": 227,
     "authors": "L. Wen, D. Fu, S. Mao, P. Cai, M. Dou, Y. Li, and Y. Qiao",
     "title": "LimSim: A Long-Term Interactive Multi-Scenario Traffic Simulator",
     "year": 2023,
@@ -3005,8 +2960,8 @@ const PAPERS = [
     "project": "https://pjlab-adg.github.io/LimSim/"
   },
   {
-    "id": 232,
-    "authors": "A. Liang et al.",
+    "id": 228,
+    "authors": "A. Liang, L. Kong, T. Yan, H. Liu, Y. Yang, Z. Huang, W. Yin, J. Zuo, Y. Hu, D. Zhu, D. Lu, Y. Liu, G. Jiang, L. Li, X. Li, L. Zhuo, L. X. Ng, B. R. Cottereau, C. Gao, L. Pan, W. T. Ooi, and Z. Liu",
     "title": "WorldLens: Full-Spectrum Evaluations of Driving World Models in Real World",
     "year": 2026,
     "venue": "CVPR",
@@ -3019,7 +2974,7 @@ const PAPERS = [
     "github": "https://github.com/worldbench/WorldLens"
   },
   {
-    "id": 233,
+    "id": 229,
     "authors": "N. Theodoridis et al.",
     "title": "ReactBench-AD: Do Driving VLAs and World-Action Models React to Imminent Hazards in Their Path?",
     "year": 2026,
@@ -3031,7 +2986,7 @@ const PAPERS = [
     "model": "ReactBench-AD"
   },
   {
-    "id": 234,
+    "id": 230,
     "authors": "Y. Zheng, J. Hu, J. Xiong, R. Liu, J. Zheng, K. Yang, and J. Zhang",
     "title": "OccStress: Stress-testing the 4D occupancy forecasting chain",
     "year": 2026,
@@ -3045,7 +3000,7 @@ const PAPERS = [
     "project": "https://occstress.insailab.org/"
   },
   {
-    "id": 235,
+    "id": 231,
     "authors": "Y. Qin et al.",
     "title": "WorldSimBench: Towards video generation models as world simulators",
     "year": 2025,
@@ -3058,7 +3013,7 @@ const PAPERS = [
     "project": "https://iranqin.github.io/WorldSimBench.github.io/"
   },
   {
-    "id": 236,
+    "id": 232,
     "authors": "Waymo",
     "title": "Waymo Open Dataset, Scenario Generation and Sim Agents challenge protocols",
     "year": 2026,
@@ -3071,7 +3026,7 @@ const PAPERS = [
     "model": "Waymo Open Challenges"
   },
   {
-    "id": 237,
+    "id": 233,
     "authors": "W. Cao et al.",
     "title": "Pseudo-simulation for autonomous driving",
     "year": 2025,
@@ -3084,7 +3039,7 @@ const PAPERS = [
     "github": "https://github.com/autonomousvision/navsim"
   },
   {
-    "id": 238,
+    "id": 234,
     "authors": "X. Jia, Z. Yang, Q. Li, Z. Zhang, and J. Yan",
     "title": "Bench2Drive: Towards Multi-Ability Benchmarking of Closed-Loop End-To-End Autonomous Driving",
     "year": 2024,
@@ -3098,7 +3053,7 @@ const PAPERS = [
     "project": "https://thinklab-sjtu.github.io/Bench2Drive/"
   },
   {
-    "id": 239,
+    "id": 235,
     "authors": "H. Arai, K. Ishihara, T. Takahashi, and Y. Yamaguchi",
     "title": "ACT-Bench: Towards Action Controllable World Models for Autonomous Driving",
     "year": 2024,
@@ -3112,7 +3067,7 @@ const PAPERS = [
     "project": "https://turingmotors.github.io/actbench/"
   },
   {
-    "id": 240,
+    "id": 236,
     "authors": "T. Wang et al.",
     "title": "VehDyn: A Driving World Model Benchmark for Vehicle Dynamics",
     "year": 2026,
@@ -3124,7 +3079,7 @@ const PAPERS = [
     "model": "VehDyn"
   },
   {
-    "id": 241,
+    "id": 237,
     "authors": "F. Jia, L. Liu, Z. Bao, C. Jia, Z. Song, S. Zhang, L. Han, Y. Zhao, and X. Hao",
     "title": "Imagine Smarter, Drive Faster: Efficient World Modeling for Decision-Aware Autonomous Driving",
     "year": 2026,
@@ -3137,7 +3092,7 @@ const PAPERS = [
     "model": "FastWorld"
   },
   {
-    "id": 242,
+    "id": 238,
     "authors": "M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and S. Hochreiter",
     "title": "GANs trained by a two time-scale update rule converge to a local nash equilibrium",
     "year": 2017,
@@ -3150,7 +3105,7 @@ const PAPERS = [
     "github": "https://github.com/bioinf-jku/TTUR"
   },
   {
-    "id": 243,
+    "id": 239,
     "authors": "T. Unterthiner, S. van Steenkiste, K. Kurach, R. Marinier, M. Michalski, and S. Gelly",
     "title": "Towards Accurate Generative Models of Video: A New Metric & Challenges",
     "year": 2018,
@@ -3163,7 +3118,7 @@ const PAPERS = [
     "github": "https://github.com/google-research/google-research/tree/master/frechet_video_distance"
   },
   {
-    "id": 244,
+    "id": 240,
     "authors": "R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang",
     "title": "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric",
     "year": 2018,
@@ -3177,7 +3132,7 @@ const PAPERS = [
     "project": "https://richzhang.github.io/PerceptualSimilarity/"
   },
   {
-    "id": 245,
+    "id": 241,
     "authors": "KESAI Labs",
     "title": "LEAD-LTFv6 reference implementation and benchmark results, py123D Garage",
     "year": 2026,
@@ -3191,7 +3146,7 @@ const PAPERS = [
     "project": "https://kesai.eu/blog/2026-11-02-py123d-garage/"
   },
   {
-    "id": 246,
+    "id": 242,
     "authors": "Waymo",
     "title": "The Waymo World Model: A new frontier for autonomous driving simulation",
     "year": 2026,
@@ -3204,7 +3159,7 @@ const PAPERS = [
     "project": "https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/"
   },
   {
-    "id": 247,
+    "id": 243,
     "authors": "Tesla",
     "title": "Demonstration of a neural world simulator for self-driving",
     "year": 2025,
@@ -3216,7 +3171,7 @@ const PAPERS = [
     "model": "Tesla neural simulator"
   },
   {
-    "id": 248,
+    "id": 244,
     "authors": "Wayve",
     "title": "GAIA-4: Multimodal world models powering closed-loop simulation for safe and scalable autonomy",
     "year": 2026,
@@ -3229,7 +3184,7 @@ const PAPERS = [
     "project": "https://wayve.ai/thinking/gaia-4/"
   },
   {
-    "id": 249,
+    "id": 245,
     "authors": "Baidu World Model Team",
     "title": "Apollo World: Building Driveable Worlds at Scale",
     "year": 2026,
@@ -3241,7 +3196,7 @@ const PAPERS = [
     "model": "Apollo World"
   },
   {
-    "id": 250,
+    "id": 246,
     "authors": "C. Jiang, Y. Bai, W. He, P. Zhou, and F. Zhang",
     "title": "BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving",
     "year": 2026,
@@ -3254,7 +3209,7 @@ const PAPERS = [
     "project": "https://jiangchaokang.github.io/boschdreams-7v-report/"
   },
   {
-    "id": 251,
+    "id": 247,
     "authors": "WeRide",
     "title": "WeRide GENESIS 2.0: From reconstructing reality to generating new experiences",
     "year": 2026,
@@ -3266,7 +3221,7 @@ const PAPERS = [
     "model": "GENESIS 2.0"
   },
   {
-    "id": 252,
+    "id": 248,
     "authors": "PWM Team, XPeng Inc.",
     "title": "X-Mind: Efficient Visual Chain-of-Thought via Predictive World Model for End-to-End Driving",
     "year": 2026,
@@ -3279,7 +3234,7 @@ const PAPERS = [
     "project": "https://xp-x-mind.github.io/en/"
   },
   {
-    "id": 253,
+    "id": 249,
     "authors": "C. Zhang et al.",
     "title": "HorizonDrive: Self-Corrective Autoregressive World Model for Long-horizon Driving Simulation",
     "year": 2026,
@@ -3293,8 +3248,8 @@ const PAPERS = [
     "github": "https://github.com/zcliangyue/HorizonDrive"
   },
   {
-    "id": 254,
-    "authors": "S. Shang et al.",
+    "id": 250,
+    "authors": "S. Shang, B. Zhan, Y. Yan, Y. Wang, Y. Li, Y. An, X. Wang, J. Liu, L. Hou, L. Fan, Z. Zhang, and T. Tan",
     "title": "DynVLA: Learning world dynamics for action reasoning in autonomous driving",
     "year": 2026,
     "venue": "ICML",
@@ -3307,7 +3262,7 @@ const PAPERS = [
     "github": "https://github.com/yaoyao-jpg/DynamicsVLA"
   },
   {
-    "id": 255,
+    "id": 251,
     "authors": "NIO",
     "title": "NIO showcases its latest innovative technologies at NIO IN 2026",
     "year": 2026,
@@ -3320,7 +3275,7 @@ const PAPERS = [
     "project": "https://www.nio.com/news/20261125001"
   },
   {
-    "id": 256,
+    "id": 252,
     "authors": "Tencent News",
     "title": "World models in autonomous driving: How the technical routes differ (in Chinese)",
     "year": 2026,
@@ -3331,7 +3286,7 @@ const PAPERS = [
     "topic": "Autonomous driving"
   },
   {
-    "id": 257,
+    "id": 253,
     "authors": "Momenta",
     "title": "Momenta R7: The physical AI era begins",
     "year": 2026,
@@ -3344,13 +3299,13 @@ const PAPERS = [
     "project": "https://www.momenta.cn/en/article/568.html"
   },
   {
-    "id": 258,
-    "authors": "Xiaomi Embodied Intelligence Team",
-    "title": "Xiaomi OneVL: One-Step Latent Reasoning and Planning with Vision-Language Explanation",
+    "id": 254,
+    "authors": "J. Lu et al.",
+    "title": "OneVL: One-Step Latent Reasoning and Planning with Vision-Language Explanation",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2604.18486",
-    "doi": "10.48550/arXiv.2604.18486",
+    "doi": null,
     "category": "World models",
     "topic": "Driving policies",
     "model": "OneVL",
@@ -3358,7 +3313,7 @@ const PAPERS = [
     "github": "https://github.com/xiaomi-research/onevl"
   },
   {
-    "id": 259,
+    "id": 255,
     "authors": "Xiaomi Auto",
     "title": "Xiaomi Auto World Model 2.0, technical report and project results",
     "year": 2026,
@@ -3371,13 +3326,13 @@ const PAPERS = [
     "project": "https://xiaomiautoworldmodel.github.io/CausalWorldModel/"
   },
   {
-    "id": 260,
+    "id": 256,
     "authors": "M. V. Gasparino, A. N. Sivakumar, Y. Liu, A. E. B. Velasquez, V. A. H. Higuti, J. Rogers, H. Tran, and G. Chowdhary",
     "title": "WayFAST: Navigation with Predictive Traversability in the Field",
     "year": 2022,
-    "venue": "arXiv",
+    "venue": "IEEE RA-L",
     "url": "https://arxiv.org/abs/2203.12071",
-    "doi": "10.48550/arXiv.2203.12071",
+    "doi": "10.1109/lra.2022.3193464",
     "category": "Open challenges",
     "topic": "Unstructured environments",
     "model": "WayFAST",
@@ -3385,7 +3340,7 @@ const PAPERS = [
     "github": "https://github.com/matval/WayFAST"
   },
   {
-    "id": 261,
+    "id": 257,
     "authors": "E.-I. Son, D.-W. Kim, J.-H. Hwang, K. Lee, J. Bae, J.-T. Kim, and S.-W. Seo",
     "title": "Feeling Terrain Before Crossing: World Models for Off-Road Navigation",
     "year": 2026,
@@ -3397,7 +3352,7 @@ const PAPERS = [
     "model": "Feel-WM"
   },
   {
-    "id": 262,
+    "id": 258,
     "authors": "C. Pan, T. Xu, and X. Xiao",
     "title": "Verti-WM: A Physics-Aided Exteroceptive World Model for Off-Road Reinforcement Learning",
     "year": 2026,
@@ -3409,26 +3364,26 @@ const PAPERS = [
     "model": "Verti-WM"
   },
   {
-    "id": 263,
+    "id": 259,
     "authors": "S. Huang, L. Chen, P. Zhou, S. Chen, Z. Jiang, Y. Hu, Y. Liao, P. Gao, H. Li, M. Yao, and G. Ren",
     "title": "EnerVerse: Envisioning Embodied Future Space for Robotics Manipulation",
     "year": 2025,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2501.01895",
-    "doi": "10.48550/arXiv.2501.01895",
+    "doi": "10.52202/085713-1263",
     "category": "Open challenges",
     "topic": "Unstructured environments",
     "model": "EnerVerse",
     "project": "https://sites.google.com/view/enerverse"
   },
   {
-    "id": 264,
+    "id": 260,
     "authors": "Physical Intelligence, K. Black et al.",
     "title": "π0.5: A vision-language-action model with open-world generalization",
     "year": 2025,
-    "venue": "arXiv",
+    "venue": "CoRL",
     "url": "https://arxiv.org/abs/2504.16054",
-    "doi": "10.48550/arXiv.2504.16054",
+    "doi": null,
     "category": "Open challenges",
     "topic": "Unstructured environments",
     "model": "π0.5",
@@ -3436,7 +3391,7 @@ const PAPERS = [
     "project": "https://www.pi.website/blog/pi05"
   },
   {
-    "id": 265,
+    "id": 261,
     "authors": "M. Sivaprakasam et al.",
     "title": "TartanDrive 2.0: More Modalities and Better Infrastructure to Further Self-Supervised Learning Research in Off-Road Driving Tasks",
     "year": 2024,
@@ -3450,7 +3405,7 @@ const PAPERS = [
     "github": "https://github.com/castacks/tartan_drive_2.0"
   },
   {
-    "id": 266,
+    "id": 262,
     "authors": "H. Li, W. Pan, H. Zhang, J. Huang, and Z. Zhong",
     "title": "Vehicle Dynamics Embedded World Models for Autonomous Driving",
     "year": 2025,
@@ -3461,7 +3416,7 @@ const PAPERS = [
     "topic": "Vehicle dynamics"
   },
   {
-    "id": 267,
+    "id": 263,
     "authors": "S. Zuo, Z. Xie, W. Zheng, S. Xu, F. Li, H. Li, L. Chen, Z.-X. Yang, and J. Lu",
     "title": "DVGT-2: Vision-Geometry-Action Model for Autonomous Driving at Scale",
     "year": 2026,
@@ -3475,7 +3430,7 @@ const PAPERS = [
     "project": "https://wzzheng.net/DVGT-2/"
   },
   {
-    "id": 268,
+    "id": 264,
     "authors": "F. Li et al.",
     "title": "DiffDreamer: Coupling World Models with Differentiable Simulation for Agile Quadrotor Control",
     "year": 2026,
@@ -3487,7 +3442,7 @@ const PAPERS = [
     "model": "DiffDreamer"
   },
   {
-    "id": 269,
+    "id": 265,
     "authors": "Z. Wang, Z. Li, H. Xu, Y. Yan, Z. Shan, J. Liang, H. Yu, and C. Lv",
     "title": "Cross-Embodiment Motion Planning by Coupling Body-Agnostic World Model with Differentiable Ego-Dynamics",
     "year": 2026,
@@ -3498,7 +3453,7 @@ const PAPERS = [
     "topic": "Vehicle dynamics"
   },
   {
-    "id": 270,
+    "id": 266,
     "authors": "D. Liu, H. Niu, P. Cheng, Y. Gao, X. Kang, S. Teng, K. Sreenath, and X. Zhan",
     "title": "ODEWorld: A Continuous Predictive Architecture via Physical-Time Flow",
     "year": 2026,
@@ -3512,7 +3467,7 @@ const PAPERS = [
     "project": "https://dstate.github.io/odeworld_website/"
   },
   {
-    "id": 271,
+    "id": 267,
     "authors": "Y. Wang, X. Wang, C.-Y. Wu, W. He, C. You, and L. Ren",
     "title": "ReactDrive: Self-Reactive Driving World Model",
     "year": 2026,
@@ -3525,7 +3480,7 @@ const PAPERS = [
     "project": "https://reactdrive.github.io/"
   },
   {
-    "id": 272,
+    "id": 268,
     "authors": "B. K. Singh and N. Da Vitoria Lobo",
     "title": "Does the Action Matter? Probing Action-Conditioned Semantic Forecasting as a World Model for Autonomous Driving",
     "year": 2026,
@@ -3537,44 +3492,44 @@ const PAPERS = [
     "github": "https://github.com/binayksingh/does-action-matter"
   },
   {
-    "id": 273,
+    "id": 269,
     "authors": "G. Wang et al.",
     "title": "Learning Agent-Centric Vision-Language-Action World Models for Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2611.22880",
-    "doi": "10.48550/arXiv.2611.22880",
+    "doi": null,
     "category": "World action models",
     "topic": "Joint world–action generation",
     "model": "AgentWorld",
     "project": "https://agentworld-ad.github.io/"
   },
   {
-    "id": 274,
+    "id": 270,
     "authors": "J. Cen et al.",
     "title": "WorldVLA: Towards Autoregressive Action World Model",
-    "year": 2025,
-    "venue": "arXiv",
+    "year": 2026,
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2506.21539",
-    "doi": "10.48550/arXiv.2506.21539",
+    "doi": null,
     "category": "Open challenges",
     "topic": "Traffic interaction",
     "model": "WorldVLA",
     "github": "https://github.com/alibaba-damo-academy/RynnVLA-002"
   },
   {
-    "id": 275,
+    "id": 271,
     "authors": "R. Yasarla, D. Hegde, S. Han, H.-P. Cheng, Y. Shi, M. Sadeghigooghari, S. Mahajan, A. Bhattacharyya, L. Liu, R. Garrepalli, T. Svantesson, F. Porikli, M. Ghavamzadeh, and H. Cai",
     "title": "Generative Scenario Rollouts for End-to-End Autonomous Driving",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "url": "https://arxiv.org/abs/2601.11475",
-    "doi": "10.48550/arXiv.2601.11475",
+    "doi": null,
     "category": "Open challenges",
     "topic": "Traffic interaction"
   },
   {
-    "id": 276,
+    "id": 272,
     "authors": "F. Yu, D. Parikh, T. Vu, M. Bhatt, Y. Zeng, J. Ye, I. Vasiljevic, R. T. McAllister, C. C. Ochoa, Y. Wang, and V. C. Guizilini",
     "title": "CLoSe-WAM: Closed-Loop Self-Correction for World-Action Driving Models",
     "year": 2026,
@@ -3586,13 +3541,13 @@ const PAPERS = [
     "model": "CLoSe-WAM"
   },
   {
-    "id": 277,
-    "authors": "P. Wu, A. Escontrela, D. Hafner, K. Goldberg, and P. Abbeel",
+    "id": 273,
+    "authors": "P. Wu, A. Escontrela, D. Hafner, P. Abbeel, and K. Goldberg",
     "title": "DayDreamer: World Models for Physical Robot Learning",
-    "year": 2022,
-    "venue": "arXiv",
+    "year": 2023,
+    "venue": "CoRL",
     "url": "https://arxiv.org/abs/2206.14176",
-    "doi": "10.48550/arXiv.2206.14176",
+    "doi": null,
     "category": "Open challenges",
     "topic": "Imitation and reinforcement learning",
     "model": "DayDreamer",
@@ -3600,7 +3555,7 @@ const PAPERS = [
     "project": "https://danijar.com/daydreamer"
   },
   {
-    "id": 278,
+    "id": 274,
     "authors": "Q. Li et al.",
     "title": "CrossWAM: Imagine, Execute, Refine for Zero-Shot Cross-Embodiment Manipulation",
     "year": 2026,
@@ -3612,7 +3567,7 @@ const PAPERS = [
     "model": "CrossWAM"
   },
   {
-    "id": 279,
+    "id": 275,
     "authors": "T. Yan et al.",
     "title": "AD-R1: Closed-Loop Reinforcement Learning for End-to-End Autonomous Driving with Impartial World Models",
     "year": 2025,
@@ -3624,7 +3579,7 @@ const PAPERS = [
     "model": "AD-R1"
   },
   {
-    "id": 280,
+    "id": 276,
     "authors": "Y. Huang et al.",
     "title": "MindVLA-U1: VLA Beats VA with Unified Streaming Architecture for Autonomous Driving",
     "year": 2026,
@@ -3637,7 +3592,7 @@ const PAPERS = [
     "project": "https://mind-omni.github.io/"
   },
   {
-    "id": 281,
+    "id": 277,
     "authors": "X. Su, F. R. Schäfer, H. Lim, F. Diermeyer, J. Betz, and M. Lienkamp",
     "title": "GuidedWAM: Training-Free Energy Guidance for World Action Models in Autonomous Driving",
     "year": 2026,
@@ -3649,13 +3604,13 @@ const PAPERS = [
     "model": "GuidedWAM"
   },
   {
-    "id": 282,
+    "id": 278,
     "authors": "K. Black et al.",
     "title": "π0: A vision-language-action flow model for general robot control",
-    "year": 2024,
-    "venue": "arXiv",
+    "year": 2025,
+    "venue": "RSS",
     "url": "https://arxiv.org/abs/2410.24164",
-    "doi": "10.48550/arXiv.2410.24164",
+    "doi": "10.15607/rss.2025.xxi.010",
     "category": "Open challenges",
     "topic": "Language and vehicle control",
     "model": "π0",
@@ -3663,7 +3618,7 @@ const PAPERS = [
     "project": "https://www.pi.website/blog/pi0"
   },
   {
-    "id": 283,
+    "id": 279,
     "authors": "NVIDIA",
     "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
     "year": 2025,
@@ -3677,7 +3632,7 @@ const PAPERS = [
     "project": "https://research.nvidia.com/publication/2025-03_nvidia-isaac-gr00t-n1-open-foundation-model-humanoid-robots"
   },
   {
-    "id": 284,
+    "id": 280,
     "authors": "NVIDIA",
     "title": "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
     "year": 2026,
@@ -3690,20 +3645,20 @@ const PAPERS = [
     "project": "https://research.nvidia.com/labs/gear/gr00t-2/"
   },
   {
-    "id": 285,
+    "id": 281,
     "authors": "Q. Bu, Y. Yang, J. Cai, S. Gao, G. Ren, M. Yao, P. Luo, and H. Li",
     "title": "UniVLA: Learning to Act Anywhere with Task-centric Latent Actions",
     "year": 2025,
-    "venue": "arXiv",
+    "venue": "RSS",
     "url": "https://arxiv.org/abs/2505.06111",
-    "doi": "10.48550/arXiv.2505.06111",
+    "doi": "10.15607/rss.2025.xxi.014",
     "category": "Open challenges",
     "topic": "Language and vehicle control",
     "model": "UniVLA",
     "github": "https://github.com/OpenDriveLab/UniVLA"
   },
   {
-    "id": 286,
+    "id": 282,
     "authors": "Y. Qu, Z. Liu, D. Yang, Q. Sun, L. Wang, H. Sun, G. Gao, and J. Xing",
     "title": "ActionTTT: Geometry-Grounded Test-Time Training for Driving Action Models",
     "year": 2026,
@@ -3715,7 +3670,7 @@ const PAPERS = [
     "model": "ActionTTT"
   },
   {
-    "id": 287,
+    "id": 283,
     "authors": "G. P. de Carvalho, F. M. Yamada, H. Takahashi, T. Sawanobori, and T. Horii",
     "title": "PRESAGE: Predictive RErouting for Safe Action GEneration",
     "year": 2026,
@@ -3728,7 +3683,7 @@ const PAPERS = [
     "project": "https://gabrielpeixoto-cvai.github.io/en/projects/presage/"
   },
   {
-    "id": 288,
+    "id": 284,
     "authors": "K. Black, M. Y. Galliker, and S. Levine",
     "title": "Real-Time Execution of Action Chunking Flow Policies",
     "year": 2025,
@@ -3742,7 +3697,7 @@ const PAPERS = [
     "model": "Real-Time Chunking"
   },
   {
-    "id": 289,
+    "id": 285,
     "authors": "Y. Bai et al.",
     "title": "RoboNoid: Scaling Humanoid Intelligence through Agentic Composition and Adaptation",
     "year": 2026,
@@ -3754,7 +3709,7 @@ const PAPERS = [
     "model": "RoboNoid"
   },
   {
-    "id": 290,
+    "id": 286,
     "authors": "K. Yin, Y. Xie, S. Yin, P. Zou, and Y. Liu",
     "title": "Measuring the Planner in Latent World Model Evaluation",
     "year": 2026,
@@ -3765,7 +3720,7 @@ const PAPERS = [
     "topic": "Independent evaluation"
   },
   {
-    "id": 291,
+    "id": 287,
     "authors": "Y. Yu, S. Zhang, Y. Sheng, H. Ren, and H. Lin",
     "title": "How Should World Models Be Evaluated for Embodied Decision-Making? A Decision-Making-Centric Position",
     "year": 2026,
@@ -3776,7 +3731,7 @@ const PAPERS = [
     "topic": "Independent evaluation"
   },
   {
-    "id": 292,
+    "id": 288,
     "authors": "Y. Wang et al.",
     "title": "OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining",
     "year": 2026,

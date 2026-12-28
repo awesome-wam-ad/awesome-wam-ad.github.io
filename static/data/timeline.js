@@ -1,14 +1,14 @@
 const MILESTONES = [
   {
     "year": 2016,
-    "id": 155,
+    "id": 152,
     "name": "Santana & Hotz",
     "kind": "WM",
     "note": "A recurrent model predicts the next road scene from camera frames and the driver’s actions."
   },
   {
     "year": 2017,
-    "id": 229,
+    "id": 225,
     "name": "CARLA",
     "kind": "Evaluation",
     "note": "This open simulator lets researchers test driving policies in virtual cities with configurable traffic and weather."
@@ -36,35 +36,35 @@ const MILESTONES = [
   },
   {
     "year": 2021,
-    "id": 158,
+    "id": 155,
     "name": "FIERY",
     "kind": "WM",
     "note": "The model uses surround cameras to forecast nearby road users’ movements in a bird’s-eye view."
   },
   {
     "year": 2021,
-    "id": 160,
+    "id": 157,
     "name": "World on Rails",
     "kind": "WM",
     "note": "A policy learns from recorded drives under the assumption that other vehicles follow their logged paths."
   },
   {
     "year": 2021,
-    "id": 159,
+    "id": 156,
     "name": "SimNet",
     "kind": "WM",
     "note": "A simulator trained on traffic logs lets other vehicles respond when the test vehicle changes course."
   },
   {
     "year": 2022,
-    "id": 156,
+    "id": 153,
     "name": "JEPA",
     "kind": "Foundation",
     "note": "LeCun proposes predicting features of unseen observations in a shared representation space."
   },
   {
     "year": 2022,
-    "id": 83,
+    "id": 81,
     "name": "MILE",
     "kind": "WM",
     "note": "Expert driving videos teach a model both how urban scenes evolve and how to steer, accelerate and brake."
@@ -85,7 +85,7 @@ const MILESTONES = [
   },
   {
     "year": 2023,
-    "id": 132,
+    "id": 130,
     "name": "UniSim",
     "kind": "WM",
     "note": "A neural simulator renders new camera views and LiDAR scans as a vehicle leaves its recorded path."
@@ -99,7 +99,7 @@ const MILESTONES = [
   },
   {
     "year": 2023,
-    "id": 85,
+    "id": 83,
     "name": "DriveDreamer",
     "kind": "WM",
     "note": "A diffusion model generates driving video from road layouts and traffic conditions."
@@ -120,28 +120,28 @@ const MILESTONES = [
   },
   {
     "year": 2024,
-    "id": 105,
+    "id": 103,
     "name": "Genie",
     "kind": "Foundation",
     "note": "A model trained on videos generates interactive environments that respond to a user’s actions."
   },
   {
     "year": 2024,
-    "id": 86,
+    "id": 84,
     "name": "Vista",
     "kind": "WM",
     "note": "A video model generates different driving futures from the same scene by varying the action input."
   },
   {
     "year": 2024,
-    "id": 133,
+    "id": 131,
     "name": "DriveArena",
     "kind": "WM",
     "note": "The simulator updates traffic around the vehicle’s planned path and renders new views for its cameras."
   },
   {
     "year": 2024,
-    "id": 138,
+    "id": 136,
     "name": "HUGSIM",
     "kind": "WM",
     "note": "A driving policy receives fresh camera views as it navigates a reconstruction of a real street."
@@ -155,7 +155,7 @@ const MILESTONES = [
   },
   {
     "year": 2025,
-    "id": 87,
+    "id": 85,
     "name": "GAIA-2",
     "kind": "WM",
     "note": "A controllable video generator produces synchronized views from several cameras on the same vehicle."
@@ -176,7 +176,7 @@ const MILESTONES = [
   },
   {
     "year": 2025,
-    "id": 139,
+    "id": 137,
     "name": "ReSim",
     "kind": "WM",
     "note": "The simulator generates new video from a planned trajectory and feeds those frames back to the policy."
@@ -190,21 +190,21 @@ const MILESTONES = [
   },
   {
     "year": 2025,
-    "id": 88,
+    "id": 86,
     "name": "Epona",
     "kind": "WAM",
     "note": "The model combines trajectory planning with a diffusion model that generates driving video one frame at a time."
   },
   {
     "year": 2025,
-    "id": 123,
+    "id": 121,
     "name": "Orbis",
     "kind": "WM",
     "note": "The study compares discrete and continuous video representations for long forecasts through turns and dense traffic."
   },
   {
     "year": 2025,
-    "id": 187,
+    "id": 184,
     "name": "ImagiDrive",
     "kind": "WAM",
     "note": "A vision-language planner uses imagined scenes to assess the consequences of proposed maneuvers."
@@ -218,21 +218,21 @@ const MILESTONES = [
   },
   {
     "year": 2025,
-    "id": 134,
+    "id": 132,
     "name": "OmniNWM",
     "kind": "WM",
     "note": "A navigation model generates surround-view video as the vehicle moves through a scene."
   },
   {
     "year": 2025,
-    "id": 165,
+    "id": 162,
     "name": "DriveLaW",
     "kind": "WAM",
     "note": "A trajectory planner uses intermediate features from a video generator to anticipate how the scene will change."
   },
   {
     "year": 2026,
-    "id": 149,
+    "id": 146,
     "name": "UniDrive-WM",
     "kind": "WM",
     "note": "The model combines camera observations with instructions to predict waypoints for the vehicle."
@@ -246,28 +246,28 @@ const MILESTONES = [
   },
   {
     "year": 2026,
-    "id": 162,
+    "id": 159,
     "name": "Latent-WAM",
     "kind": "WAM",
     "note": "A policy learns to predict future states during training and drops the prediction branch when driving."
   },
   {
     "year": 2026,
-    "id": 182,
+    "id": 179,
     "name": "DreamerAD",
     "kind": "WAM",
     "note": "A driving agent improves its policy through reinforcement learning in an imagined environment."
   },
   {
     "year": 2026,
-    "id": 130,
+    "id": 128,
     "name": "OccSim",
     "kind": "WM",
     "note": "The simulator generates long stretches of road from predicted occupancy and adds moving traffic without requiring a prebuilt map."
   },
   {
     "year": 2026,
-    "id": 173,
+    "id": 170,
     "name": "DriveVA",
     "kind": "WAM",
     "note": "A single diffusion model refines the vehicle’s trajectory and the accompanying video together."
@@ -281,35 +281,35 @@ const MILESTONES = [
   },
   {
     "year": 2026,
-    "id": 157,
+    "id": 154,
     "name": "Cosmos 3",
     "kind": "Foundation",
     "note": "NVIDIA brings video, images, text, sound and actions together in a family of models for physical AI."
   },
   {
     "year": 2026,
-    "id": 141,
+    "id": 139,
     "name": "OmniDreams",
     "kind": "WM",
     "note": "The study compares generated and reconstructed camera views while holding the initial scene and traffic fixed."
   },
   {
     "year": 2026,
-    "id": 153,
+    "id": 150,
     "name": "Discrete-WAM",
     "kind": "WAM",
     "note": "The model learns to represent visual observations, decisions and driving actions in a shared vocabulary of tokens."
   },
   {
     "year": 2026,
-    "id": 144,
+    "id": 142,
     "name": "World Engine",
     "kind": "WM",
     "note": "A simulator reconstructs failures from driving logs so a policy can practice difficult scenarios through reinforcement learning."
   },
   {
     "year": 2026,
-    "id": 248,
+    "id": 244,
     "name": "GAIA-4",
     "kind": "WM",
     "note": "Wayve’s simulator updates camera views as the driving policy steers or brakes."
@@ -323,56 +323,56 @@ const MILESTONES = [
   },
   {
     "year": 2026,
-    "id": 197,
+    "id": 193,
     "name": "WA-JEPA",
     "kind": "WAM",
     "note": "The model generates future scene features and vehicle motion together in a shared representation."
   },
   {
     "year": 2026,
-    "id": 183,
+    "id": 180,
     "name": "GeoWAM",
     "kind": "WAM",
     "note": "A forecast of the scene’s geometry guides the planner before it commits to a trajectory."
   },
   {
     "year": 2026,
-    "id": 161,
+    "id": 158,
     "name": "MM-Future",
     "kind": "WAM",
     "note": "The planner scores each possible trajectory using the future scene generated alongside it."
   },
   {
     "year": 2026,
-    "id": 174,
+    "id": 171,
     "name": "OccWAM",
     "kind": "WAM",
     "note": "The model jointly refines vehicle motion and occupied space from the vehicle’s predicted future viewpoints."
   },
   {
     "year": 2026,
-    "id": 151,
+    "id": 148,
     "name": "Dream2Assist",
     "kind": "WM",
     "note": "The system infers the driver’s intent and assists with steering, throttle and braking while allowing the driver to override it."
   },
   {
     "year": 2026,
-    "id": 148,
+    "id": 145,
     "name": "Jev-AD",
     "kind": "WM",
     "note": "Traffic conditions and a passenger’s instructions guide a choice to change lanes, adjust speed or stay on course."
   },
   {
     "year": 2026,
-    "id": 131,
+    "id": 129,
     "name": "WorldOcc",
     "kind": "WM",
     "note": "A simulator represents occupied space in 3D and learns how other road users behave during closed-loop tests."
   },
   {
     "year": 2026,
-    "id": 175,
+    "id": 172,
     "name": "DriveMoT",
     "kind": "WAM",
     "note": "Separate video and action models exchange information as they refine a future scene and trajectory together."
