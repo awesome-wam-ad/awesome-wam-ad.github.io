@@ -9,8 +9,15 @@ const evolution=(()=>{
   const vehicle=encodeURIComponent(car.replace('currentColor','#1558ed'));
   slider.style.setProperty('--vehicle','url("data:image/svg+xml,'+vehicle+'")');
   // Preserve the position within a year across a pause or speed change.
-  const period=3400;
-  let elapsed=0, timestamp=0, rate=1;
+  // Map lessons have time for three teaching steps. Graph playback keeps
+  // its shorter cadence. Both views read the same year and playhead.
+  let period=3400,elapsed=0,timestamp=0,rate=1,driving=false,single=false;
+  function setView(map){
+    const fraction=progress();
+    driving=map;
+    period=driving?11000:3400;
+    elapsed=fraction*period;timestamp=performance.now();
+  }
   function progress(){
     return Math.min(1,(elapsed+(timer===null?0:(performance.now()-timestamp)*rate))/period);
   }
@@ -24,7 +31,7 @@ const evolution=(()=>{
   }
   function refreshButton(){
     const playing=timer!==null;
-    const title=playing?'Pause timeline':through===max?'Replay from 2016':'Play timeline';
+    const title=playing?'Pause timeline':through===max&&(!driving||progress()>=1)?'Replay from 2016':'Play timeline';
     toggle.setAttribute('aria-label',title);
     toggle.title=title;
     toggle.innerHTML=icon(playing?'pause':through===max?'replay':'play');
@@ -39,12 +46,16 @@ const evolution=(()=>{
   function schedule(){
     elapsed=progress()*period;
     clearTimeout(timer);
-    if(!through||through>=max){pause();return}
+    timer=null;
+    if(!through||(!driving&&through>=max)){pause();return}
     timestamp=performance.now();rate=Number(speed.value);
     timer=setTimeout(()=>{
+      if(single||through===max){
+        elapsed=period;timer=null;single=false;refreshButton();return;
+      }
       frame(through+1);
       schedule();
-    },(period-elapsed)/rate);
+    },Math.max(0,(period-elapsed)/rate));
     refreshButton();
   }
   function mode(active){
@@ -86,13 +97,21 @@ const evolution=(()=>{
     if(location.hash.startsWith('#evolution')&&location.hash!==url())history.replaceState(null,'',url());
     refreshButton();
   }
-  function seek(year){pause();frame(year)}
+  function seek(year){pause();single=false;frame(year)}
+  function sceneAt(fraction,play=false){
+    if(!through)return;
+    clearTimeout(timer);timer=null;
+    setView(true);single=play;
+    elapsed=period*fraction;
+    if(play)schedule();else refreshButton();
+  }
   function scroll(){
     const target=innerWidth<=865||innerHeight<905?bar:network;
     target.scrollIntoView({block:'start',behavior:'instant'});
   }
   function open(y,play,linked=false,target='graph'){
     pause();
+    single=false;setView(target==='map');
     if(!through)priorYear=ui.year.value;
     ui.year.value='';
     if(!linked&&/^\[\d+\]$/.test(ui.q.value.trim()))ui.q.value='';
@@ -133,9 +152,14 @@ const evolution=(()=>{
   slider.oninput=()=>seek(slider.value);
   ticks.onclick=e=>{const b=e.target.closest('[data-tick]');if(b)seek(b.dataset.tick)};
   speed.onchange=()=>{if(timer!==null)schedule();else refreshButton()};
-  function playPause(){
+  function playPause(target){
     if(timer!==null){pause();return}
-    if(through===max)frame(min);
+    const fromMap=target==='map';
+    const finished=through===max&&(!fromMap||progress()>=1);
+    setView(fromMap);
+    if(!fromMap)single=false;
+    if(finished)frame(min);
+    else if(progress()>=1)frame(through+1);
     else if(inspecting){inspecting=false;document.dispatchEvent(new Event('year-overview'))}
     schedule();
   }
@@ -213,7 +237,7 @@ const evolution=(()=>{
       if(!e.target.closest('#ride,.map-play,#ride-depth,.road-tools'))pauseIfPlaying();
     },{capture:true});
   }
-  return {open,progress,seek,inspect,pause,playPause,exit,leave,restore,scroll,url,sync,overview,showOverview,
+  return {open,progress,sceneAt,seek,inspect,pause,playPause,exit,leave,restore,scroll,url,sync,overview,showOverview,
     get playing(){return timer!==null},get speed(){return Number(speed.value)},
     get inspecting(){return inspecting},get motion(){return !reduced.matches}};
 })();

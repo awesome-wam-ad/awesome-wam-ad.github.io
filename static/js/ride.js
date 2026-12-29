@@ -16,7 +16,7 @@ const mapRide=(()=>{
     target.scrollIntoView({block:'start',behavior:'instant'});
   }
   function state({playing,title,speed:rate}){
-    const glyph=playing?'pause':through===2026?'replay':'play';
+    const glyph=playing?'pause':title.startsWith('Replay')?'replay':'play';
     toggle.title=title;
     toggle.setAttribute('aria-label',title);
     toggle.innerHTML=icon(glyph);
@@ -40,7 +40,7 @@ const mapRide=(()=>{
   }
   start.onclick=()=>{
     bar.dataset.starting='true';
-    if(through){navigate();evolution.playPause()}
+    if(through){navigate();evolution.playPause('map')}
     else evolution.open(2016,true,false,'map');
     delete bar.dataset.starting;
     toggle.focus({preventScroll:true});
@@ -48,7 +48,7 @@ const mapRide=(()=>{
   };
   toggle.onclick=()=>{
     navigate();bar.dataset.starting='true';
-    evolution.playPause();delete bar.dataset.starting;
+    evolution.playPause('map');delete bar.dataset.starting;
   };
   function seek(y){navigate();evolution.seek(y)}
   $('#ride-prev').onclick=()=>seek(through-1);
@@ -71,6 +71,7 @@ const mapRide=(()=>{
   const wide=$('#chase-wide');
   function setWide(on){
     root.classList.toggle('wide',on);
+    driveLesson.arrange();
     wide.title=on?'Restore split view':'Enlarge driving view';
     wide.setAttribute('aria-label',wide.title);
     wide.setAttribute('aria-pressed',String(on));
@@ -91,6 +92,7 @@ const mapRide=(()=>{
     bar.hidden=!through;
     state({playing:evolution.playing,title:$('#evo-toggle').title,speed:String(evolution.speed)});
     if(!through){
+      driveLesson.close();
       if(root.classList.contains('wide'))setWide(false);
       chase.show(null,false);
       place=oldStop=null;oldYear=0;visible=[];edges=[];
@@ -118,7 +120,7 @@ const mapRide=(()=>{
     // The same highlighted method as the milestone rail, or an eligible new
     // reference when the reader has narrowed the selection.
     const feature=surveyTimeline.features[through-2016][0];
-    featured=added.find(p=>p.id===feature)||added.find(p=>milestoneById.has(p.id))||added[0];
+    featured=driveLesson.choose(added,feature);
     visible=[...papers].sort((a,b)=>Number(b===featured)-Number(a===featured)||releaseYear(b)-releaseYear(a));
     const focus=$('#ride-focus');
     if(featured){

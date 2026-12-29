@@ -442,14 +442,19 @@ function buildRoadWorld(T,scene,renderer){
   path.frustumCulled=false;
   const points=path.geometry.attributes.position;
   const segments=(points.count/2)-1;
-  function update(s,overlay){
+  function update(f,overlay){
+    const {s,haze}=f;
+    scene.fog.density=.0068+.027*haze;
+    sun.intensity=2.35-1.78*haze;
+    skyLight.intensity=1.97-.48*haze;
     const target=pos(s+15);
     sun.target.position.copy(target);
     sun.position.copy(target).add(V(18,63,50));
-    path.visible=overlay;
-    if(overlay){
+    path.visible=overlay&&f.showPlan;
+    if(path.visible){
       for(let i=0;i<points.count;i++){
-        const p=pos(s+Math.floor(i/2)*34/segments,i%2?1.47:-1.47,.034);
+        const distance=Math.floor(i/2)*f.horizon/segments;
+        const p=pos(s+distance,f.atDistance(distance)+(i%2?1.14:-1.14),.034);
         points.setXYZ(i,p.x,p.y,p.z);
       }
       points.needsUpdate=true;

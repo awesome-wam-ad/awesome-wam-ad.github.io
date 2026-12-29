@@ -7,6 +7,7 @@ const chase=(()=>{
   const vision=$('#chase-vision'),view=$('#chase-camera'),district=$('#chase-location strong');
   let active=false,playing=false,front=false,overlay=true,visible=false;
   let frame=0,render=null,loading=false,failed=false;
+  const sketch=planInset($('#drive-plan'));
 
   function createRenderer(T){
     const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
@@ -20,32 +21,38 @@ const chase=(()=>{
     scene.add(ego);
     const lines=new T.EdgesGeometry(new T.BoxGeometry(1,1,1));
     const wire=new T.LineBasicMaterial({color:0x31f9e1,transparent:true,opacity:.93,depthWrite:false});
-    // Vehicles travel in lanes of fixed width. Traffic along each outer
-    // lane has a common speed so cars cannot run into each other on replay.
+    const amber=new T.LineBasicMaterial({color:0xffb03b,transparent:true,opacity:.98,depthWrite:false});
+    const forecast=buildForecastLayer(T,scene,road);
     const traffic=[];
-    function add(kind,color,lane,offset,relativeSpeed,spacing){
+    function add(kind,color,pose,focus=false){
       const car=buildVehicle(T,kind,color);
-      const box=new T.LineSegments(lines,wire);
+      const box=new T.LineSegments(lines,focus?amber:wire);
       const h=kind==='suv'?1.83:kind==='van'?2.21:1.58;
       box.scale.set(2.25,h,4.92);box.position.y=h/2;car.add(box);
       const label=document.createElement('span');
-      label.className='road-range';label.hidden=true;label.setAttribute('aria-hidden','true');
+      label.className='road-range'+(focus?' road-target':'');label.hidden=true;label.setAttribute('aria-hidden','true');
       stage.append(label);
-      scene.add(car);traffic.push({car,box,label,h,lane,offset,relativeSpeed,spacing});
+      scene.add(car);traffic.push({car,box,label,h,pose,focus});
     }
-    add('suv',0xedece5,0,32,0,180);
-    add('sedan',0x353d53,0,83,0,180);
+    // Place the demonstration vehicle independently of passing traffic.
+    // In the shared cut-in clip every actor starts at the same world position.
+    add('sedan',0xb92921,f=>f.merge?f.focus:null,true);
+    add('van',0xebeae7,f=>f.merge?null:f.focus,true);
+    const background=(lane,offset,distance)=>f=>({s:f.origin+offset+distance*f.u,x:lane,angle:0});
+    add('suv',0x34475c,background(0,61,50));
+    add('sedan',0x9b9db0,background(-3.6,39,57));
+    add('suv',0x44475c,background(-3.6,-24,53));
+    add('sedan',0x225478,background(3.6,5,35));
+    add('suv',0xf9f6f1,background(3.6,51,38));
     const fleet=[['sedan',0x952722],['suv',0x30475e],['sedan',0xbbbcc6],['van',0xe8eae8]];
     for(let i=0;i<4;i++){
-      add(...fleet[i],-3.6,9+35*i,.112,140);
-      add(...fleet[3-i],3.6,18+35*i,-.115,140);
-      add(...fleet[(i+1)%4],-7.77,3+42*i,-1.86,168);
-      add(...fleet[(i+2)%4],-11.38,26+44*i,-1.94,176);
+      add(...fleet[(i+1)%4],background(-7.77,3+42*i,-48));
+      add(...fleet[(i+2)%4],background(-11.38,26+44*i,-53));
     }
-    const mod=(x,d)=>(x%d+d)%d;
     const labelPos=new T.Vector3();
     let lastWidth=0,lastHeight=0;
-    return s=>{
+    return f=>{
+      const {s,x:lane}=f;
       const width=canvas.clientWidth,height=canvas.clientHeight;
       if(!width||!height)return;
       if(width!==lastWidth||height!==lastHeight){
@@ -56,32 +63,34 @@ const chase=(()=>{
       camera.aspect=width/height;
       camera.fov=front?42:48;
       camera.updateProjectionMatrix();
-      ego.position.copy(road.pos(s));
-      ego.rotation.y=road.yaw(s);ego.userData.drive(s);
+      ego.position.copy(road.pos(s,lane));
+      ego.rotation.y=road.yaw(s)+f.angle;ego.userData.drive(s,f.braking);
       ego.visible=!front;
       // Look ahead through a curve while keeping the vehicle near the optical
       // axis. The small lateral offset reveals the flank, even on straights.
       const sway=.014*Math.sin(s*.88)+.006*Math.sin(s*1.57);
       if(front){
-        camera.position.copy(road.pos(s+.72,-.28,1.49+sway*.4));
-        camera.lookAt(road.pos(s+18,-.22,.15));
+        camera.position.copy(road.pos(s+.72,lane-.28,1.49+sway*.4));
+        camera.lookAt(road.pos(s+18,lane-.22-14*f.angle,.15));
       }else{
-        camera.position.copy(road.pos(s-7.85,.68,3.02+sway));
-        camera.lookAt(road.pos(s+10,.04,.15));
+        camera.position.copy(road.pos(s-7.85,lane+.68+5*f.angle,3.02+sway));
+        camera.lookAt(road.pos(s+10,lane+.04-4*f.angle,.15));
       }
       camera.updateMatrixWorld();
-      road.update(s,overlay);
+      road.update(f,overlay);forecast(f,overlay);
+      sketch(f,overlay&&width>=550);
       const area=s<192?'Harbour Road':s<364?'Bay Bridge':s<478?'Central':'Science Park';
       if(district.textContent!==area)district.textContent=area;
-      for(const {car,box,h,label,lane,offset,relativeSpeed,spacing} of traffic){
-        const gap=relativeSpeed?mod(offset+s*relativeSpeed+12,spacing)-12:offset+(offset===32?5:6)*Math.sin(s*.031);
-        const t=s+gap;
-        car.position.copy(road.pos(t,lane));
-        car.rotation.y=road.yaw(t)+(lane< -6?Math.PI:0);
-        car.userData.drive(relativeSpeed<-1?-t:t);
-        box.visible=overlay&&lane> -6&&gap>2&&gap<49;
-        label.hidden=true;
-        if(box.visible&&gap>4&&gap<=39&&width>=445){
+      for(const {car,box,h,label,pose,focus} of traffic){
+        const point=pose(f);
+        label.hidden=true;car.visible=!!point;
+        if(!point)continue;
+        const gap=point.s-s,oncoming=point.x< -6;
+        car.position.copy(road.pos(point.s,point.x));
+        car.rotation.y=road.yaw(point.s)+point.angle+(oncoming?Math.PI:0);
+        car.userData.drive(oncoming?-point.s:point.s,focus&&f.leadBrakes);
+        box.visible=overlay&&!oncoming&&gap>1&&gap<(focus?50:33);
+        if(box.visible&&gap>4&&gap<=39&&(width>=445||focus)){
           labelPos.copy(car.position);labelPos.y=h+.55;
           labelPos.project(camera);
           const x=(labelPos.x+1)*.5*width,y=(1-labelPos.y)*.5*height;
@@ -99,9 +108,10 @@ const chase=(()=>{
   function draw(){
     stop();
     if(!active||!render||!through||!visible||document.hidden)return;
-    const fraction=evolution.motion&&through!==2026?evolution.progress():0;
-    render((through-2016+fraction)*51);
-    if(playing&&evolution.motion&&through!==2026)frame=requestAnimationFrame(draw);
+    const fraction=evolution.motion||!playing?evolution.progress():0;
+    const clip=driveLesson.frame(fraction);
+    render(clip);
+    if(playing&&evolution.motion)frame=requestAnimationFrame(draw);
   }
   function requestDraw(){if(!frame&&active&&visible)frame=requestAnimationFrame(draw)}
   function fallback(){
@@ -127,13 +137,15 @@ const chase=(()=>{
   }
   function playback(on){
     playing=on;
-    if(on)requestDraw();
-    else if(frame)draw();
+    if(!on&&active&&frame)draw();
+    else requestDraw();
   }
   function show(p,on){
     active=on&&!failed;stop();
+    driveLesson.arrange();
     if(!active)return;
     const name=p?milestoneById.get(p.id)?.name||p.model||p.title:'No new papers';
+    $('#chase-location span').textContent=driveLessons[p?.id]?'Scripted example':'Scenic drive';
     sign.disabled=!p;
     sign.title=p?.title||'No matching papers this year';
     sign.setAttribute('aria-label',p?`Open featured paper for ${through} · ${p.title}`:name);

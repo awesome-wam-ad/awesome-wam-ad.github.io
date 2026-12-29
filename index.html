@@ -154,31 +154,36 @@
   <title>From Prediction to Action · Awesome WAM-AD</title>
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0NCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgNDAgMTcuMyA3YTQgNCAwIDAgMSAzLjYtMi4zSDI0TDE0LjEgNDBaIiBmaWxsPSIjMTU1MEYyIi8+CiAgPHBhdGggZD0iTTE5LjUgNDAgMjYgMTQuMyAyOS44IDQwWiIgZmlsbD0iIzE0ODZGRiIvPgogIDxwYXRoIGQ9Ik0zNC45IDQwIDI5LjQgNC43aDIuMWMxLjkgMCAzLjQgMS4yIDQuMSAzTDQ3IDQwWiIgZmlsbD0iIzE2M0ZBRSIvPgogIDxjaXJjbGUgY3g9IjI2LjMiIGN5PSI2LjgiIHI9IjIuMzUiIGZpbGw9IiMxMkJCQzkiLz4KPC9zdmc+Cg==" type="image/svg+xml">
-  <link rel="stylesheet" href="static/css/index.css?v=8">
-  <link rel="stylesheet" href="static/css/chart.css?v=8">
-  <link rel="stylesheet" href="static/css/research.css?v=8">
-  <link rel="stylesheet" href="static/css/graph.css?v=8">
-  <link rel="stylesheet" href="static/css/evolution.css?v=8">
-  <link rel="stylesheet" href="static/css/map.css?v=8">
-  <link rel="stylesheet" href="static/css/ride.css?v=8">
-  <script defer src="static/data/figures.js?v=8"></script>
-  <script defer src="static/data/timeline.js?v=8"></script>
-  <script defer src="static/data/graph.js?v=8"></script>
-  <script defer src="static/data/benchmarks.js?v=8"></script>
-  <script defer src="static/data/papers.js?v=8"></script>
-  <script defer src="static/js/venues.js?v=8"></script>
-  <script defer src="static/js/index.js?v=8"></script>
-  <script defer src="static/js/chart.js?v=8"></script>
-  <script defer src="static/js/research.js?v=8"></script>
-  <script defer src="static/js/layout.js?v=8"></script>
-  <script defer src="static/js/evolution.js?v=8"></script>
-  <script defer src="static/js/graph.js?v=8"></script>
-  <script defer src="static/js/vehicle.js?v=8"></script>
-  <script defer src="static/js/road-fleet.js?v=8"></script>
-  <script defer src="static/js/road-world.js?v=8"></script>
-  <script defer src="static/js/chase.js?v=8"></script>
-  <script defer src="static/js/ride.js?v=8"></script>
-  <script defer src="static/js/map.js?v=8"></script>
+  <link rel="stylesheet" href="static/css/index.css?v=9">
+  <link rel="stylesheet" href="static/css/chart.css?v=9">
+  <link rel="stylesheet" href="static/css/research.css?v=9">
+  <link rel="stylesheet" href="static/css/graph.css?v=9">
+  <link rel="stylesheet" href="static/css/evolution.css?v=9">
+  <link rel="stylesheet" href="static/css/map.css?v=9">
+  <link rel="stylesheet" href="static/css/ride.css?v=9">
+  <link rel="stylesheet" href="static/css/lesson.css?v=9">
+  <script defer src="static/data/figures.js?v=9"></script>
+  <script defer src="static/data/timeline.js?v=9"></script>
+  <script defer src="static/data/graph.js?v=9"></script>
+  <script defer src="static/data/benchmarks.js?v=9"></script>
+  <script defer src="static/data/papers.js?v=9"></script>
+  <script defer src="static/js/venues.js?v=9"></script>
+  <script defer src="static/js/index.js?v=9"></script>
+  <script defer src="static/js/chart.js?v=9"></script>
+  <script defer src="static/js/research.js?v=9"></script>
+  <script defer src="static/js/layout.js?v=9"></script>
+  <script defer src="static/js/evolution.js?v=9"></script>
+  <script defer src="static/js/graph.js?v=9"></script>
+  <script defer src="static/js/vehicle.js?v=9"></script>
+  <script defer src="static/data/drive-extras.js?v=9"></script>
+  <script defer src="static/data/drive-lessons.js?v=9"></script>
+  <script defer src="static/js/drive-motion.js?v=9"></script>
+  <script defer src="static/js/lesson.js?v=9"></script>
+  <script defer src="static/js/road-fleet.js?v=9"></script>
+  <script defer src="static/js/road-world.js?v=9"></script>
+  <script defer src="static/js/chase.js?v=9"></script>
+  <script defer src="static/js/ride.js?v=9"></script>
+  <script defer src="static/js/map.js?v=9"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -280,7 +285,7 @@
           <h2 id="map-title">Paper map</h2>
           <button class="map-play" aria-controls="ride"><i data-icon="play"></i>Play 2016–2026</button>
         </div>
-        <p class="lead">Choose a topic or year to find papers. Play the timeline to follow a featured paper each year and watch new connections appear.</p>
+        <p class="lead">Play the timeline to see how driving models predict traffic and choose maneuvers. Switch papers within a year or replay the same cut-in across methods.</p>
         <div class="map-frame">
           <div class="map-filterbar">
             <label class="search"><i data-icon="search"></i><input id="map-q" type="search" autocomplete="off" placeholder="Title, author, model or #ID…" aria-label="Search papers on the map" aria-keyshortcuts="/"><kbd>/</kbd></label>
@@ -324,16 +329,25 @@
               </div>
               <div id="chase">
                 <canvas id="chase-scene" aria-hidden="true"></canvas>
+                <canvas id="drive-plan" width="324" height="280" aria-hidden="true" hidden></canvas>
                 <button id="chase-sign" aria-label="Open featured paper"></button>
                 <div class="road-tools">
                   <button id="chase-wide" aria-pressed="false" title="Enlarge driving view" aria-label="Enlarge driving view"><i data-icon="expand"></i></button>
                   <button id="chase-overhead" title="Full map view"><i data-icon="route"></i> Full map</button>
                 </div>
-                <div id="chase-location"><span>Simulated drive</span><strong></strong></div>
+                <div id="chase-location"><span>Scripted example</span><strong></strong></div>
                 <div class="road-tools road-switches">
                   <button id="chase-vision" aria-label="Show simulated trajectory and vehicle boxes" aria-pressed="true" title="Show or hide trajectory and vehicle boxes"><i data-icon="layers"></i><span>Overlay</span></button>
                   <button id="chase-camera" aria-label="Switch to front camera" title="Switch to front camera"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4Z"/></svg><span>Front view</span></button>
                 </div>
+              </div>
+              <div id="drive-track" hidden>
+                <div class="scene-caption"><b></b><span></span></div>
+                <div class="scene-actions">
+                  <button id="compare-drive" aria-pressed="false" title="Keep the same merging car and road across all years"><i data-icon="merge"></i>Same cut-in</button>
+                  <button id="replay-drive" aria-label="Replay this scene once" title="Replay this scene once"><i data-icon="replay"></i>Replay scene</button>
+                </div>
+                <div class="scene-progress"><i></i></div>
               </div>
               <div id="ride-key" aria-hidden="true" hidden></div>
               <div id="routes" role="group" aria-label="Research lines and stops"></div>
@@ -345,6 +359,15 @@
               <div class="map-key"><span></span><p id="map-hint">Point to a paper to see its route and connections.</p></div>
             </div>
             <div class="map-browser">
+              <section id="drive-lesson" aria-label="Featured method and study results" hidden>
+                <div class="lesson-head"><span></span><button id="lesson-ref"></button></div>
+                <select id="drive-pick" aria-label="Choose a milestone from this year"></select>
+                <p id="lesson-method"></p>
+                <div id="lesson-flow" aria-label="Inspect a step of the illustrated method" role="group"></div>
+                <p id="lesson-limit"></p>
+                <button id="lesson-result" aria-haspopup="dialog"></button>
+                <button id="lesson-compare" aria-haspopup="dialog"><i data-icon="chart"></i>Compare methods and scores</button>
+              </section>
               <div class="map-selection">
                 <div id="map-result-count" role="status"></div>
                 <div id="map-choice"></div>
@@ -355,7 +378,7 @@
           </div>
         </div>
         <div class="map-foot">
-          <span class="ride-explain">Milestones use first release dates. Other papers use the cited year. The road scene is an illustration of the timeline. All traffic and sensor overlays are simulated.</span>
+          <span class="ride-explain">The road scenes illustrate the methods with scripted traffic. No model runs in the browser. Results come from the linked studies and use different tests. Milestones use first releases, other papers use the cited year.</span>
           <span class="map-explain">Hover over a title to trace related papers or open it for details.</span>
           <a href="static/images/paper-map.svg" target="_blank" rel="noopener"><i data-icon="route"></i> Complete map (SVG) <i data-icon="upright"></i></a>
         </div>

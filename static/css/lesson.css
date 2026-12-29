@@ -1,0 +1,103 @@
+/* Keep the active paper beside the camera on wide screens, and directly
+   below it when the paper list moves below the map. */
+#drive-lesson[hidden],#drive-track[hidden],#map:not(.ride-on) #drive-lesson,
+#map:not(.depth) #drive-track{display:none}
+#drive-lesson{background:linear-gradient(142deg,#f9fbff,#edf4ff);padding:16px 17px 15px;border-bottom:1px solid #cfddf2;min-width:0;color:#132849;flex:none;line-height:1.42}
+.lesson-head,.lesson-head button,#lesson-result,#lesson-flow,.scene-actions,.scene-actions button,#drive-track{display:flex;align-items:center}
+.lesson-head{justify-content:space-between;gap:5px;margin-bottom:8px}
+.lesson-head span,#lesson-result small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:720;color:#536885}
+.lesson-head button{font-size:12px;gap:3px;color:var(--blue);font-weight:600;white-space:nowrap}
+.lesson-head button:hover{text-decoration:underline}
+.lesson-head button .ico{width:13px;height:13px}
+#drive-pick{width:100%;height:37px;min-width:0;display:block;font-size:16px;color:#102c54;border:1px solid #b4c8ec;background-color:white;padding:4px 30px 4px 9px;letter-spacing:-.02em;font-weight:670;border-radius:8px;text-overflow:ellipsis;cursor:pointer}
+#drive-pick:disabled{color:#12274b;opacity:1;appearance:none;-webkit-text-fill-color:#12274b;background:none;border:none;padding:0;cursor:default;height:25px;font-size:18px}
+#lesson-method{margin:10px 0;color:#1e3353;font-size:14px}
+#lesson-flow{gap:3px;line-height:1.22;justify-content:space-between}
+#lesson-flow .ico{width:13px;height:13px;flex:0 0 auto;color:#6d86a9}
+#lesson-flow button{flex:1;min-width:0;border:1px solid #c7d8ed;border-radius:7px;background:white;padding:6px 4px;font-size:11.3px;font-weight:600;min-height:45px;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+#lesson-flow button:hover{border-color:var(--blue)}
+#lesson-flow button[aria-pressed=true]{background:#114ec8;color:white;border-color:#114ec8;box-shadow:0 2px 6px #114ec827}
+#lesson-limit{margin:10px 0;font-size:13px;color:#4e6179}
+#lesson-limit b{color:#97411e;margin-right:4px}
+#lesson-result{width:100%;text-align:left;justify-content:space-between;gap:6px;font-size:12.6px;line-height:1.4;font-weight:600;color:#064e54;border-top:1px solid #ccdbef;padding-top:9px}
+#lesson-result small{display:block;color:#18736e;margin-bottom:2px}
+#lesson-result .ico{width:15px;flex:none}
+#lesson-result:hover{color:#0e52cf}
+#drive-track{position:relative;margin:0 14px 10px;padding:9px 10px 11px 12px;gap:8px;justify-content:space-between;background:#102746;color:white;border-radius:9px;overflow:hidden;min-height:63px}
+.scene-caption{font-size:12px;line-height:1.4;letter-spacing:-.01em}
+.scene-caption b,.scene-caption span{display:block}
+.scene-caption b{font-size:10px;text-transform:uppercase;color:#6ce8cf;letter-spacing:.085em;margin-bottom:2px}
+.scene-actions{gap:6px;flex:none}
+.scene-actions button{gap:5px;padding:7px 8px;background:#203957;color:#f6fbff;border:1px solid #516782;border-radius:6px;font-size:11.5px;font-weight:575;line-height:1.25}
+.scene-actions button .ico{height:14px;width:14px}
+.scene-actions button:hover{background:#335173}
+.scene-actions button[aria-pressed=true]{color:#91ffe7;background:#07544d;border-color:#5acbbd}
+.scene-progress{height:3px;position:absolute;inset:auto 0 0;background:#284969}
+.scene-progress i{display:block;height:100%;background:#4de7d1;transform-origin:left;transform:scaleX(0)}
+.road-range.road-target{color:#fff3cc;background:#713a0aec}
+.ride-on.depth .map-browser{overflow:auto}
+.ride-on.depth:not(.wide) #map-results{min-height:100px}
+.ride-on .route-panel>#drive-lesson{margin:6px 14px 12px;border:1px solid #cdddf1;border-radius:10px}
+@media(min-width:741px){
+ .ride-on .route-panel>#drive-lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:center}
+ .route-panel>#drive-lesson .lesson-head,.route-panel>#drive-lesson #drive-pick,.route-panel>#drive-lesson #lesson-method{grid-column:1}
+ .route-panel>#drive-lesson #lesson-flow{grid-column:2;grid-row:1/3}
+ .route-panel>#drive-lesson #lesson-limit{grid-column:2;grid-row:3}
+ .route-panel>#drive-lesson #lesson-result{grid-column:1/-1}
+}
+@media(min-width:961px) and (max-width:1170px){
+ #drive-lesson{padding:12px 10px}
+ #lesson-flow button{font-size:10.5px;padding-inline:2px}
+ #lesson-method{font-size:13px}
+ #lesson-limit,#lesson-result{font-size:12px}
+ .lesson-head span{font-size:9px}
+ #lesson-flow{gap:1px}
+ #drive-track{padding-inline:9px}
+ .scene-actions button{font-size:11px;padding-inline:6px}
+}
+@media(max-width:740px){
+ #drive-track{display:grid;grid-template-columns:minmax(0,1fr);margin:0 7px 6px;padding:9px 10px 11px;gap:7px}
+ .scene-actions button{flex:1;justify-content:center;padding:6px 2px;font-size:11px}
+ .scene-caption{font-size:12.2px}
+ .ride-on .route-panel>#drive-lesson{margin:6px 7px 9px;padding:10px 12px}
+ .lesson-head{margin-bottom:4px}
+ #lesson-method{font-size:13.3px;margin:7px 0}
+ #lesson-limit,#lesson-result{font-size:12.5px}
+ #lesson-limit{margin:7px 0}
+ #lesson-result{padding-top:7px}
+ #lesson-flow button{font-size:11px;min-height:40px}
+ #drive-pick{font-size:15px;height:34px}
+ #drive-pick:disabled{font-size:16px;height:22px}
+}
+@media(max-width:355px){
+ #lesson-flow{gap:2px}
+ #lesson-flow button{padding-inline:2px;font-size:10px}
+ #lesson-flow .ico{width:11px}
+ #drive-pick:disabled{font-size:15px}
+}
+
+#drive-plan{position:absolute;left:12px;top:50%;transform:translateY(-50%);height:clamp(115px,54%,155px);width:auto;border:1px solid #d0f4ff5e;border-radius:9px;background:#031b34d9;pointer-events:none}
+#lesson-compare{display:flex;align-items:center;justify-content:center;gap:6px;color:#114ec8;border:1px solid #b9ceef;background:#ffffffc9;padding:8px;margin-top:10px;font-weight:590;border-radius:7px;width:100%;font-size:12.5px}
+#lesson-compare .ico{height:15px;width:15px}
+#lesson-compare:hover{background:white;border-color:#316ce4}
+@media(min-width:741px){.route-panel>#drive-lesson #lesson-compare{grid-column:1/-1}}
+.decision-list,.comparison-rows{margin:14px 0}
+.decision-list button,.comparison-rows button{display:grid;align-items:center;gap:9px;padding:8px 5px;width:100%;color:#334769;text-align:left;border-bottom:1px solid var(--line);font-size:12.5px;font-variant-numeric:tabular-nums;line-height:1.4}
+.decision-list button{grid-template-columns:38px 126px 1fr}
+.decision-list button.current,.comparison-rows button.current{background:#edf6ff}
+.decision-list button:hover,.comparison-rows button:hover{background:#e6f2ff}
+.decision-list button>span:first-of-type,.comparison-rows b{color:#114ec8;font-weight:620}
+.decision-list strong{display:block;color:#152a4a}
+.comparison-rows button{grid-template-columns:38px 119px 57px 1fr 34px}
+.comparison-rows button>i{display:block;border-radius:2px;background:#e5ecf6}
+.comparison-rows button i i{display:block;background:var(--family);height:7px;border-radius:2px}
+.comparison-rows button strong{text-align:right}
+#dialog-content p.compare-note{font-size:12.5px}
+@media(max-width:540px){
+ .decision-list button{grid-template-columns:35px auto;row-gap:3px}
+ .decision-list button>span:last-child{grid-column:2}
+ .decision-list strong{display:inline;margin-right:5px}
+ .comparison-rows button{grid-template-columns:30px minmax(0,1fr) 48px 27px;gap:5px;font-size:11.5px}
+ .comparison-rows button>i{grid-column:1/-1;grid-row:2}
+ .comparison-rows button b{overflow-wrap:anywhere}
+}

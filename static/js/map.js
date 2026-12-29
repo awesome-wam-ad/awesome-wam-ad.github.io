@@ -132,6 +132,7 @@
   const link=target=>{
     const params=namedParams();
     if(through)params.set('through',String(through));
+    if(target==='map')driveLesson.params(params);
     if(target==='map'&&byYear())params.set('view','years');
     return '#'+target+(params.size?'?'+params:'');
   };
@@ -283,6 +284,7 @@
     if(location.hash!==link(target)){
       reading=true;
       if(through)evolution.leave();
+      driveLesson.restore(params);
       restoreFields(params);
       if(+params.get('through')>=2016&&+params.get('through')<=2026)evolution.open(+params.get('through'),false,true,target);
       else update();

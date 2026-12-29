@@ -19,11 +19,13 @@
 
 [![Six research routes connect 24 topics. Each stop shows its share of the 288 references. Open the interactive paper map.](static/images/paper-map.svg)](https://awesome-wam-ad.github.io/#map)
 
-Choose **Start in 2016**, then press **Play**. In **3D chase** the car travels from city streets across a bridge and into the next district. Select the paper in the upper left to open its record. Switch between the chase and front cameras, toggle the projected path and vehicle boxes, or choose **Full map** to see every topic label. Shared playback links open paused.
+Choose **Start in 2016**, then press **Play**. The driving timeline visits one featured paper per year. Each of the 54 milestones has a three-step explanation and a limitation. Use the paper selector to switch methods within a year. Select a step to pause the scene there, or **Replay scene** to watch just that paper. Shared links open paused.
 
-[![The 2021 FIERY milestone on Bay Bridge in the simulated chase view, with a projected trajectory and vehicle distances.](static/images/drive-preview.png)](https://awesome-wam-ad.github.io/#map?through=2021)
+[![WoTE compares following the van and passing it. A method card shows three steps, a limitation and a reported NAVSIM result.](static/images/drive-preview.png)](https://awesome-wam-ad.github.io/#map?through=2025)
 
-The [Three.js](https://threejs.org/) scene illustrates the timeline with synthetic traffic. The path and boxes come from scene geometry. Use the expand button to see the drive at full width. Browsers without WebGL 2 use the full map.
+Try **Same cut-in** to hold the road and the merging vehicle’s motion fixed. Watch [FIERY forecast occupied space](https://awesome-wam-ad.github.io/#map?through=2021&scenario=cut-in), [WoTE evaluate alternatives](https://awesome-wam-ad.github.io/#map?through=2025&scenario=cut-in) and [DriveMoT pair a scene with a trajectory](https://awesome-wam-ad.github.io/#map?through=2026&scenario=cut-in). Amber identifies the vehicle of interest, predicted occupancy or an alternative maneuver. Cyan shows the illustrated route or paired future. The overhead view appears on wider screens.
+
+The [Three.js](https://threejs.org/) scenes use scripted traffic and maneuvers. No research model runs in the browser. **Study finding** opens the original experimental context and source for a featured paper. **Compare methods and scores** connects six approaches to their role in decision-making and shows the ten nuScenes open-loop results from Figure 7. A lower trajectory error alone cannot establish safer driving. Browsers without WebGL 2 retain the map and study cards.
 
 Each stop counts papers through the selected year. Arcs group links between stops, while rings mark links within a stop. The green badges show annual additions. Try the [2023 map](https://awesome-wam-ad.github.io/#map?through=2023) or open the [complete map as an SVG](static/images/paper-map.svg).
 
