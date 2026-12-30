@@ -38,9 +38,7 @@ nav a[aria-current]::after{content:"";height:2px;background:var(--blue);position
 .hamb{display:none}
 .hero{overflow:hidden}
 .hero>.wrap{position:relative;isolation:isolate}
-.intro{width:52%;position:relative;padding:clamp(50px,4.45vw,72px) 0 clamp(44px,4vw,62px)}
-.scene{position:absolute;inset:0 auto 0 36%;width:max(78%,calc(64% + (100vw - 100%)/2));z-index:-1;pointer-events:none;mask-image:linear-gradient(to right,transparent,#0002 11%,#000c 31%,black 44%,black 94%,transparent)}
-.driving{display:block;height:100%;width:100%;object-fit:cover;object-position:50% 54%;mask-image:linear-gradient(to bottom,#0006,black 17%,black 88%,#0004)}
+.intro{width:52%;padding:clamp(50px,4.45vw,72px) 0 clamp(44px,4vw,62px)}
 .eyebrow,.micro{text-transform:uppercase;font-weight:690;letter-spacing:.12em;line-height:1.4;font-size:12px;color:var(--blue)}
 .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:17px}
 .eyebrow::before{content:"";display:block;width:28px;height:2px;background:currentColor}
@@ -198,13 +196,9 @@ body:has(dialog[open]){overflow:hidden}
 .result-row b{font-weight:630}
 .open-link{display:inline-block;font-size:13px;overflow-wrap:anywhere}
 
-@media(min-width:1600px){
-  .scene{width:980px;mask-image:linear-gradient(to right,transparent 1%,#0003 12%,black 41%,black 78%,transparent)}
-}
 @media(max-width:1140px){
   .wrap{width:91%}
   .intro{width:57%}
-  .scene{left:37%;width:80%;mask-image:linear-gradient(to right,transparent 7%,#0002 19%,black 42%)}
   .subtitle{max-width:21.2em}
   .hero-actions{gap:9px}
   .hero-actions .btn{padding:0 14px;font-size:14px}
@@ -233,7 +227,6 @@ body:has(dialog[open]){overflow:hidden}
   nav a{font-size:16px;padding:12px 0}
   nav a[aria-current]::after{display:none}
   .intro{width:60%}
-  .scene{left:36%;width:90%;mask-image:linear-gradient(to right,transparent 10%,#0001 22%,black 45%)}
   h1{font-size:5.95vw}
   .hero-kicker{font-size:11px;gap:9px;margin-bottom:18px}
   .subtitle{font-size:2.3vw}
@@ -261,10 +254,7 @@ body:has(dialog[open]){overflow:hidden}
   .btn.gh{font-size:12px;padding:0 10px;gap:6px;min-height:34px}
   .gh .ico:last-child{display:none}
   .btn.gh .ico{width:17px;height:17px}
-  .hero>.wrap{display:flex;flex-direction:column-reverse}
-  .intro{width:100%;padding:42px 0 0}
-  .scene{position:relative;left:unset;width:111.112%;margin:-3% -5.556% -1%;aspect-ratio:1.72;mask-image:linear-gradient(transparent,black 22%,black 89%,#0006)}
-  .driving{mask-image:none;object-position:50% 66%}
+  .intro{width:100%;padding:32px 0 0}
   .hero-kicker{font-size:clamp(10px,2.4vw,12px);letter-spacing:.1em}
   .hero-kicker::before{width:20px}
   h1{font-size:clamp(38px,10.95vw,69px);line-height:1.04}
