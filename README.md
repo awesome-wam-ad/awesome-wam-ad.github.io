@@ -15,7 +15,7 @@
 
 ## Paper map
 
-[**Open the interactive map**](https://awesome-wam-ad.github.io/#map) · [**Start in 2016**](https://awesome-wam-ad.github.io/#map?through=2016) · [Browse by publication year](https://awesome-wam-ad.github.io/#map?view=years) · [Survey figures](#selected-survey-figures)
+[**Open the interactive map**](https://awesome-wam-ad.github.io/#map) · [**Start in 2016**](https://awesome-wam-ad.github.io/#map?through=2016) · [**Compare drives**](https://awesome-wam-ad.github.io/#compare?left=155&right=25) · [Browse by publication year](https://awesome-wam-ad.github.io/#map?view=years) · [Survey figures](#selected-survey-figures)
 
 [![Six research routes connect 24 topics. Each stop shows its share of the 288 references. Open the interactive paper map.](static/images/paper-map.svg)](https://awesome-wam-ad.github.io/#map)
 
@@ -24,6 +24,10 @@ Choose **Start in 2016**, then press **Play**. The driving timeline visits one f
 [![WoTE compares following the van and passing it. A method card shows three steps, a limitation and a reported NAVSIM result.](static/images/drive-preview.png)](https://awesome-wam-ad.github.io/#map?through=2025)
 
 Try **Same cut-in** to hold the road and the merging vehicle’s motion fixed. Watch [FIERY forecast occupied space](https://awesome-wam-ad.github.io/#map?through=2021&scenario=cut-in), [WoTE evaluate alternatives](https://awesome-wam-ad.github.io/#map?through=2025&scenario=cut-in) and [DriveMoT pair a scene with a trajectory](https://awesome-wam-ad.github.io/#map?through=2026&scenario=cut-in). Amber identifies the vehicle of interest, predicted occupancy or an alternative maneuver. Cyan shows the illustrated route or paired future. The overhead view appears on wider screens.
+
+**Compare drives** opens two synchronized views. Start with [FIERY and WoTE at the moment of the cut-in](https://awesome-wam-ad.github.io/#compare?left=155&right=25&ms=4840). FIERY forecasts occupied space and leaves the maneuver to a separate planner. WoTE evaluates a forecast for each candidate path. Choose any two of the 54 milestones from different years, scrub both views together or switch to [an overhead comparison of Think2Drive and DriveMoT](https://awesome-wam-ad.github.io/#compare?left=17&right=172&view=overhead&ms=4840). **Copy link** saves the pair, moment, camera and overlay setting.
+
+The red sedan follows the same path on both sides. The two scripted responses illustrate slowing down and changing lanes. They provide a way to discuss how the methods use predictions. They cannot establish how either model would actually drive.
 
 The [Three.js](https://threejs.org/) scenes use scripted traffic and maneuvers. No research model runs in the browser. **Study finding** opens the original experimental context and source for a featured paper. **Compare methods and scores** connects six approaches to their role in decision-making and shows the ten nuScenes open-loop results from Figure 7. A lower trajectory error alone cannot establish safer driving. Browsers without WebGL 2 retain the map and study cards.
 

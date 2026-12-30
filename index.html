@@ -154,13 +154,14 @@
   <link rel="stylesheet" href="static/css/map.css?v=9">
   <link rel="stylesheet" href="static/css/ride.css?v=9">
   <link rel="stylesheet" href="static/css/lesson.css?v=9">
+  <link rel="stylesheet" href="static/css/compare.css?v=11">
   <script defer src="static/data/figures.js?v=9"></script>
   <script defer src="static/data/timeline.js?v=9"></script>
   <script defer src="static/data/graph.js?v=9"></script>
   <script defer src="static/data/benchmarks.js?v=9"></script>
   <script defer src="static/data/papers.js?v=9"></script>
   <script defer src="static/js/venues.js?v=9"></script>
-  <script defer src="static/js/index.js?v=9"></script>
+  <script defer src="static/js/index.js?v=11"></script>
   <script defer src="static/js/chart.js?v=9"></script>
   <script defer src="static/js/research.js?v=9"></script>
   <script defer src="static/js/layout.js?v=9"></script>
@@ -169,13 +170,16 @@
   <script defer src="static/js/vehicle.js?v=9"></script>
   <script defer src="static/data/drive-extras.js?v=9"></script>
   <script defer src="static/data/drive-lessons.js?v=9"></script>
-  <script defer src="static/js/drive-motion.js?v=9"></script>
+  <script defer src="static/js/drive-motion.js?v=11"></script>
   <script defer src="static/js/lesson.js?v=9"></script>
   <script defer src="static/js/road-fleet.js?v=9"></script>
   <script defer src="static/js/road-world.js?v=9"></script>
-  <script defer src="static/js/chase.js?v=9"></script>
+  <script defer src="static/js/chase.js?v=11"></script>
   <script defer src="static/js/ride.js?v=9"></script>
   <script defer src="static/js/map.js?v=9"></script>
+  <script defer src="static/data/drive-roles.js?v=11"></script>
+  <script defer src="static/js/cut-in-overhead.js?v=11"></script>
+  <script defer src="static/js/compare.js?v=11"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -273,9 +277,12 @@
         <div class="eyebrow">Research routes</div>
         <div class="heading">
           <h2 id="map-title">Paper map</h2>
-          <button class="map-play" aria-controls="ride"><i data-icon="play"></i>Play 2016–2026</button>
+          <div class="map-actions">
+            <button class="map-play" aria-controls="ride"><i data-icon="play"></i>Play 2016–2026</button>
+            <button class="compare-pair" aria-haspopup="dialog" aria-controls="drive-duo"><i data-icon="split"></i>Compare drives</button>
+          </div>
         </div>
-        <p class="lead">Play the timeline to see how driving models predict traffic and choose maneuvers. Switch papers within a year or replay the same cut-in across methods.</p>
+        <p class="lead">Play the timeline to see how driving models predict traffic and choose maneuvers. Compare two papers from different years side by side as the same car cuts in.</p>
         <div class="map-frame">
           <div class="map-filterbar">
             <label class="search"><i data-icon="search"></i><input id="map-q" type="search" autocomplete="off" placeholder="Title, author, model or #ID…" aria-label="Search papers on the map" aria-keyshortcuts="/"><kbd>/</kbd></label>
@@ -356,6 +363,7 @@
                 <div id="lesson-flow" aria-label="Inspect a step of the illustrated method" role="group"></div>
                 <p id="lesson-limit"></p>
                 <button id="lesson-result" aria-haspopup="dialog"></button>
+                <button class="compare-pair" aria-haspopup="dialog" aria-controls="drive-duo"><i data-icon="split"></i>Compare drives side by side</button>
                 <button id="lesson-compare" aria-haspopup="dialog"><i data-icon="chart"></i>Compare methods and scores</button>
               </section>
               <div class="map-selection">
@@ -559,6 +567,53 @@
     </div>
     <div id="figure-image"></div>
     <p id="figure-caption"></p>
+  </dialog>
+  <dialog id="drive-duo" aria-labelledby="duo-title" aria-describedby="duo-desc">
+    <div class="duo-inner">
+      <div class="duo-head">
+        <h2 id="duo-title">One cut-in, two papers</h2>
+        <button id="duo-copy" aria-label="Copy comparison link" title="Copy comparison link"><i data-icon="copy"></i><span>Copy link</span></button>
+        <button id="duo-close" aria-label="Close comparison" title="Close comparison"><i data-icon="close"></i></button>
+      </div>
+      <p id="duo-desc">Choose two release years. The red sedan cuts in at the same time on both sides. Forecasts and driving responses are scripted. No models run here.</p>
+      <div class="duo-select">
+        <label><b>A</b><select id="duo-left" aria-label="Left paper by release year"></select></label>
+        <button id="duo-swap" title="Swap papers" aria-label="Swap papers"><i data-icon="swap"></i></button>
+        <label><b>B</b><select id="duo-right" aria-label="Right paper by release year"></select></label>
+      </div>
+      <div class="duo-player">
+        <div class="duo-stage" role="img" aria-label="Two synchronized views of a red sedan merging from the right. The responding car is blue in chase view and white in the overhead view.">
+          <canvas id="duo-road" hidden></canvas>
+          <canvas id="duo-overhead"></canvas>
+          <div class="duo-hud" aria-hidden="true"><span></span><span></span></div>
+        </div>
+        <div class="duo-controls">
+          <button id="duo-toggle" aria-label="Play both views" autofocus><i data-icon="play"></i></button>
+          <input id="duo-range" type="range" min="0" max="11000" step="10" value="0" aria-label="Shared playback position">
+          <span id="duo-time">0.0 / 11 s</span>
+          <select id="duo-speed" aria-label="Comparison speed">
+            <option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+          </select>
+          <div class="duo-cameras" role="group" aria-label="Camera for both views">
+            <button data-camera="chase" aria-pressed="true" title="Shared chase camera">Chase</button>
+            <button data-camera="driver" aria-pressed="false" title="Each driver's front view">Driver</button>
+            <button data-camera="overhead" aria-pressed="false" title="Shared overhead diagram">Overhead</button>
+          </div>
+          <button id="duo-overlay" aria-label="Show paths and forecasts" title="Show or hide paths and forecasts" aria-pressed="true"><i data-icon="layers"></i></button>
+        </div>
+      </div>
+      <div class="duo-inspect">
+        <div class="duo-phases" role="group" aria-label="Jump to a moment in both views">
+          <button data-moment="0">Approach</button><i data-icon="next"></i>
+          <button data-moment="0.44">Cut-in</button><i data-icon="next"></i>
+          <button data-moment="0.88">Response</button>
+        </div>
+        <div class="duo-legend"><span>Traffic or alternative</span><span>Path or paired future</span></div>
+      </div>
+      <p id="duo-status" role="status" hidden></p>
+      <p id="duo-same" hidden></p>
+      <div class="duo-details"></div>
+    </div>
   </dialog>
   <noscript>Enable JavaScript to browse the figures, timeline, taxonomy, charts, graph and reference library.</noscript>
 </body>

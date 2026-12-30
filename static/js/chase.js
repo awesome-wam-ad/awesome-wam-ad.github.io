@@ -9,7 +9,7 @@ const chase=(()=>{
   let frame=0,render=null,loading=false,failed=false;
   const sketch=planInset($('#drive-plan'));
 
-  function createRenderer(T){
+  function createRenderer(T,canvas,paired=false){
     const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
     if(!gl)throw new Error('WebGL 2 unavailable');
     const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true,preserveDrawingBuffer:true});
@@ -31,7 +31,7 @@ const chase=(()=>{
       box.scale.set(2.25,h,4.92);box.position.y=h/2;car.add(box);
       const label=document.createElement('span');
       label.className='road-range'+(focus?' road-target':'');label.hidden=true;label.setAttribute('aria-hidden','true');
-      stage.append(label);
+      if(!paired)stage.append(label);
       scene.add(car);traffic.push({car,box,label,h,pose,focus});
     }
     // Place the demonstration vehicle independently of passing traffic.
@@ -51,36 +51,52 @@ const chase=(()=>{
     }
     const labelPos=new T.Vector3();
     let lastWidth=0,lastHeight=0;
-    return f=>{
+    // Both halves use the same meshes, lights and WebGL context. A locked
+    // camera follows the trailing car so the two responses stay comparable.
+    return (f,settings={})=>{
+      const fromDriver=paired?settings.front:front;
+      const show=paired?settings.overlay:overlay;
       const {s,x:lane}=f;
-      const width=canvas.clientWidth,height=canvas.clientHeight;
+      const width=Math.floor(canvas.clientWidth/(paired?2:1)),height=canvas.clientHeight;
       if(!width||!height)return;
       if(width!==lastWidth||height!==lastHeight){
-        renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));
-        renderer.setSize(width,height,false);
+        renderer.setPixelRatio(Math.min(devicePixelRatio||1,paired?1.5:1.65));
+        renderer.setSize(width*(paired?2:1),height,false);
         lastWidth=width;lastHeight=height;
       }
+      if(paired){
+        const left=settings.index*width;
+        renderer.setScissorTest(true);
+        renderer.setScissor(left,0,width,height);
+        renderer.setViewport(left,0,width,height);
+      }
       camera.aspect=width/height;
-      camera.fov=front?42:48;
+      camera.fov=fromDriver?42:48;
       camera.updateProjectionMatrix();
       ego.position.copy(road.pos(s,lane));
       ego.rotation.y=road.yaw(s)+f.angle;ego.userData.drive(s,f.braking);
-      ego.visible=!front;
+      ego.visible=!fromDriver;
       // Look ahead through a curve while keeping the vehicle near the optical
       // axis. The small lateral offset reveals the flank, even on straights.
       const sway=.014*Math.sin(s*.88)+.006*Math.sin(s*1.57);
-      if(front){
+      if(fromDriver){
         camera.position.copy(road.pos(s+.72,lane-.28,1.49+sway*.4));
         camera.lookAt(road.pos(s+18,lane-.22-14*f.angle,.15));
+      }else if(paired){
+        const base=settings.trail;
+        camera.position.copy(road.pos(base-9.4,-1.32,4.85));
+        camera.lookAt(road.pos(base+9,-.65,.18));
       }else{
         camera.position.copy(road.pos(s-7.85,lane+.68+5*f.angle,3.02+sway));
         camera.lookAt(road.pos(s+10,lane+.04-4*f.angle,.15));
       }
       camera.updateMatrixWorld();
-      road.update(f,overlay);forecast(f,overlay);
-      sketch(f,overlay&&width>=550);
-      const area=s<192?'Harbour Road':s<364?'Bay Bridge':s<478?'Central':'Science Park';
-      if(district.textContent!==area)district.textContent=area;
+      road.update(f,show);forecast(f,show);
+      if(!paired){
+        sketch(f,show&&width>=550);
+        const area=s<192?'Harbour Road':s<364?'Bay Bridge':s<478?'Central':'Science Park';
+        if(district.textContent!==area)district.textContent=area;
+      }
       for(const {car,box,h,label,pose,focus} of traffic){
         const point=pose(f);
         label.hidden=true;car.visible=!!point;
@@ -89,8 +105,8 @@ const chase=(()=>{
         car.position.copy(road.pos(point.s,point.x));
         car.rotation.y=road.yaw(point.s)+point.angle+(oncoming?Math.PI:0);
         car.userData.drive(oncoming?-point.s:point.s,focus&&f.leadBrakes);
-        box.visible=overlay&&!oncoming&&gap>1&&gap<(focus?50:33);
-        if(box.visible&&gap>4&&gap<=39&&(width>=445||focus)){
+        box.visible=show&&!oncoming&&gap>1&&gap<(focus?50:33);
+        if(!paired&&box.visible&&gap>4&&gap<=39&&(width>=445||focus)){
           labelPos.copy(car.position);labelPos.y=h+.55;
           labelPos.project(camera);
           const x=(labelPos.x+1)*.5*width,y=(1-labelPos.y)*.5*height;
@@ -123,17 +139,29 @@ const chase=(()=>{
     button.textContent='2D map';button.setAttribute('aria-label','Full map · 3D view unavailable');
     button.title='The driving scene requires WebGL 2. Timeline and paper links are available on the map.';
   }
-  function initialize(){
+  let library;
+  function three(){
+    if(!library)library=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='static/vendor/three-160.min.js';
+      script.onload=()=>resolve(window.THREE);
+      script.onerror=reject;document.head.append(script);
+    });
+    return library;
+  }
+  async function comparison(surface){
+    const drawHalf=createRenderer(await three(),surface,true);
+    return (pair,overlay,front)=>{
+      const trail=Math.min(pair[0].s,pair[1].s);
+      pair.forEach((f,index)=>drawHalf(f,{index,trail,front,overlay}));
+    };
+  }
+  async function initialize(){
     if(loading||failed||render)return;
     loading=true;stage.classList.add('road-loading');
     // Load the local renderer only when the reader visits playback.
-    const script=document.createElement('script');
-    script.src='static/vendor/three-160.min.js';
-    script.onload=()=>{
-      try{render=createRenderer(window.THREE);stage.classList.remove('road-loading');requestDraw()}
-      catch(error){console.warn('3D road unavailable',error);fallback()}
-    };
-    script.onerror=fallback;document.head.append(script);
+    try{render=createRenderer(await three(),canvas);stage.classList.remove('road-loading');requestDraw()}
+    catch(error){console.warn('3D road unavailable',error);fallback()}
   }
   function playback(on){
     playing=on;
@@ -172,5 +200,5 @@ const chase=(()=>{
   },{rootMargin:'120px'}).observe(stage);
   document.addEventListener('visibilitychange',requestDraw);
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',requestDraw);
-  return {show,playback};
+  return {show,playback,comparison};
 })();

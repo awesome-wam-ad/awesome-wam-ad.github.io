@@ -14,7 +14,7 @@ const driveMotion=(()=>{
     const u=(t-a)/(b-a);
     return (b-a)*u**3*(1-u*.5);
   }
-  function sample(scene,year,u,shared){
+  function sample(scene,year,u,shared,matched=false){
     const merge=shared||scene==='merge'||scene==='occupancy';
     const passing=['change','branches','joint'].includes(scene);
     const options=['branches','imagine','cost'].includes(scene);
@@ -25,7 +25,9 @@ const driveMotion=(()=>{
     const travel=t=>51*t-(braking?26*ramp(t,.22,.54):0);
     const shift=t=>-3.6*smooth(t,.11,.68);
     const steer=t=>scene==='latent'?.62*(1-smooth(t,.02,.68)):scene==='generate'?-.95*smooth(t,.17,.74):0;
-    const lane=t=>passing?shift(t):steer(t);
+    // In a matched pair, even the steering and weather demonstrations
+    // start centered and share the same visibility throughout the clip.
+    const lane=t=>passing?shift(t):matched?0:steer(t);
     const otherLane=t=>merge?3.6*(1-smooth(t,.10,.58)):0;
     // In the comparison scene the merging car takes the identical path
     // against time, regardless of the illustrated observer or planner.
@@ -35,7 +37,7 @@ const driveMotion=(()=>{
     const s=origin+travel(u),x=lane(u);
     const actor=t=>({s:origin+lead(t),x:otherLane(t),angle:angle(otherLane,lead,t)});
     const self=t=>({s:origin+travel(t),x:lane(t),angle:angle(lane,travel,t)});
-    const haze=scene==='weather'||scene==='generate'?smooth(u,.08,.55)*(1-.8*smooth(u,.68,.99)):0;
+    const haze=!matched&&(scene==='weather'||scene==='generate')?smooth(u,.08,.55)*(1-.8*smooth(u,.68,.99)):0;
     // Map distance ahead to the corresponding time along the chosen path.
     // A lookup avoids projecting the path through a lead car during braking.
     function atDistance(d,alternate=false){
@@ -54,7 +56,7 @@ const driveMotion=(()=>{
       horizon,showPlan,haze,braking:braking&&u>.22&&u<.57,
       leadBrakes:!merge&&braking&&u>.07&&u<.35,origin};
   }
-  return {sample};
+  return {sample,cutIn:(scene,u)=>sample(scene,null,u,true,true)};
 })();
 
 // The amber ground marks are hypothetical futures. The cyan ribbon follows

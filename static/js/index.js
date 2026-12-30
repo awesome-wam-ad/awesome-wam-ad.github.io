@@ -11,6 +11,8 @@ const car=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 28" class="ma
     <rect x="20" y="8" width="9" height="12" rx="3" fill="#fff" opacity=".26"/>
   </svg>`;
 const icons = {
+  split:'<rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M12 4v16M6 12h2m8 0h2"/>',
+  swap:'<path d="M3 8h18l-4-4M21 16H3l4 4"/>',
   mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>',
   play:'<path d="M6 4.8Q6 3 7.7 4L20 11.2Q21.3 12 20 12.8L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"/>',
   pause:'<path d="M8.5 5v14M15.5 5v14" stroke-width="4"/>',
