@@ -50,8 +50,9 @@ h1,h2,h3{font-weight:710;text-wrap:balance}
 h1{font-size:clamp(54px,5.52vw,77px);letter-spacing:-.052em;word-spacing:.018em;line-height:1.045;font-weight:720;color:#0d1931;white-space:nowrap}
 h1 em{font-style:normal;color:var(--blue)}
 .subtitle{margin-top:20px;font-size:clamp(21px,1.85vw,26px);line-height:1.35;font-weight:510;color:#31435e;letter-spacing:-.029em;max-width:22em;text-wrap:balance}
-.publication-authors{font-size:clamp(15px,1.17vw,16.5px);line-height:1.78;max-width:29.4em;display:flex;flex-wrap:wrap;column-gap:1.1em;row-gap:1px;margin-top:24px;font-weight:500;color:#243754}
-.publication-authors span{white-space:nowrap}
+.publication-authors{font-size:clamp(15px,1.17vw,16.5px);line-height:1.78;max-width:29.4em;text-wrap:balance;--author-gap:.82em;margin-top:24px;font-weight:500;color:#243754}
+.publication-authors span{display:inline-block;white-space:nowrap}
+.publication-authors span:not(:last-child){margin-right:var(--author-gap)}
 sup{color:var(--blue);font-weight:620;font-size:.68em;line-height:0;vertical-align:super;margin-left:2px}
 .corr{flex-wrap:wrap;gap:5px 14px;font-size:12.5px;font-weight:440;color:var(--muted);margin-top:8px}
 #author-affiliations{display:inline-flex;align-items:center;color:var(--blue);gap:5px;font-weight:560;padding-block:3px}
@@ -67,15 +68,13 @@ sup{color:var(--blue);font-weight:620;font-size:.68em;line-height:0;vertical-ali
 .hero-actions .primary{gap:10px}
 .hero-actions .primary .ico:last-child{margin-left:5px;width:18px}
 .institutions{background:#fff}
-.schools{justify-content:space-evenly;gap:16px;min-height:126px;padding:32px 0}
+.schools{justify-content:space-evenly;gap:24px;min-height:126px;padding:32px 0}
 .schools a{position:relative;gap:8px}
 .schools sup{font-size:12px;align-self:flex-start;margin:6px 3px 0 0}
 .schools img{display:block}
 .hku{width:clamp(160px,16.4vw,235px)}
 .bit{width:clamp(39px,3.9vw,55px)}
 .bitword{width:clamp(121px,11.65vw,171px);filter:brightness(.15)}
-/* Isolate the university wordmark from the library masthead. */
-.ysu{width:clamp(124px,13vw,189px);aspect-ratio:432/112;object-fit:cover;object-position:left center;clip-path:polygon(0 0,91% 0,91% 74%,100% 74%,100% 100%,0 100%);filter:brightness(0) saturate(100%) invert(17%) sepia(55%) saturate(3531%) hue-rotate(228deg) brightness(84%) contrast(102%)}
 .thu{width:clamp(130px,12.3vw,172px)}
 .glasgow{width:clamp(130px,12.6vw,177px)}
 .abstract,.block{padding:78px 0}
@@ -211,7 +210,7 @@ body:has(dialog[open]){overflow:hidden}
   .hero-actions .btn{padding:0 14px;font-size:14px}
   .brand{font-size:20px}
   nav{gap:18px}
-  .publication-authors{max-width:29em;column-gap:.9em}
+  .publication-authors{max-width:29em;--author-gap:.62em}
   .abstract{gap:4%}
   .tax-layout{grid-template-columns:1fr 1.45fr;gap:16px}
   #tax-detail{padding:26px}
@@ -238,13 +237,13 @@ body:has(dialog[open]){overflow:hidden}
   h1{font-size:5.95vw}
   .hero-kicker{font-size:11px;gap:9px;margin-bottom:18px}
   .subtitle{font-size:2.3vw}
-  .publication-authors{font-size:14px;column-gap:.76em}
+  .publication-authors{font-size:14px;--author-gap:.48em}
   .hero-actions{width:max-content;gap:7px}
   .hero-actions .btn{padding:0 12px;min-height:43px;gap:7px;font-size:13px}
   .hero-actions .primary .ico:last-child{display:none}
-  .institutions .wrap{min-height:105px;gap:8px;justify-content:space-between}
+  .institutions .wrap{min-height:105px;gap:14px;justify-content:space-between}
   .schools a{gap:5px}
-  .hku{width:17.6vw}.bit{width:4.1vw}.bitword{width:11.6vw}.ysu{width:13.8vw}.thu,.glasgow{width:12.8vw}
+  .hku{width:21vw}.bit{width:4.9vw}.bitword{width:15vw}.thu,.glasgow{width:16vw}
   .abstract,.block{padding-block:60px}
   .abstract{grid-template-columns:1fr;gap:30px}
   .tax-layout{grid-template-columns:1fr}
@@ -270,16 +269,15 @@ body:has(dialog[open]){overflow:hidden}
   .hero-kicker::before{width:20px}
   h1{font-size:clamp(38px,10.95vw,69px);line-height:1.04}
   .subtitle{margin-top:15px;font-size:clamp(18px,4.5vw,23px);text-wrap:pretty;max-width:24em}
-  .publication-authors{font-size:clamp(13.5px,3.35vw,16px);letter-spacing:-.018em;margin-top:19px;line-height:1.7;max-width:33.5em}
+  .publication-authors{font-size:clamp(13.5px,3.35vw,16px);letter-spacing:-.018em;margin-top:19px;--author-gap:.48em;line-height:1.7;max-width:33.5em}
   .corr{font-size:12px}
   .hero-actions{margin-top:22px;width:100%;gap:8px;flex-wrap:wrap}
   .hero-actions .btn{min-height:43px;font-size:13px;padding:0 13px;gap:6px}
   .hero-actions .ico{width:16px;height:16px}
   .schools{display:grid;grid-template-columns:1fr 1fr;padding:26px 0}
   .institutions .schools{gap:24px 10px;justify-items:center;max-width:540px}
-  .schools a:last-child{grid-column:1/-1}
   .schools sup{margin-right:1px;margin-left:0;font-size:10px}
-  .hku{width:min(36vw,189px)}.bit{width:min(8vw,45px)}.bitword{width:min(25vw,132px)}.ysu{width:min(32vw,164px)}.thu,.glasgow{width:min(29vw,148px)}
+  .hku{width:min(36vw,189px)}.bit{width:min(8vw,45px)}.bitword{width:min(25vw,132px)}.thu,.glasgow{width:min(29vw,148px)}
   .abstract,.block{padding-block:47px}
   .abstract p,.lead{font-size:15.5px;margin-top:14px}
   .finding{padding:21px}
@@ -364,7 +362,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(min-width:761px){.subtitle{max-width:22.5em;text-wrap:pretty}}
 .schools img.glasgow{width:clamp(158px,16.4vw,228px);margin:-2.4vw -2.55vw}
 @media(min-width:1410px){.schools img.glasgow{margin:-33px -36px}}
-@media(max-width:980px){.schools img.glasgow{width:17vw;margin:-2.55vw}}
+@media(max-width:980px){.schools img.glasgow{width:21vw;margin:-3.2vw}}
 @media(max-width:760px){.schools img.glasgow{width:min(40vw,202px);margin:max(-6.2vw,-31px)}}
 @media(min-width:761px) and (max-width:980px){.publication-authors{max-width:28.3em}}
 @media(max-width:435px) and (min-width:373px){

@@ -3,13 +3,13 @@
 [**From Prediction to Action**](https://awesome-wam-ad.github.io/) · A Survey of World Models and World Action Models for Autonomous Driving
 
 <p align="center">
-  Yong Wang<sup>1</sup>, Yangyue Ren<sup>2</sup>, Weixin Shen<sup>2</sup>, Shuo Pei<sup>2</sup>, Zian Wang<sup>1</sup>, Guoshun Cai<sup>1</sup>, Mengling Li<sup>3</sup>,<br>
-  Xintao Yan<sup>1</sup>, Chen Sun<sup>1*</sup>, Lei He<sup>4</sup>, Yanan Zhao<sup>2</sup>, Huachun Tan<sup>2</sup>, Dezong Zhao<sup>5</sup>, and Hongwen He<sup>2</sup>
+  Yong Wang<sup>1</sup>, Yangyue Ren<sup>2</sup>, Weixin Shen<sup>2</sup>, Shuo Pei<sup>2</sup>, Zian Wang<sup>1</sup>, Guoshun Cai<sup>1</sup>,<br>
+  Xintao Yan<sup>1</sup>, Chen Sun<sup>1*</sup>, Lei He<sup>3</sup>, Yanan Zhao<sup>2</sup>, Huachun Tan<sup>2</sup>, Dezong Zhao<sup>4</sup>, and Hongwen He<sup>2</sup>
 </p>
 
 <p align="center"><sup>*</sup> Corresponding author · Chen Sun</p>
 
-[![The University of Hong Kong (1), Beijing Institute of Technology (2), Yanshan University (3), Tsinghua University (4) and University of Glasgow (5)](static/images/universities.png)](https://awesome-wam-ad.github.io/#overview)
+[![The University of Hong Kong (1), Beijing Institute of Technology (2), Tsinghua University (3) and University of Glasgow (4)](static/images/universities.png)](https://awesome-wam-ad.github.io/#overview)
 
 [![A city street with a projected driving path and a LiDAR-style reconstruction](static/images/social.png)](https://awesome-wam-ad.github.io/)
 
