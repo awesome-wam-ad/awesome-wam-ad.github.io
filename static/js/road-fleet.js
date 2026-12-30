@@ -4,7 +4,7 @@
 // Form each body style once, then share its meshes and textures across traffic.
 const buildVehicle=(()=>{
   const styles=new Map();
-  let shadow,registration;
+  let shadow,registration,brakeLens;
 
   function canvasMap(T,width,height,paint){
     const canvas=document.createElement('canvas');
@@ -348,9 +348,27 @@ const buildVehicle=(()=>{
     const lamps=car.getObjectByName('lamps');
     lamps.material=lamps.material.clone();
     const axles=car.children.filter(m=>m.name==='axle');
+    let glow;
     car.userData.drive=(distance,brake=false)=>{
       for(const a of axles)a.rotation.x=-distance/a.position.y;
       lamps.material.color.setScalar(brake?1.55:1);
+      if(brake&&!glow&&(kind==='sedan'||kind==='ego')){
+        if(!brakeLens)brakeLens=new T.SpriteMaterial({
+          map:canvasMap(T,64,64,c=>{
+            const g=c.createRadialGradient(32,32,0,32,32,32);
+            g.addColorStop(0,'#ffe1c6');g.addColorStop(.22,'#ff351ad9');
+            g.addColorStop(.6,'#ff140536');g.addColorStop(1,'#ff060000');
+            c.fillStyle=g;c.fillRect(0,0,64,64);
+          }),depthWrite:false,transparent:true,blending:T.AdditiveBlending
+        });
+        glow=new T.Group();
+        for(const side of [-1,1]){
+          const lens=new T.Sprite(brakeLens);
+          lens.position.set(.62*side,.90,2.4);lens.scale.set(1.04,.51,1);glow.add(lens);
+        }
+        car.add(glow);
+      }
+      if(glow)glow.visible=brake;
     };
     return car;
   };

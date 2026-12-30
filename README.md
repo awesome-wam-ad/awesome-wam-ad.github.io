@@ -25,11 +25,20 @@ Choose **Start in 2016**, then press **Play**. The driving timeline visits one f
 
 Try **Same cut-in** to hold the road and the merging vehicle’s motion fixed. Watch [FIERY forecast occupied space](https://awesome-wam-ad.github.io/#map?through=2021&scenario=cut-in), [WoTE evaluate alternatives](https://awesome-wam-ad.github.io/#map?through=2025&scenario=cut-in) and [DriveMoT pair a scene with a trajectory](https://awesome-wam-ad.github.io/#map?through=2026&scenario=cut-in). Amber identifies the vehicle of interest, predicted occupancy or an alternative maneuver. Cyan shows the illustrated route or paired future. The overhead view appears on wider screens.
 
-**Compare drives** opens two synchronized views. Start with [FIERY and WoTE at the moment of the cut-in](https://awesome-wam-ad.github.io/#compare?left=155&right=25&ms=4840). FIERY forecasts occupied space and leaves the maneuver to a separate planner. WoTE evaluates a forecast for each candidate path. Choose any two of the 54 milestones from different years, scrub both views together or switch to [an overhead comparison of Think2Drive and DriveMoT](https://awesome-wam-ad.github.io/#compare?left=17&right=172&view=overhead&ms=4840). **Copy link** saves the pair, moment, camera and overlay setting.
+**Compare drives** opens two synchronized views. Pick two of the 54 milestones from different years. Changing the scenario pauses both views at the same instant and keeps the papers, camera, speed and overlays. **Copy link** saves the pair, scenario, moment, camera and overlay setting.
 
-The red sedan follows the same path on both sides. The two scripted responses illustrate slowing down and changing lanes. They provide a way to discuss how the methods use predictions. They cannot establish how either model would actually drive.
+Try the same pair in four scenes. FIERY forecasts occupied space and leaves the maneuver to a separate planner. WoTE evaluates a forecast for each candidate path.
 
-The [Three.js](https://threejs.org/) scenes use scripted traffic and maneuvers. No research model runs in the browser. **Study finding** opens the original experimental context and source for a featured paper. **Compare methods and scores** connects six approaches to their role in decision-making and shows the ten nuScenes open-loop results from Figure 7. A lower trajectory error alone cannot establish safer driving. Browsers without WebGL 2 retain the map and study cards.
+| FIERY (2021) and WoTE (2025) | What to watch |
+| --- | --- |
+| [Vehicle cut-in](https://awesome-wam-ad.github.io/#compare?left=155&right=25&ms=4840) | The red sedan merges from the right. Compare following it with moving into the open lane. |
+| [Sudden braking](https://awesome-wam-ad.github.io/#compare?left=155&right=25&scenario=braking&ms=4840) | Watch the brake lights and the gap each driver leaves behind the stopped car. |
+| [Pedestrian crossing](https://awesome-wam-ad.github.io/#compare?left=155&right=25&scenario=pedestrian&ms=4840) | Follow the pedestrian across the marked crossing and compare when the drivers slow down. |
+| [Unprotected left turn](https://awesome-wam-ad.github.io/#compare?left=155&right=25&scenario=left-turn&ms=5280) | Both drivers yield to the same oncoming car. One waits at the line and the other waits inside the junction. |
+
+Switch to **Overhead** to trace the paths from above, as in [Think2Drive and DriveMoT at the junction](https://awesome-wam-ad.github.io/#compare?left=17&right=172&scenario=left-turn&ms=9020&view=overhead). Each scene uses two scripted responses to illustrate how predictions can inform a decision. Multiple papers can share a response. The clips cannot establish how a particular model would drive.
+
+The [Three.js](https://threejs.org/) scenes use scripted traffic and maneuvers. No research model runs in the browser. **Study finding** opens the original experimental context and source for a featured paper. **Compare methods and scores** connects six approaches to their role in decision-making and shows the ten nuScenes open-loop results from Figure 7. A lower trajectory error alone cannot establish safer driving. Browsers without WebGL 2 retain the map, study cards and synchronized overhead views.
 
 Each stop counts papers through the selected year. Arcs group links between stops, while rings mark links within a stop. The green badges show annual additions. Try the [2023 map](https://awesome-wam-ad.github.io/#map?through=2023) or open the [complete map as an SVG](static/images/paper-map.svg).
 

@@ -154,7 +154,7 @@
   <link rel="stylesheet" href="static/css/map.css?v=9">
   <link rel="stylesheet" href="static/css/ride.css?v=9">
   <link rel="stylesheet" href="static/css/lesson.css?v=9">
-  <link rel="stylesheet" href="static/css/compare.css?v=11">
+  <link rel="stylesheet" href="static/css/compare.css?v=12">
   <script defer src="static/data/figures.js?v=9"></script>
   <script defer src="static/data/timeline.js?v=9"></script>
   <script defer src="static/data/graph.js?v=9"></script>
@@ -170,16 +170,17 @@
   <script defer src="static/js/vehicle.js?v=9"></script>
   <script defer src="static/data/drive-extras.js?v=9"></script>
   <script defer src="static/data/drive-lessons.js?v=9"></script>
-  <script defer src="static/js/drive-motion.js?v=11"></script>
+  <script defer src="static/js/drive-motion.js?v=12"></script>
   <script defer src="static/js/lesson.js?v=9"></script>
-  <script defer src="static/js/road-fleet.js?v=9"></script>
-  <script defer src="static/js/road-world.js?v=9"></script>
-  <script defer src="static/js/chase.js?v=11"></script>
+  <script defer src="static/js/road-fleet.js?v=12"></script>
+  <script defer src="static/js/road-world.js?v=12"></script>
+  <script defer src="static/js/pedestrian.js?v=12"></script>
+  <script defer src="static/js/chase.js?v=12"></script>
   <script defer src="static/js/ride.js?v=9"></script>
   <script defer src="static/js/map.js?v=9"></script>
   <script defer src="static/data/drive-roles.js?v=11"></script>
-  <script defer src="static/js/cut-in-overhead.js?v=11"></script>
-  <script defer src="static/js/compare.js?v=11"></script>
+  <script defer src="static/js/cut-in-overhead.js?v=12"></script>
+  <script defer src="static/js/compare.js?v=12"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -282,7 +283,7 @@
             <button class="compare-pair" aria-haspopup="dialog" aria-controls="drive-duo"><i data-icon="split"></i>Compare drives</button>
           </div>
         </div>
-        <p class="lead">Play the timeline to see how driving models predict traffic and choose maneuvers. Compare two papers from different years side by side as the same car cuts in.</p>
+        <p class="lead">Play the timeline to see how driving models predict traffic and choose maneuvers. Compare two papers from different years side by side across four driving scenarios.</p>
         <div class="map-frame">
           <div class="map-filterbar">
             <label class="search"><i data-icon="search"></i><input id="map-q" type="search" autocomplete="off" placeholder="Title, author, model or #ID…" aria-label="Search papers on the map" aria-keyshortcuts="/"><kbd>/</kbd></label>
@@ -571,18 +572,33 @@
   <dialog id="drive-duo" aria-labelledby="duo-title" aria-describedby="duo-desc">
     <div class="duo-inner">
       <div class="duo-head">
-        <h2 id="duo-title">One cut-in, two papers</h2>
+        <h2 id="duo-title">Compare drives</h2>
         <button id="duo-copy" aria-label="Copy comparison link" title="Copy comparison link"><i data-icon="copy"></i><span>Copy link</span></button>
         <button id="duo-close" aria-label="Close comparison" title="Close comparison"><i data-icon="close"></i></button>
       </div>
-      <p id="duo-desc">Choose two release years. The red sedan cuts in at the same time on both sides. Forecasts and driving responses are scripted. No models run here.</p>
+      <p id="duo-desc">Choose two release years. <span id="duo-event"></span> Forecasts and driving responses are scripted. No models run here.</p>
+      <div id="duo-scenario" role="group" aria-label="Driving scenario">
+        <button data-scenario="cut-in" aria-pressed="true"><i data-icon="merge"></i>Vehicle cut-in</button>
+        <button data-scenario="braking" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M4 5a11 11 0 0 0 0 14M20 5a11 11 0 0 1 0 14M12 8.5v4m0 3v.1"/></svg>
+          Sudden braking
+        </button>
+        <button data-scenario="pedestrian" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4" r="1.9"/><path d="m6 13 1-4 5-2 3 5 4 1m-7-6-2 7 5 3 1 5m-6-8-1 4-4 4"/></svg>
+          Pedestrian crossing
+        </button>
+        <button data-scenario="left-turn" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-6a7 7 0 0 0-7-7H3m5-5L3 8l5 5m12-10v8m-3-3 3 3 3-3"/></svg>
+          Unprotected left turn
+        </button>
+      </div>
       <div class="duo-select">
         <label><b>A</b><select id="duo-left" aria-label="Left paper by release year"></select></label>
         <button id="duo-swap" title="Swap papers" aria-label="Swap papers"><i data-icon="swap"></i></button>
         <label><b>B</b><select id="duo-right" aria-label="Right paper by release year"></select></label>
       </div>
       <div class="duo-player">
-        <div class="duo-stage" role="img" aria-label="Two synchronized views of a red sedan merging from the right. The responding car is blue in chase view and white in the overhead view.">
+        <div class="duo-stage" role="img" aria-label="Two synchronized driving views" aria-describedby="duo-event">
           <canvas id="duo-road" hidden></canvas>
           <canvas id="duo-overhead"></canvas>
           <div class="duo-hud" aria-hidden="true"><span></span><span></span></div>

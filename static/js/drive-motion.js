@@ -56,7 +56,69 @@ const driveMotion=(()=>{
       horizon,showPlan,haze,braking:braking&&u>.22&&u<.57,
       leadBrakes:!merge&&braking&&u>.07&&u<.35,origin};
   }
-  return {sample,cutIn:(scene,u)=>sample(scene,null,u,true,true)};
+  // The two scripted drivers illustrate alternatives within a shared scene.
+  // Their motion is independent of reported scores. Only their responses
+  // may differ. The other road user follows the same world-space clock.
+  const cutIn=(scene,u)=>sample(scene,null,u,true,true);
+  function compare(scene,u,scenario='cut-in'){
+    const f=cutIn(scene,u);
+    const variant=f.passing;
+    if(scenario==='cut-in'){
+      const response=variant?(u<.11?'Approaching':u<.68?'Moving left':'In left lane'):
+        (u<.22?'Approaching':f.braking?'Slowing down':'Following');
+      return {...f,variant,scenario,response};
+    }
+    let origin,junction,actor,track,travel,braking,leadBrakes=false,response,horizon;
+    if(scenario==='braking'){
+      origin=218;
+      // A brake pulse brings the lead car to rest. The two example
+      // profiles differ in onset and deceleration, then follow it away.
+      const start=variant?.285:.365,stop=variant?.505:.535,go=variant?.82:.86;
+      actor=t=>({s:origin+16+74*(t-ramp(t,.245,.415))+46*ramp(t,.72,.91),x:0,angle:0});
+      track=d=>({s:origin+d,x:0,angle:0});
+      travel=t=>74*(t-ramp(t,start,stop))+42*ramp(t,go,go+.19);
+      braking=u>=start&&u<go;leadBrakes=u>=.245&&u<.72;
+      response=u<start?'Following':u<stop?(variant?'Braking early':'Braking firmly'):
+        u<go?'Stopped':'Moving off';
+      horizon=Math.max(2.5,actor(u).s-origin-travel(u)-3);
+    }else if(scenario==='pedestrian'){
+      junction=55;origin=junction-35;
+      const start=variant?.13:.27,stop=variant?.55:.47,go=variant?.81:.84;
+      actor=t=>({s:junction-9,x:6.4-15.4*t,angle:Math.PI/2});
+      track=d=>({s:origin+d,x:0,angle:0});
+      travel=t=>55*(t-ramp(t,start,stop)+ramp(t,go,go+.17));
+      braking=u>=start&&u<go;
+      response=u<start?'Approaching':u<stop?(variant?'Easing off':'Braking'):
+        u<go?'Yielding':'Moving off';
+      horizon=u<.79?Math.max(0,travel(.7)-travel(u)):16;
+    }else{
+      // A permissive green leaves the left-turning driver to judge the
+      // gap. One waits at the line, one stages inside the intersection.
+      junction=417;origin=junction-26;
+      actor=t=>({s:junction+32-68*t,x:-7.77,angle:Math.PI});
+      const start=variant?.23:.13,stop=variant?.46:.275,go=variant?.55:.50;
+      travel=t=>56*(t-ramp(t,start,stop))+(variant?59:66)*ramp(t,go,go+(variant?.14:.16));
+      // Parameterize by arc length so steering, wheels, camera and route
+      // keep moving together after the car leaves the original road.
+      track=d=>{
+        const approach=19.5,radius=8.4;
+        const turn=Math.max(0,d-approach),angle=Math.min(Math.PI/2,turn/radius);
+        return {s:origin+Math.min(d,approach)+radius*Math.sin(angle),
+          x:-3.6-radius*(1-Math.cos(angle))-Math.max(0,turn-radius*Math.PI/2),angle};
+      };
+      braking=u>=start&&u<go;
+      const d=travel(u);
+      response=u<start?'Approaching':u<stop?'Slowing down':u<go?(variant?'In junction':'At stop line'):
+        d<19.5?'Entering':d<32.7?'Turning left':'Turn complete';
+      horizon=Math.min(24,48-d);
+    }
+    const distance=travel(u),path=d=>track(distance+d),self=t=>track(travel(t));
+    return {...f,...path(0),scenario,variant,response,origin,junction,distance,
+      focus:actor(u),actor,self,path,horizon,braking,leadBrakes,
+      redLight:scenario==='pedestrian'&&u<.79,
+      options:false,passing:false,merge:false};
+  }
+  return {sample,cutIn,compare};
 })();
 
 // The amber ground marks are hypothetical futures. The cyan ribbon follows
@@ -86,6 +148,9 @@ function buildForecastLayer(T,scene,road){
   return (f,show)=>{
     group.visible=show;
     if(!show)return;
+    const walking=f.scenario==='pedestrian';
+    // Suppress predictions behind the camera once traffic has passed.
+    const visible=t=>f.scenario!=='left-turn'||f.actor(t).s>f.s-5;
     dashed.forEach((part,i)=>{
       const d=2.7+i*1.54;
       part.visible=f.options&&f.u<.74&&d<(f.passing?f.focus.s-f.s-2.2:25);
@@ -94,19 +159,22 @@ function buildForecastLayer(T,scene,road){
       place(part,{s:f.s+d,x,angle:-Math.atan(dx)},.085);
     });
     tiles.forEach((part,i)=>{
-      part.visible=f.scene==='occupancy'||f.scene==='branches'||f.scene==='joint'||f.scene==='cost';
+      const t=f.u+.045+i*.064;
+      part.visible=visible(t)&&['occupancy','branches','joint','cost'].includes(f.scene);
       if(part.visible){
+        part.scale.set(walking?.38:1,1,walking?.38:1);
         part.material.color.setHex(f.scene==='joint'?cyan:gold);
         part.material.opacity=.55-i*.062;
-        place(part,f.actor(f.u+.045+i*.064),.082);
+        place(part,f.actor(t),.082);
       }
     });
     future.forEach((part,i)=>{
-      part.visible=f.ghost&&(i===0||f.scene==='occupancy'||f.scene==='forecast');
-      if(!part.visible)return;
       const step=f.scene==='joint'?.27:(i+1)*.105;
+      part.visible=f.ghost&&visible(f.u+step)&&(i===0||f.scene==='occupancy'||f.scene==='forecast');
+      if(!part.visible)return;
+      part.scale.set(walking?.34:1,walking?1.16:1,walking?.19:1);
       part.material.color.setHex(f.scene==='joint'?cyan:gold);
-      place(part,f.actor(f.u+step),.85);
+      place(part,f.actor(f.u+step),walking?.97:.85);
     });
     paired.visible=f.scene==='joint';
     if(paired.visible)place(paired,f.self(f.u+.27),.85);

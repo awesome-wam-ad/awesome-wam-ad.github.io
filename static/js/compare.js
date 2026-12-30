@@ -10,7 +10,31 @@
   const speed=$('#duo-speed'),layers=$('#duo-overlay'),time=$('#duo-time');
   const labels=all('.duo-hud span'),phases=all('.duo-phases button');
   const copy=$('#duo-copy'),notice=$('#duo-status');
+  const scenarios=all('#duo-scenario button');
+  const scenes={
+    'cut-in':{
+      event:'The red sedan merges from the right.',phases:['Approach','Cut-in','Response'],
+      bounds:[.28,.68],actions:['slow down and follow','move into the left lane'],
+      legend:'Traffic or alternative'
+    },
+    braking:{
+      event:'The red sedan brakes suddenly, stops and moves off.',phases:['Approach','Braking','Restart'],
+      bounds:[.245,.72],actions:['brake firmly and stop closer','brake earlier and leave more space'],
+      legend:'Lead car and forecast'
+    },
+    pedestrian:{
+      event:'A pedestrian crosses from the right while the light is red.',phases:['Approach','Crossing','Clear'],
+      bounds:[.23,.79],actions:['stop near the line and yield','ease off earlier and yield'],
+      legend:'Pedestrian and forecast'
+    },
+    'left-turn':{
+      event:'The light is green. The turning car must yield to oncoming traffic.',phases:['Approach','Yield','Turn left'],
+      bounds:[.26,.68],actions:['wait at the stop line','wait inside the junction'],
+      legend:'Oncoming traffic'
+    }
+  };
   let pair=[155,25],ms=0,frame=0,previous=0,step=-1,overlay=true;
+  let scenario='cut-in';
   let camera='chase',render,loading=false,failed=false;
   const choices=MILESTONES.filter(m=>driveLessons[m.id]&&driveRoles[m.id]);
   const available=id=>choices.some(m=>m.id===id);
@@ -18,6 +42,7 @@
   const linked=()=>/^#compare(?:\?|$)/.test(location.hash);
   function link(){
     const query=new URLSearchParams({left:pair[0],right:pair[1]});
+    if(scenario!=='cut-in')query.set('scenario',scenario);
     if(ms)query.set('ms',Math.round(ms));
     if(camera!=='chase')query.set('view',camera);
     if(!overlay)query.set('overlay','off');
@@ -55,34 +80,47 @@
       for(const opt of select.options)opt.disabled=year(+opt.value)===year(pair[1-i]);
     });
     $('.duo-details').innerHTML=pair.map(description).join('');
-    const [a,b]=pair.map(id=>driveMotion.cutIn(driveLessons[id].scene,0));
+    updateScene();
+  }
+  function samplePair(u){
+    return pair.map(id=>driveMotion.compare(driveLessons[id].scene,u,scenario));
+  }
+  function updateScene(){
+    const info=scenes[scenario];
+    for(const b of scenarios)b.setAttribute('aria-pressed',String(b.dataset.scenario===scenario));
+    $('#duo-event').textContent=info.event;
+    phases.forEach((b,i)=>b.textContent=info.phases[i]);
+    $('.duo-legend span').textContent=info.legend;
+    const [a,b]=samplePair(0);
     const same=$('#duo-same');
-    same.hidden=a.passing!==b.passing;
+    same.hidden=a.variant!==b.variant;
     if(!same.hidden){
-      const action=a.passing?'move into the left lane':'slow down and follow';
-      same.textContent=`Both examples ${action}. Compare the world representations and decision roles below. The shared maneuver is a teaching choice.`;
+      same.textContent=`Both examples ${info.actions[Number(a.variant)]}. They share a scripted maneuver. Compare the methods and decision roles below.`;
     }
     step=-1;
     draw();
     if(linked())history.replaceState(null,'',link());
   }
-  function response(f){
-    if(f.passing)return f.u<.11?'Approaching':f.u<.68?'Moving left':'In left lane';
-    return f.u<.22?'Approaching':f.braking?'Slowing down':'Following';
-  }
+  for(const b of scenarios)b.onclick=()=>{
+    // Keep the pair, exact playhead, speed, camera and overlays intact.
+    pause();
+    scenario=b.dataset.scenario;
+    updateScene();
+  };
   function draw(){
     if(!modal.open)return;
     const u=ms/duration;
-    const frames=pair.map(id=>driveMotion.cutIn(driveLessons[id].scene,u));
+    const frames=samplePair(u);
     const useRoad=camera!=='overhead'&&!!render&&!failed;
     if(road.hidden===useRoad){road.hidden=!useRoad;diagram.hidden=useRoad}
     if(useRoad)render(frames,overlay,camera==='driver');
     else overhead(frames,overlay);
     frames.forEach((f,i)=>{
-      const state=response(f);
+      const state=f.response;
       if(labels[i].textContent!==state)labels[i].textContent=state;
     });
-    const current=u<.28?0:u<.68?1:2;
+    const [start,end]=scenes[scenario].bounds;
+    const current=u<start?0:u<end?1:2;
     if(step!==current){
       step=current;
       phases.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===step)));
@@ -167,6 +205,8 @@
     if(!available(left))left=155;
     if(!available(right)||year(right)===year(left))right=year(left)===2025?155:25;
     pair=[left,right];
+    const requested=query?.get('scenario');
+    scenario=scenarios.some(b=>b.dataset.scenario===requested)?requested:'cut-in';
     ms=Math.max(0,Math.min(duration,Number(query?.get('ms'))||0));
     const view=query?.get('view');
     camera=cameras.some(b=>b.dataset.camera===view)?view:'chase';

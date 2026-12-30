@@ -12,6 +12,14 @@ function buildRoadWorld(T,scene,renderer){
     const a=yaw(s);
     return V(curve(s)+x*cos(a),y,-s-x*sin(a));
   }
+  // Local offsets from a vehicle pose, including after it turns onto
+  // a cross street. The vehicle heading is relative to the main road.
+  function offset(p,forward,right,height){
+    const a=yaw(p.s)+p.angle,pt=pos(p.s,p.x,height);
+    pt.x+=right*cos(a)-forward*sin(a);
+    pt.z-=right*sin(a)+forward*cos(a);
+    return pt;
+  }
   const far=840,near=-110;
   scene.fog=new T.FogExp2(0xdce8ed,.0068);
   const skyLight=new T.HemisphereLight(0xe6efff,0xb8aea5,1.97);
@@ -196,6 +204,23 @@ function buildRoadWorld(T,scene,renderer){
     ribbon(from,to,-130,130,-.075,grass,5);
     for(const j of junctions)if(j>from&&j<to){
       ribbon(j-8,j+8,-110,110,-.018,asphalt,18);
+      if(j===417){
+        // The left-turn camera looks down this two-way cross street.
+        ribbon(j-.08,j+.08,-102,-14.8,.008,amber);
+        for(const side of [-1,1]){
+          const edge=j+side*7.52;
+          ribbon(edge-.08,edge+.08,-102,-15,.008,paintLine);
+          const verge=j+side*7.95;
+          ribbon(verge-.11,verge+.11,-103,-14.2,.15,paintLine);
+          ribbon(Math.min(verge,verge+side*5),Math.max(verge,verge+side*5),-103,-14.2,.125,pavers,24,4);
+          for(let x=-19;x>=-102;x-=7){
+            const line=j+side*3.82;
+            ribbon(line-.077,line+.077,x-2.8,x,.008,paintLine);
+          }
+        }
+        for(let s=j-7.4;s<j+7.4;s+=.85)ribbon(s,s+.44,-17.5,-14.8,.009,paintLine);
+        ribbon(j-7.45,j,-18.9,-18.5,.009,paintLine);
+      }
     }
     for(let s=from+1;s<to;s+=2){
       if(crosses(s,8))continue;
@@ -220,6 +245,7 @@ function buildRoadWorld(T,scene,renderer){
   }
   // Marked crossings, forward arrows, stop bars and signal heads.
   const steel=0x566373,chrome=0xbac2cb;
+  const crossingRed=unlit(0x101a23),crossingGreen=unlit(0x29ffae);
   for(const s of junctions){
     for(const k of [-1,1]){
       const t=s+k*9;
@@ -228,6 +254,12 @@ function buildRoadWorld(T,scene,renderer){
     ribbon(s-11.9,s-11.48,-5.2,5.46,.009,paintLine);
     for(const x of [-3.6,0,3.6]){
       const t=s-25;
+      if(s===417&&x===-3.6){
+        ribbon(t-2,t+.33,x-.08,x+.08,.009,paintLine);
+        ribbon(t+.17,t+.33,x-1.05,x,.009,paintLine);
+        for(const side of [-1,1])block(t+.25+side*.19,x-.85,.012,.14,.005,.65,0xedede5,matte,-side*.86,false);
+        continue;
+      }
       ribbon(t-2,t+1,x-.075,x+.075,.009,paintLine);
       for(const side of [-1,1])block(t+.5,x+.195*side,.009,.16,.004,1.38,0xedede5,matte,side*.34,false);
     }
@@ -242,7 +274,8 @@ function buildRoadWorld(T,scene,renderer){
         if(x<0)continue;
         for(let i=0;i<3;i++){
           const y=6.22-.34*i;
-          tube(pos(t-.17,ox,y),pos(t-.21,ox,y),.137,i===2?0x29ffae:0x101a23,light);
+          const signal=s===55&&i!==1?(i===0?crossingRed:crossingGreen):null;
+          tube(pos(t-.17,ox,y),pos(t-.21,ox,y),.137,signal?0xffffff:i===2?0x29ffae:0x101a23,signal||light);
           block(t-.25,ox,y+.154,.31,.045,.22,0x18212b);
         }
       }
@@ -318,6 +351,7 @@ function buildRoadWorld(T,scene,renderer){
   })});
   function building(s,x,w,d,floors,style,detail){
     const color=[0xd5e1e8,0xffedda,0xe1ecf7,0xf1f2f1][Math.floor(rand()*4)];
+    if(!detail&&x<0&&Math.abs(s-417)<24)return;
     const height=3.32*floors,base=detail?4.5:-.3;
     if(detail){
       block(s,x,2.2,w,4.51,d,0xdce6ee,front);
@@ -424,6 +458,40 @@ function buildRoadWorld(T,scene,renderer){
     block(s-.12,.12,6.27,6.15,1.56,.12,steel);
     instance(quad,face,pos(s-.195,.12,6.27),yaw(s),6.13,1.55,1,0xffffff,false);
   }
+  // Extend the block around the turn. The camera ends facing along the
+  // cross street, so its pavement, shop fronts and distant buildings are
+  // aligned with that street rather than the main avenue.
+  const corner={s:417,x:0,angle:0};
+  function westBlock(d,lateral,y,length,width,height,color,mat=matte){
+    instance(cube,mat,offset(corner,lateral,-d,y),yaw(417),length,height,width,color);
+  }
+  for(const side of [-1,1]){
+    for(let i=0;i<4;i++){
+      const d=47+i*18,h=14+((i+(side>0?1:3))%4)*8;
+      westBlock(d,side*15,1.88,17.4,12,4,0xe3eef1,front);
+      westBlock(d,side*15,4.02,17.9,12.7,.32,0xe7edf4);
+      westBlock(d,side*15,4+h/2,17.4,12,h,0xe2ebfc,glass[(i+(side>0?0:1))%4]);
+      westBlock(d,side*15,h+4.1,17.7,12.3,.44,0xabbaca);
+    }
+    for(let i=0;i<7;i++){
+      const x=-27-9*i;
+      if(side<0&&i<2)continue;
+      const s=417+side*9.52;
+      tree(s,x,6.5+rand()*1.4);
+      block(s,x,.27,3.84,.37,1.12,0x657778);
+      block(s,x,.53,3.71,.42,1.04,0xffffff,hedge);
+      if(i%2)continue;
+      const start=417+side*8.55;
+      tube(pos(start,x-3),pos(start,x-3,7.2),.087,steel);
+      tube(pos(start,x-3,7.2),pos(start-side*2,x-3,7.75),.078,steel);
+      block(start-side*2,x-3,7.73,.36,.17,1.1,steel);
+    }
+  }
+  westBlock(112,0,2,16,34,4.2,0xf1f2ef,front);
+  westBlock(112,0,14,16,34,20,0xf0eee8,glass[2]);
+  for(const side of [-1,1]){
+    westBlock(126,side*12,22,21,18,46,0xe1effa,glass[0]);
+  }
   flush();
 
   // The translucent corridor is actual lane geometry. Keep the gradients
@@ -444,21 +512,24 @@ function buildRoadWorld(T,scene,renderer){
   const segments=(points.count/2)-1;
   function update(f,overlay){
     const {s,haze}=f;
+    crossingRed.color.setHex(f.redLight?0xff2316:0x101a23);
+    crossingGreen.color.setHex(f.redLight?0x101a23:0x29ffae);
     scene.fog.density=.0068+.027*haze;
     sun.intensity=2.35-1.78*haze;
     skyLight.intensity=1.97-.48*haze;
     const target=pos(s+15);
     sun.target.position.copy(target);
     sun.position.copy(target).add(V(18,63,50));
-    path.visible=overlay&&f.showPlan;
+    path.visible=overlay&&f.showPlan&&f.horizon>2.4;
     if(path.visible){
       for(let i=0;i<points.count;i++){
         const distance=Math.floor(i/2)*f.horizon/segments;
-        const p=pos(s+distance,f.atDistance(distance)+(i%2?1.14:-1.14),.034);
+        const side=i%2?1.14:-1.14;
+        const p=f.path?offset(f.path(distance),0,side,.034):pos(s+distance,f.atDistance(distance)+side,.034);
         points.setXYZ(i,p.x,p.y,p.z);
       }
       points.needsUpdate=true;
     }
   }
-  return {pos,yaw,update};
+  return {pos,yaw,offset,update};
 }

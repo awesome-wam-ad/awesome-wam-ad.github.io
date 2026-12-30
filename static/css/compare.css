@@ -1,4 +1,4 @@
-/* Cut-in comparison. Keep the two cameras on the same row even on phones. */
+/* Synchronized scenarios. Keep the two cameras on the same row even on phones. */
 .map-actions,.compare-pair,.duo-head,.duo-head button,.duo-select,.duo-select label,
 .duo-controls,.duo-cameras,.duo-inspect,.duo-phases,.duo-legend,.duo-paper-head,.duo-steps,
 .duo-paper-head button{display:flex;align-items:center}
@@ -16,7 +16,13 @@
 .duo-head button,#duo-swap{color:#345075;height:34px;justify-content:center;background:#f3f7fc;border:1px solid var(--line);font-size:13px;font-weight:600;gap:6px;border-radius:8px}
 #duo-copy{padding:0 11px}
 #duo-close{width:34px;font-size:16px}
-#duo-desc,#duo-status{font-size:13px;color:var(--muted);margin:4px 0 15px}
+#duo-desc,#duo-status{font-size:13px;color:var(--muted);margin:4px 0 12px}
+#duo-event{color:#1e395f;font-weight:575}
+#duo-scenario{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f1f5fb;border-radius:10px;padding:4px;gap:4px;margin-bottom:10px}
+#duo-scenario button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:4px 3px;font-size:13.5px;font-weight:620;color:#365272;border-radius:7px}
+#duo-scenario button:hover{background:#e0e9fa}
+#duo-scenario button[aria-pressed=true]{color:white;background:#184fc3;box-shadow:0 1px 4px #133d8b22}
+#duo-scenario .ico{width:18px;height:18px}
 .duo-select{gap:12px;margin-bottom:10px}
 .duo-select label{position:relative;flex:1;min-width:0}
 .duo-select b{position:absolute;left:9px;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;font-size:13px;background:#2059ce;color:white;pointer-events:none}
@@ -85,6 +91,8 @@
  .duo-paper p{margin-top:6px;font-size:13px}
 }
 @media(max-width:830px){
+ #duo-scenario button{font-size:12px;gap:4px}
+ #duo-scenario .ico{width:16px;height:16px}
  .duo-controls{gap:9px;padding:9px 11px}
  .duo-cameras button{padding-inline:6px}
  .duo-roles{font-size:13px}
@@ -94,6 +102,8 @@
  .duo-phases button{padding-inline:6px}
 }
 @media(max-width:690px){
+ #duo-scenario{grid-template-columns:1fr 1fr;gap:3px;padding:3px;margin-bottom:7px}
+ #duo-scenario button{font-size:clamp(11px,3.02vw,13px);min-height:32px;padding:4px 0}
  #map .heading{flex-direction:column;align-items:flex-start;gap:13px}
  .map-actions{gap:8px}
  .map-actions button{font-size:12px;padding:8px 10px;gap:5px}
@@ -138,6 +148,8 @@
  .duo-paper p,.duo-paper .duo-limit{font-size:12px}
 }
 @media(max-width:370px){
+ #duo-scenario button{font-size:10.5px;gap:3px}
+ #duo-scenario .ico{width:13px;height:13px}
  .map-actions{gap:5px}
  .map-actions button{font-size:11px;padding-inline:7px}
  #drive-duo{--pad:8px}
