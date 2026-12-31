@@ -32,11 +32,13 @@
   const neighbors=new Map(PAPERS.map(p=>[p.id,[]]));
   for(const [i,j] of PAPER_GRAPH.edges){neighbors.get(i).push(j);neighbors.get(j).push(i)}
   const years=[0,...Array.from({length:11},(_,i)=>2016+i)];
-  const yearKey=p=>{const y=through?releaseYear(p):p.year;return y<2016?0:y};
+  const yearKey=p=>{const y=driveClock.year?releaseYear(p):p.year;return y<2016?0:y};
   const byYear=()=>lens==='years';
   const stationKey=p=>byYear()?yearKey(p):stops.indexOf(p.topic);
   let lens='topics',cap=24,cohort=[],stationRows=[],pinned=0,showing=0,reading=false,ordered=[];
-  let automatic=null;
+  // Shared filters define the available papers. Only the drive sets the map's cutoff.
+  const filterKey=()=>JSON.stringify([namedParams().toString(),ui.q.value,ui.sort.value]);
+  let automatic=false,baseRows=PAPERS,mapRows=[],lastFilters=filterKey();
   const count=n=>n+' paper'+(n===1?'':'s');
   const small=matchMedia('(max-width:740px)');
   const eventTarget='.route-name,.station';
@@ -53,18 +55,18 @@
     const hasYear=!!ui.year.value;
     const selectedLine=lineNames.indexOf(activeArea());
     zone.dataset.lens=lens;
-    $('#ride-key').hidden=!through||!byYear();
-    zone.innerHTML=(through?'':routeArt)+lines.map(([c,topics],i)=>{
+    $('#ride-key').hidden=!driveClock.year||!byYear();
+    zone.innerHTML=(driveClock.year?'':routeArt)+lines.map(([c,topics],i)=>{
       const line=cohort.filter(p=>p.category===c);
       const selected=i===selectedLine;
       const items=byYear()?years.map(y=>[y,y||'≤2015']):topics.map(([t,short])=>[stops.indexOf(t),short||t]);
       const buttons=items.map(([key,label],index)=>{
         const title=byYear()?(key===0?'Before 2016':String(key)):stops[key];
         const rows=line.filter(p=>stationKey(p)===key);
-        const active=selected&&(byYear()?(through?through===key:hasYear&&+ui.year.value===key):ui.topic.value===title);
-        const added=through?rows.filter(p=>releaseYear(p)===through).length:0;
-        const detail=c+' · '+title+' · '+count(rows.length)+(added?' · +'+added+' in '+through:'');
-        if(through&&!rows.length&&!active)return `<span class="station gap-stop" aria-hidden="true"><i></i></span>`;
+        const active=selected&&(byYear()?(driveClock.year?driveClock.year===key:hasYear&&+ui.year.value===key):ui.topic.value===title);
+        const added=driveClock.year?rows.filter(p=>releaseYear(p)===driveClock.year).length:0;
+        const detail=c+' · '+title+' · '+count(rows.length)+(added?' · +'+added+' in '+driveClock.year:'');
+        if(driveClock.year&&!rows.length&&!active)return `<span class="station gap-stop" aria-hidden="true"><i></i></span>`;
         if(byYear()&&!rows.length)return `<span class="station gap-stop" aria-hidden="true"><i></i><span>${label}</span></span>`;
         return `<button class="station" data-station="${key}" data-new="${added}" aria-label="${esc(detail)}" title="${esc(detail)}" aria-pressed="${active}" ${!rows.length&&!active?'disabled':''} style="--pos:${index}">
           <i>${rows.length}</i><span>${esc(label)}</span></button>`;
@@ -108,48 +110,55 @@
       const [a,b]=loc(el),bend=Math.min(74,Math.abs(a-x)*.43);
       return y===b?`M${x} ${y} Q${(x+a)/2} ${y-bend} ${a} ${b}`:`M${x} ${y} C${x+27} ${(b+y)/2} ${a-27} ${(b+y)/2} ${a} ${b}`;
     });
-    if(!small.matches||through)$('#map-ties').innerHTML=`<path d="${d.join(' ')}" stroke="${categories[p.category]}"/>`;
+    if(!small.matches||driveClock.year)$('#map-ties').innerHTML=`<path d="${d.join(' ')}" stroke="${categories[p.category]}"/>`;
     hint.textContent=titleFor(p)+' · '+p.topic+' · '+visible.length+' related '+(visible.length===1?'paper':'papers')+' on the map';
-    if(through)$('#ride-hint').textContent=hint.textContent;
+    if(driveClock.year)$('#ride-hint').textContent=hint.textContent;
   }
   function rows(){
-    $('#map-result-count').textContent=count(matches.length);
-    const terms=[ui.topic.value||category,through?'Through '+through:ui.year.value,ui.resource.value?ui.resource.selectedOptions[0].textContent:''].filter(Boolean);
+    $('#map-result-count').textContent=count(mapRows.length);
+    const terms=[ui.topic.value||category,driveClock.year?'Through '+driveClock.year:ui.year.value,ui.resource.value?ui.resource.selectedOptions[0].textContent:''].filter(Boolean);
     $('#map-choice').innerHTML=terms.length?`<button id="remove-route" title="Clear area, topic, year and resource"><span>${esc(terms.join(' · '))}</span>${icon('close')}</button>`:'<span>All research areas</span>';
-    $('#map-scope').textContent=through?'Through '+through:byYear()?'Publication years':'6 areas · 24 topics';
+    $('#map-scope').textContent=driveClock.year?'Through '+driveClock.year:byYear()?'Publication years':'6 areas · 24 topics';
     const limited=ordered.slice(0,cap);
-    list.innerHTML=limited.map(p=>`<article data-map-id="${p.id}" class="${through&&releaseYear(p)===through?'ride-arrival':''}" style="--route:${categories[p.category]}">
+    list.innerHTML=limited.map(p=>`<article data-map-id="${p.id}" class="${driveClock.year&&releaseYear(p)===driveClock.year?'ride-arrival':''}" style="--route:${categories[p.category]}">
       <button class="route-paper" data-ref="${p.id}" title="${esc(p.title)}">
-        <span><b>[${p.id}]</b> ${esc(p.venue)} · ${p.year}${through&&releaseYear(p)===through?' <em>New in '+through+'</em>':''}</span>
+        <span><b>[${p.id}]</b> ${esc(p.venue)} · ${p.year}${driveClock.year&&releaseYear(p)===driveClock.year?' <em>New in '+driveClock.year+'</em>':''}</span>
         <strong>${esc(p.title)}</strong>
       </button>
       <a class="map-neighbors" href="#graph-${p.id}" title="Explore related papers" aria-label="Related papers for reference ${p.id}">${icon('network')}</a>
-    </article>`).join('')+(matches.length>cap?`<button id="map-more">Show ${Math.min(24,matches.length-cap)} more ${icon('down')}</button>`:'');
-    if(!matches.length)list.innerHTML=`<div class="route-empty">${icon('search')}<b>${through?'No matches through '+through:'No matches'}</b><button id="map-clear">Clear filters</button></div>`;
-    $('#map-reset').disabled=!namedParams().size&&!ui.q.value&&!through;
+    </article>`).join('')+(mapRows.length>cap?`<button id="map-more">Show ${Math.min(24,mapRows.length-cap)} more ${icon('down')}</button>`:'');
+    if(!mapRows.length)list.innerHTML=`<div class="route-empty">${icon('search')}<b>${driveClock.year?'No matches through '+driveClock.year:'No matches'}</b><button id="map-clear">Clear filters</button></div>`;
+    $('#map-reset').disabled=!namedParams().size&&!ui.q.value&&!driveClock.year;
     list.scrollTop=0;
-    if(matches.length===1)trace(matches[0].id);
+    if(mapRows.length===1)trace(mapRows[0].id);
   }
-  const link=target=>{
+  function link(target){
     const params=namedParams();
-    if(through)params.set('through',String(through));
+    const year=target==='map'?driveClock.year:through;
+    if(year)params.set('through',String(year));
     if(target==='map')driveLesson.params(params);
     if(target==='map'&&byYear())params.set('view','years');
     return '#'+target+(params.size?'?'+params:'');
-  };
+  }
   function syncLinks(){
-    $('#map-list').href=link('papers');
-    $('#paper-map-link').href=link('map');
+    if(automatic||reading||document.readyState!=='complete'||!/^#map(?:\?|-\d+$|$)/.test(location.hash))return;
+    const href=link('map');
+    if(location.hash!==href)history.replaceState(null,'',href);
+  }
+  function syncLibraryLinks(){
+    const params=namedParams(),papers=link('papers');
+    $('#paper-map-link').href='#map'+(params.size?'?'+params:'');
+    $('#map-list').href=papers;
     $('#map-graph').href=$('.net-preview').getAttribute('href');
-    const current=/^#(map|papers)(?:\?|-\d+$|$)/.exec(location.hash);
-    if(current&&!automatic&&!reading&&document.readyState==='complete'&&location.hash!==link(current[1]))history.replaceState(null,'',link(current[1]));
+    if(!reading&&document.readyState==='complete'&&/^#papers(?:\?|$)/.test(location.hash)&&location.hash!==papers)history.replaceState(null,'',papers);
   }
   function draw(pool){
     stationRows=pool;
+    mapRows=selectPapers(baseRows,driveClock.year);
     const focused=document.activeElement.closest(eventTarget);
     const line=focused?.closest('[data-line]')?.dataset.line;
     const key=focused?.dataset.station;
-    cohort=through?matches:pool.filter(p=>{
+    cohort=driveClock.year?mapRows:pool.filter(p=>{
       if(!byYear())return !ui.year.value||String(p.year)===ui.year.value;
       return !ui.topic.value||p.category!==activeArea()||p.topic===ui.topic.value;
     });
@@ -160,21 +169,29 @@
     }
     if(query.value!==ui.q.value)query.value=ui.q.value;
     pinned=showing=0;cap=24;
-    ordered=mapRide.prepare(matches);
+    ordered=mapRide.prepare(mapRows);
     road();rows();syncLinks();
-    if(through)mapRide.paint(station);
+    if(driveClock.year)mapRide.paint(station);
     if(!showing)hintDefault();
     if(line!=null)zone.querySelector(`[data-line="${line}"] ${key!=null?'[data-station="'+key+'"]':'.route-name'}`)?.focus({preventScroll:true});
   }
-  document.addEventListener('library-change',e=>draw(e.detail.pool));
+  $('#map').addEventListener('drive-year',()=>draw(stationRows));
+  document.addEventListener('library-change',e=>{
+    syncLibraryLinks();
+    const filters=filterKey();
+    if(filters===lastFilters)return;
+    lastFilters=filters;
+    baseRows=e.detail.beforeYear;
+    draw(e.detail.pool);
+  });
   function clear(){
-    if(through)evolution.leave();
+    if(driveClock.year)driveClock.exit();
     reset();
   }
   $('#map-reset').onclick=clear;
-  query.oninput=()=>{if(through)evolution.pause();ui.q.value=query.value;update()};
+  query.oninput=()=>{if(driveClock.year)driveClock.pause();ui.q.value=query.value;update()};
   query.onkeydown=e=>{
-    if(e.key==='Enter'&&matches.length){e.preventDefault();list.querySelector('.route-paper').click()}
+    if(e.key==='Enter'&&mapRows.length){e.preventDefault();list.querySelector('.route-paper').click()}
     if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('.route-paper')?.focus()}
   };
   for(const key of sourceKeys)$('#map-'+key).onchange=e=>{ui[key].value=e.target.value;update()};
@@ -194,9 +211,9 @@
     }else{
       const y=+b.dataset.station;
       if(y===0){openEarly(c);return}
-      if(through){
-        if(c!==activeArea()){category=c;topics()}
-        evolution.seek(y);return;
+      if(driveClock.year){
+        if(c!==activeArea())setRoute(c);
+        driveClock.seek(y);return;
       }
       ui.year.value=activeArea()===c&&+ui.year.value===y?'':String(y);
       setRoute(c,activeArea()===c?ui.topic.value:'');
@@ -213,8 +230,8 @@
     const papers=cohort.filter(p=>p.category===c&&(s==null||stationKey(p)===+s));
     const name=s==null?c:byYear()?+s===0?'Before 2016':s:stops[+s];
     hint.textContent=name+' · '+count(papers.length)+(papers.length?' · '+papers.slice(0,3).map(titleFor).join(', '):'');
-    if(through&&!evolution.playing)$('#ride-hint').textContent=hint.textContent;
-    if(through&&s!=null&&b.matches('button')&&!b.disabled&&($('#map').classList.contains('depth')||small.matches)){
+    if(driveClock.year&&!driveClock.playing)$('#ride-hint').textContent=hint.textContent;
+    if(driveClock.year&&s!=null&&b.matches('button')&&!b.disabled&&($('#map').classList.contains('depth')||small.matches)){
       const added=+b.dataset.new;
       tip.textContent=name+(added?' · +'+added:'');
       tip.hidden=false;
@@ -244,7 +261,7 @@
   };
   $('#map-choice').onclick=e=>{
     if(!e.target.closest('#remove-route'))return;
-    if(through&&!category&&!ui.topic.value&&!ui.resource.value){evolution.exit();return}
+    if(driveClock.year&&!category&&!ui.topic.value&&!ui.resource.value){driveClock.exit();return}
     ui.resource.value=ui.year.value='';setRoute('');
   };
   $('#map-graph').onclick=e=>{
@@ -259,9 +276,10 @@
     const p=reference(id);if(!p)return;
     if(dialog.open)dialog.close();
     lens='topics';
-    if(!matches.includes(p)){if(through)evolution.leave();restoreFields(new URLSearchParams())}
-    if(ui.q.value&&matches.length===1)ui.q.value='';
+    if(!mapRows.includes(p)){if(driveClock.year)driveClock.exit();restoreFields(new URLSearchParams())}
+    if(ui.q.value&&mapRows.length===1)ui.q.value='';
     setRoute(p.category,p.topic);
+    if(zone.dataset.lens!==lens)draw(stationRows);
     const index=ordered.indexOf(p);
     if(index>=cap){cap=index+1;rows()}
     const item=list.querySelector(`[data-map-id="${id}"]`);
@@ -272,7 +290,7 @@
     (small.matches?list:$('.map-frame')).scrollIntoView({block:'center'});
   }
   function route(){
-    if(location.hash==='#map'&&through){evolution.exit();return}
+    if(location.hash==='#map'&&driveClock.year){driveClock.exit();return}
     if(/^#map-\d+$/.test(location.hash)){
       reading=true;
       try{locate(+location.hash.slice(5))}finally{reading=false}
@@ -281,17 +299,30 @@
     const matched=/^#(map|papers)\?(.*)$/.exec(location.hash);
     if(!matched)return;
     const [,target,raw]=matched,params=new URLSearchParams(raw);
-    if(target==='map')lens=params.get('view')==='years'?'years':'topics';
-    if(location.hash!==link(target)){
-      reading=true;
-      if(through)evolution.leave();
-      driveLesson.restore(params);
-      restoreFields(params);
-      if(+params.get('through')>=2016&&+params.get('through')<=2026)evolution.open(+params.get('through'),false,true,target);
-      else update();
-      reading=false;
-    }else draw(stationRows);
-    if(through&&target==='map')mapRide.scroll();
+    const year=Number(params.get('through')),dated=year>=2016&&year<=2026;
+    reading=true;
+    try{
+      if(target==='map'){
+        lens=params.get('view')==='years'?'years':'topics';
+        // A bookmarked drive must not reset a search or an Explorer page.
+        const filters=new URLSearchParams(params);
+        for(const key of ['through','view','method','scenario'])filters.delete(key);
+        if(filters.size&&filters.toString()!==namedParams().toString()){
+          restoreFields(params);update();
+        }
+        if(dated){
+          driveLesson.restore(params);
+          driveClock.open(year);
+        }else if(driveClock.year)driveClock.exit();
+        else draw(stationRows);
+      }else if(location.hash!==link('papers')){
+        if(through)evolution.leave();
+        restoreFields(params);
+        if(dated)evolution.open(year,false,true,false);
+        else update();
+      }
+    }finally{reading=false}
+    if(driveClock.year&&target==='map')mapRide.scroll();
     else $('#'+target).scrollIntoView({block:'start'});
   }
   document.addEventListener('click',e=>{
@@ -302,6 +333,7 @@
   window.addEventListener('hashchange',route);
   window.addEventListener('load',route);
   window.addEventListener('resize',()=>{if(showing)trace(showing)});
+  syncLibraryLinks();
   draw(PAPERS);
 
   // The first view of the map uses the interactive drive itself. Wait for
@@ -310,34 +342,28 @@
   let pending=0,inView=false;
   function enter(){
     clearTimeout(pending);
-    if(!inView||through||document.hidden)return;
+    if(!inView||driveClock.year||document.hidden)return;
     pending=setTimeout(()=>{
-      if(through||document.hidden||document.querySelector('dialog[open]')||
+      if(driveClock.year||document.hidden||document.querySelector('dialog[open]')||
           namedParams().size||ui.q.value||byYear()||section.contains(document.activeElement)||
           !['','#main','#overview','#map'].includes(location.hash))return;
-      automatic={year:surveyTimeline.year,page};
-      // The linked path leaves the address, focus and scroll position alone.
-      evolution.open(2016,evolution.motion,true,'map');
+      automatic=true;
+      driveClock.open(2016,driveClock.motion);
     },location.hash==='#map'?0:200);
   }
   function release(){
     clearTimeout(pending);
     if(!automatic)return;
-    const previous=automatic;
-    automatic=null;
-    if(!through)return;
-    evolution.exit();
-    surveyTimeline.displayYear(previous.year);
-    if(previous.page!==1){page=previous.page;renderRows()}
+    automatic=false;
+    if(driveClock.year)driveClock.exit();
   }
-  // An unattended drive must not leave the Explorer filtered to an early
-  // year. Explicit timeline controls take ownership just like manual Play.
+  // Let the reader take over an automatic drive without restarting it.
   function interact(e){
     clearTimeout(pending);
     if(!automatic)return;
     if(entry.contains(e.target)){release();return}
     if(e.target.closest('#ride,.map-play,#drive-pick,#drive-track,#lesson-flow,#routes,.route-head,.map-out')){
-      automatic=null;
+      automatic=false;
       syncLinks();
     }
   }
@@ -350,18 +376,18 @@
         e.target.closest('#nav a,.brand,.hero-actions a'))release();
   },true);
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&!through)enter();
+    if(!document.hidden&&!driveClock.year)enter();
   });
   window.addEventListener('hashchange',()=>{
     if(location.hash!=='#map'&&!location.hash.includes('?'))release();
-    else automatic=null;
+    else automatic=false;
     enter();
   });
   window.addEventListener('load',()=>{
     const observer=new IntersectionObserver(entries=>{
       for(const item of entries){
         if(item.target===section){
-          if(!item.isIntersecting)release();
+          if(!item.isIntersecting){release();driveClock.pause()}
         }else{
           inView=item.isIntersecting;
           enter();

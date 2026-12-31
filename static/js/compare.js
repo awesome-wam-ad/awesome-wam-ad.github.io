@@ -201,7 +201,7 @@
     $('.duo-legend').hidden=!overlay;draw();
   };
   function open(left,right,query){
-    evolution.pause();pause();
+    driveClock.pause();pause();
     if(!available(left))left=155;
     if(!available(right)||year(right)===year(left))right=year(left)===2025?155:25;
     pair=[left,right];
@@ -218,7 +218,7 @@
     updatePair();buttonState();setCamera(camera);
   }
   for(const trigger of all('.compare-pair'))trigger.onclick=()=>{
-    const active=through&&!$('#drive-lesson').hidden?+$('#drive-pick').value:0;
+    const active=driveClock.year&&!$('#drive-lesson').hidden?+$('#drive-pick').value:0;
     // Keep the current milestone, with a contrasting example on the other side.
     if(active&&available(active)){
       const changing=driveMotion.cutIn(driveLessons[active].scene,0).passing;

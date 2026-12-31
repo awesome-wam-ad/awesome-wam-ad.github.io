@@ -1,27 +1,79 @@
 'use strict';
-// One clock for the map, graph, survey milestones and reference table. A value of
-// zero for "through" leaves the original publication-year filter in control.
+// Each view has its own year, playhead and speed. A graph year ends when the
+// last papers appear. The drive also plays the final year's entire scene.
+function createYearClock({period,speed,frame,refresh,playFinal=false}){
+  let year=0,timer=null,elapsed=0,started=0,rate=1,single=false;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function progress(){
+    return Math.min(1,(elapsed+(timer===null?0:(performance.now()-started)*rate))/period);
+  }
+  function stop(){
+    elapsed=progress()*period;
+    clearTimeout(timer);timer=null;
+  }
+  function pause(){
+    if(timer===null)return;
+    stop();refresh();
+  }
+  function schedule(){
+    stop();
+    if(!year||year===2026&&!playFinal){refresh();return}
+    started=performance.now();rate=Number(speed.value);
+    timer=setTimeout(()=>{
+      if(single||year===2026){
+        elapsed=period;timer=null;single=false;refresh();return;
+      }
+      show(year+1);
+      schedule();
+    },Math.max(0,(period-elapsed)/rate));
+    refresh();
+  }
+  function show(next){
+    year=next;elapsed=0;started=performance.now();
+    frame(year);
+  }
+  function seek(next){
+    stop();single=false;
+    show(Math.max(2016,Math.min(2026,Math.round(+next)||2016)));
+    refresh();
+  }
+  function open(next,play=false){
+    seek(next);
+    if(play)schedule();
+  }
+  function exit(){
+    stop();single=false;show(0);refresh();
+  }
+  function playPause(){
+    if(timer!==null){pause();return}
+    if(!year||year===2026&&(!playFinal||progress()>=1))show(2016);
+    else if(progress()>=1)show(year+1);
+    schedule();
+  }
+  function sceneAt(fraction,play=false){
+    if(!year)return;
+    stop();single=play;elapsed=period*fraction;
+    if(play)schedule();else refresh();
+  }
+  speed.onchange=()=>{if(timer!==null)schedule()};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  window.addEventListener('pagehide',pause);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')pause()});
+  return {open,seek,pause,exit,playPause,progress,sceneAt,
+    get year(){return year},get playing(){return timer!==null},
+    get speed(){return Number(speed.value)},get motion(){return !reduced.matches}};
+}
+
+// Only an explicit graph timeline changes the Explorer's cumulative selection.
 const evolution=(()=>{
   const bar=$('#evolution'),slider=$('#evo-year'),toggle=$('#evo-toggle');
   const speed=$('#evo-speed'),network=$('.network'),ticks=$('#evo-ticks');
-  const min=2016,max=2026,clamp=y=>Math.max(min,Math.min(max,Math.round(+y)||min));
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const min=2016,max=2026;
+  const clock=createYearClock({period:3400,speed,frame,refresh:refreshButton});
+  const {pause,seek}=clock;
+  let priorYear='',inspecting=false;
   const vehicle=encodeURIComponent(car.replace('currentColor','#1558ed'));
   slider.style.setProperty('--vehicle','url("data:image/svg+xml,'+vehicle+'")');
-  // Preserve the position within a year across a pause or speed change.
-  // Map lessons have time for three teaching steps. Graph playback keeps
-  // its shorter cadence. Both views read the same year and playhead.
-  let period=3400,elapsed=0,timestamp=0,rate=1,driving=false,single=false;
-  function setView(map){
-    const fraction=progress();
-    driving=map;
-    period=driving?11000:3400;
-    elapsed=fraction*period;timestamp=performance.now();
-  }
-  function progress(){
-    return Math.min(1,(elapsed+(timer===null?0:(performance.now()-timestamp)*rate))/period);
-  }
-  let timer=null,priorYear='',inspecting=false;
   const dates=Array.from({length:11},(_,i)=>min+i);
   ticks.innerHTML=dates.map(y=>`<button type="button" tabindex="-1" data-tick="${y}" aria-label="Through ${y}">${y}</button>`).join('');
   function url(){
@@ -30,33 +82,12 @@ const evolution=(()=>{
     return '#evolution?'+p;
   }
   function refreshButton(){
-    const playing=timer!==null;
-    const title=playing?'Pause timeline':through===max&&(!driving||progress()>=1)?'Replay from 2016':'Play timeline';
+    const playing=clock.playing;
+    const title=playing?'Pause timeline':through===max?'Replay from 2016':'Play timeline';
     toggle.setAttribute('aria-label',title);
     toggle.title=title;
     toggle.innerHTML=icon(playing?'pause':through===max?'replay':'play');
     bar.classList.toggle('running',playing);
-    document.dispatchEvent(new CustomEvent('clock-state',{detail:{playing,title,speed:speed.value}}));
-  }
-  function pause(){
-    elapsed=progress()*period;
-    clearTimeout(timer);timer=null;
-    refreshButton();
-  }
-  function schedule(){
-    elapsed=progress()*period;
-    clearTimeout(timer);
-    timer=null;
-    if(!through||(!driving&&through>=max)){pause();return}
-    timestamp=performance.now();rate=Number(speed.value);
-    timer=setTimeout(()=>{
-      if(single||through===max){
-        elapsed=period;timer=null;single=false;refreshButton();return;
-      }
-      frame(through+1);
-      schedule();
-    },Math.max(0,(period-elapsed)/rate));
-    refreshButton();
   }
   function mode(active){
     network.classList.toggle('evolving',active);
@@ -70,10 +101,9 @@ const evolution=(()=>{
       $('#net-empty button').textContent='Show all papers';
     }
   }
-  function frame(year){
-    const next=clamp(year);
+  function frame(next){
+    if(!next){through=0;inspecting=false;mode(false);return}
     const returnToYear=through===next&&inspecting;
-    elapsed=0;timestamp=performance.now();
     through=next;inspecting=false;
     slider.value=String(next);
     slider.setAttribute('aria-valuetext','Through '+next);
@@ -95,41 +125,25 @@ const evolution=(()=>{
     update();
     if(returnToYear)document.dispatchEvent(new Event('year-overview'));
     if(location.hash.startsWith('#evolution')&&location.hash!==url())history.replaceState(null,'',url());
-    refreshButton();
-  }
-  function seek(year){pause();single=false;frame(year)}
-  function sceneAt(fraction,play=false){
-    if(!through)return;
-    clearTimeout(timer);timer=null;
-    setView(true);single=play;
-    elapsed=period*fraction;
-    if(play)schedule();else refreshButton();
   }
   function scroll(){
     const target=innerWidth<=865||innerHeight<905?bar:network;
     target.scrollIntoView({block:'start',behavior:'instant'});
   }
-  function open(y,play,linked=false,target='graph'){
-    pause();
-    single=false;setView(target==='map');
+  function open(y,play,linked=false,scrollToGraph=true){
     if(!through)priorYear=ui.year.value;
     ui.year.value='';
     if(!linked&&/^\[\d+\]$/.test(ui.q.value.trim()))ui.q.value='';
     mode(true);
-    if(!linked){
-      const hash=target==='map'?'#map':'#evolution';
-      if(!location.hash.startsWith(hash)||target==='map'&&!location.hash.includes('through='))history.pushState(null,'',hash);
-    }
-    frame(y);
-    if(target==='graph'){
+    if(!linked&&!location.hash.startsWith('#evolution'))history.pushState(null,'','#evolution');
+    clock.open(y,play);
+    if(scrollToGraph){
       if(!linked)toggle.focus({preventScroll:true});
       scroll();
     }
-    if(play)schedule();
   }
   function leave(){
-    pause();through=0;inspecting=false;
-    mode(false);
+    clock.exit();
     if(location.hash.startsWith('#evolution'))history.replaceState(null,'','#graph');
   }
   function exit(){
@@ -142,7 +156,7 @@ const evolution=(()=>{
     if(location.hash!==url()){
       restoreFields(params);ui.year.value='';
     }
-    open(clamp(params.get('through')),false,true);
+    open(params.get('through'),false,true);
   }
   $('#timeline-play').onclick=()=>open(min,true);
   $('#evo-start').onclick=()=>open(+ui.year.value>=min&&+ui.year.value<max?+ui.year.value:min,true);
@@ -151,19 +165,12 @@ const evolution=(()=>{
   $('#evo-next').onclick=()=>seek(through+1);
   slider.oninput=()=>seek(slider.value);
   ticks.onclick=e=>{const b=e.target.closest('[data-tick]');if(b)seek(b.dataset.tick)};
-  speed.onchange=()=>{if(timer!==null)schedule();else refreshButton()};
-  function playPause(target){
-    if(timer!==null){pause();return}
-    const fromMap=target==='map';
-    const finished=through===max&&(!fromMap||progress()>=1);
-    setView(fromMap);
-    if(!fromMap)single=false;
-    if(finished)frame(min);
-    else if(progress()>=1)frame(through+1);
-    else if(inspecting){inspecting=false;document.dispatchEvent(new Event('year-overview'))}
-    schedule();
-  }
-  toggle.onclick=playPause;
+  toggle.onclick=()=>{
+    if(!clock.playing&&inspecting){
+      inspecting=false;document.dispatchEvent(new Event('year-overview'));
+    }
+    clock.playPause();
+  };
   function sync(rows,edges,cohort){
     inspecting=false;
     const newCount=rows.filter(p=>releaseYear(p)===through).length;
@@ -222,26 +229,17 @@ const evolution=(()=>{
   }
   function inspect(){pause();inspecting=true}
   function showOverview(){inspecting=false}
-  function pauseIfPlaying(){if(timer!==null)pause()}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseIfPlaying()});
-  window.addEventListener('pagehide',pauseIfPlaying);
   document.addEventListener('click',e=>{
-    if(e.target.closest('[data-ref],a[href^="#"],[data-figure],.evo-related'))pauseIfPlaying();
+    if(!e.target.closest('#map')&&e.target.closest('[data-ref],a[href^="#"],[data-figure],.evo-related'))pause();
   },true);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')pauseIfPlaying()});
   document.addEventListener('focusin',e=>{
-    if(e.target.closest('#net-canvas,.net-filters,.net-detail,.net-actions,#filters,#categories'))pauseIfPlaying();
+    if(e.target.closest('#net-canvas,.net-filters,.net-detail,.net-actions,#filters,#categories'))pause();
   });
-  for(const el of all('.net-filters,.net-window,.net-actions,#filters,#categories,.net-applied,#net-clear,#map')){
-    el.addEventListener('pointerdown',e=>{
-      // Scrolling a phone to bring the driving scene into view is not a pause.
-      if(el.id==='map'&&e.pointerType==='touch'&&!e.target.closest('button,a,select,input'))return;
-      if(!e.target.closest('#ride,.map-play,#ride-depth,.road-tools'))pauseIfPlaying();
-    },{capture:true});
+  for(const el of all('.net-filters,.net-window,.net-actions,#filters,#categories,.net-applied,#net-clear')){
+    el.addEventListener('pointerdown',pause,{capture:true});
   }
-  return {open,progress,sceneAt,seek,inspect,pause,playPause,exit,leave,restore,scroll,url,sync,overview,showOverview,
-    get playing(){return timer!==null},get speed(){return Number(speed.value)},
-    get inspecting(){return inspecting},get motion(){return !reduced.matches}};
+  return {open,seek,inspect,pause,exit,leave,restore,scroll,url,sync,overview,showOverview,
+    get playing(){return clock.playing},get motion(){return clock.motion},get inspecting(){return inspecting}};
 })();
 
 // Cumulative-year view. Start from each paper's stable full-graph anchor.

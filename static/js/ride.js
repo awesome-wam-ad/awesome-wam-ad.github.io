@@ -1,9 +1,13 @@
 'use strict';
-// The map is a second viewport on the same timeline as the paper graph.
-// Only the short vehicle journey between destinations uses animation frames.
+// Only the route, its featured lesson and the driving canvas use this clock.
+const driveClock=createYearClock({
+  period:11000,speed:$('#ride-speed'),playFinal:true,
+  frame:()=>$('#map').dispatchEvent(new Event('drive-year')),
+  refresh:()=>mapRide.state()
+});
 const mapRide=(()=>{
   const root=$('#map'),zone=$('#routes'),bar=$('#ride'),range=$('#ride-year');
-  const start=$('.map-play'),toggle=$('#ride-toggle'),speed=$('#ride-speed'),depth=$('#ride-depth');
+  const start=$('.map-play'),toggle=$('#ride-toggle'),depth=$('#ride-depth');
   const years=Array.from({length:11},(_,i)=>2016+i);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let featured=null,visible=[],edges=[],oldStop=null,oldYear=0,place=null;
@@ -15,13 +19,15 @@ const mapRide=(()=>{
     const target=innerHeight>900&&innerWidth>960?$('.map-frame'):bar;
     target.scrollIntoView({block:'start',behavior:'instant'});
   }
-  function state({playing,title,speed:rate}){
+  function state(){
+    const playing=driveClock.playing;
+    const replay=driveClock.year===2026&&driveClock.progress()>=1;
+    const title=playing?'Pause drive':replay?'Replay from 2016':'Play drive';
     const glyph=playing?'pause':title.startsWith('Replay')?'replay':'play';
     toggle.title=title;
     toggle.setAttribute('aria-label',title);
     toggle.innerHTML=icon(glyph);
-    start.innerHTML=through?icon(glyph)+title:icon('play')+'Play 2016–2026';
-    speed.value=rate;
+    start.innerHTML=driveClock.year?icon(glyph)+title:icon('play')+'Play 2016–2026';
     bar.classList.toggle('running',playing);
     chase.playback(playing);
     if(playing&&trip){
@@ -30,34 +36,39 @@ const mapRide=(()=>{
         paused=false;trip.time=performance.now();
         raf=requestAnimationFrame(drive);
       }
-    }else if(!playing&&trip?.running&&through!==2026){
+    }else if(!playing&&trip?.running&&driveClock.year!==2026){
       paused=true;cancelAnimationFrame(raf);
     }
   }
-  document.addEventListener('clock-state',e=>state(e.detail));
+  root.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'&&!e.target.closest('button,a,select,input'))return;
+    if(!e.target.closest('#ride,.map-play,#ride-depth,.road-tools'))driveClock.pause();
+  },{capture:true});
+  document.addEventListener('click',e=>{
+    if(e.target.closest('[data-ref],a[href^="#"],[data-figure]'))driveClock.pause();
+  },true);
+  window.addEventListener('hashchange',driveClock.pause);
   function navigate(){
     if(!/^#map(?:\?|$)/.test(location.hash))history.pushState(null,'',$('#paper-map-link').hash);
   }
   start.onclick=()=>{
     bar.dataset.starting='true';
-    if(through){navigate();evolution.playPause('map')}
-    else evolution.open(2016,true,false,'map');
+    navigate();driveClock.playPause();
     delete bar.dataset.starting;
     toggle.focus({preventScroll:true});
     scroll();
   };
   toggle.onclick=()=>{
     navigate();bar.dataset.starting='true';
-    evolution.playPause('map');delete bar.dataset.starting;
+    driveClock.playPause();delete bar.dataset.starting;
   };
-  function seek(y){navigate();evolution.seek(y)}
-  $('#ride-prev').onclick=()=>seek(through-1);
-  $('#ride-next').onclick=()=>seek(through+1);
+  function seek(y){navigate();driveClock.seek(y)}
+  $('#ride-prev').onclick=()=>seek(driveClock.year-1);
+  $('#ride-next').onclick=()=>seek(driveClock.year+1);
   ticks.onclick=e=>{const b=e.target.closest('[data-ride-tick]');if(b)seek(b.dataset.rideTick)};
   range.oninput=()=>seek(range.value);
-  speed.onchange=()=>{$('#evo-speed').value=speed.value;$('#evo-speed').dispatchEvent(new Event('change'))};
   $('#ride-exit').onclick=()=>{
-    navigate();evolution.exit();
+    navigate();driveClock.exit();
     start.focus({preventScroll:true});root.scrollIntoView({block:'start',behavior:'instant'});
   };
   depth.onclick=()=>{
@@ -87,27 +98,27 @@ const mapRide=(()=>{
   });
   function prepare(papers){
     cancelAnimationFrame(raf);trip=null;paused=false;
-    root.classList.toggle('ride-on',!!through);
-    root.classList.toggle('depth',three&&!!through);
-    bar.hidden=!through;
-    state({playing:evolution.playing,title:$('#evo-toggle').title,speed:String(evolution.speed)});
-    if(!through){
+    root.classList.toggle('ride-on',!!driveClock.year);
+    root.classList.toggle('depth',three&&!!driveClock.year);
+    bar.hidden=!driveClock.year;
+    state();
+    if(!driveClock.year){
       driveLesson.close();
       if(root.classList.contains('wide'))setWide(false);
       chase.show(null,false);
       place=oldStop=null;oldYear=0;visible=[];edges=[];
       return papers;
     }
-    range.value=String(through);
-    range.setAttribute('aria-valuetext','Through '+through);
-    range.style.setProperty('--progress',((through-2016)*10)+'%');
-    for(const b of ticks.children)b.setAttribute('aria-pressed',String(+b.dataset.rideTick===through));
-    $('#ride-current').textContent=through;
-    $('#ride-prev').disabled=through===2016;$('#ride-next').disabled=through===2026;
+    range.value=String(driveClock.year);
+    range.setAttribute('aria-valuetext','Through '+driveClock.year);
+    range.style.setProperty('--progress',((driveClock.year-2016)*10)+'%');
+    for(const b of ticks.children)b.setAttribute('aria-pressed',String(+b.dataset.rideTick===driveClock.year));
+    $('#ride-current').textContent=driveClock.year;
+    $('#ride-prev').disabled=driveClock.year===2016;$('#ride-next').disabled=driveClock.year===2026;
     const ids=new Set(papers.map(p=>p.id));
     edges=PAPER_GRAPH.edges.filter(([a,b])=>ids.has(a)&&ids.has(b));
-    const added=papers.filter(p=>releaseYear(p)===through);
-    const newLinks=edges.filter(([a,b])=>Math.max(releaseYear(reference(a)),releaseYear(reference(b)))===through);
+    const added=papers.filter(p=>releaseYear(p)===driveClock.year);
+    const newLinks=edges.filter(([a,b])=>Math.max(releaseYear(reference(a)),releaseYear(reference(b)))===driveClock.year);
     const countTopics=new Set(papers.map(p=>p.topic)).size;
     for(const [key,n] of [['topics',countTopics],['total',papers.length],['links',edges.length]]){
       const b=$('#ride-'+key);b.textContent=n;
@@ -115,18 +126,18 @@ const mapRide=(()=>{
       b.nextSibling.textContent=' '+noun+(n===1?'':'s')+' ';
     }
     for(const [key,n] of [['add',added.length],['connected',newLinks.length]]){
-      const em=$('#ride-'+key);em.textContent='+'+n;em.title='Added in '+through;
+      const em=$('#ride-'+key);em.textContent='+'+n;em.title='Added in '+driveClock.year;
     }
     // The same highlighted method as the milestone rail, or an eligible new
     // reference when the reader has narrowed the selection.
-    const feature=surveyTimeline.features[through-2016][0];
+    const feature=surveyTimeline.features[driveClock.year-2016][0];
     featured=driveLesson.choose(added,feature);
     visible=[...papers].sort((a,b)=>Number(b===featured)-Number(a===featured)||releaseYear(b)-releaseYear(a));
     const focus=$('#ride-focus');
     if(featured){
       const name=milestoneById.get(featured.id)?.name||featured.model||featured.title;
-      focus.innerHTML=`<button data-ref="${featured.id}" style="--route:${categories[featured.category]}" title="${esc(featured.title)}"><b>${through}</b><span>${esc(name)} · ${esc(featured.topic)}</span>${icon('upright')}</button>`;
-    }else focus.textContent='No new papers in '+through+' for these filters';
+      focus.innerHTML=`<button data-ref="${featured.id}" style="--route:${categories[featured.category]}" title="${esc(featured.title)}"><b>${driveClock.year}</b><span>${esc(name)} · ${esc(featured.topic)}</span>${icon('upright')}</button>`;
+    }else focus.textContent='No new papers in '+driveClock.year+' for these filters';
     chase.show(featured,three);
     return visible;
   }
@@ -166,7 +177,7 @@ const mapRide=(()=>{
       const key=[a.key,b.key].sort().join('|');
       const pair=pairs.get(key)||{a,b,n:0,added:0};
       pair.n++;
-      if(Math.max(releaseYear(reference(i)),releaseYear(reference(j)))===through)pair.added++;
+      if(Math.max(releaseYear(reference(i)),releaseYear(reference(j)))===driveClock.year)pair.added++;
       pairs.set(key,pair);
     }
     // Aggregate all links by endpoint. Within-stop links form a small orbit.
@@ -222,7 +233,7 @@ const mapRide=(()=>{
   function drive(now){
     if(!trip||paused||!trip.car.isConnected)return;
     // A slow first frame while the road shaders compile must not skip a stop.
-    trip.elapsed+=Math.min(100,Math.max(0,now-trip.time))*evolution.speed;
+    trip.elapsed+=Math.min(100,Math.max(0,now-trip.time))*driveClock.speed;
     trip.time=now;
     const t=Math.min(1,trip.elapsed/trip.duration);
     position(t);
@@ -233,11 +244,11 @@ const mapRide=(()=>{
     for(const path of all('#ride-bridges path:not([data-fresh="0"])')){
       const delay=170+Math.min(600,110*Number(path.dataset.fresh));
       path.animate([{opacity:0,strokeDasharray:'0 1600'},{strokeDasharray:'1600 0'}],
-        {delay:delay/evolution.speed,duration:850/evolution.speed,fill:'backwards',easing:'ease-out'});
+        {delay:delay/driveClock.speed,duration:850/driveClock.speed,fill:'backwards',easing:'ease-out'});
     }
   }
   function paint(station,reflow=false){
-    if(!through)return;
+    if(!driveClock.year)return;
     place=station;
     const box=zone.getBoundingClientRect();
     if(!box.width||!box.height)return;
@@ -247,8 +258,8 @@ const mapRide=(()=>{
     let base,hub=box.height/2,size=mini?.61:three?.84:box.width<670?1:1.2;
     const room=zone.querySelector('.route-track').getBoundingClientRect().width;
     if(byYear)size=Math.min(size,Math.max(.53,room/12/54));
-    const depart=!oldYear||through===2016&&through!==oldYear;
-    const animate=!reflow&&evolution.motion&&(through!==oldYear||!oldStop)&&box.top<innerHeight*2.5;
+    const depart=!oldYear||driveClock.year===2016&&driveClock.year!==oldYear;
+    const animate=!reflow&&driveClock.motion&&(driveClock.year!==oldYear||!oldStop)&&box.top<innerHeight*2.5;
     all('#routes .route-row').forEach((row,i)=>{
       const label=row.querySelector('.route-name').getBoundingClientRect();
       const start=row.querySelector('.route-track').getBoundingClientRect().left-box.left;
@@ -266,7 +277,7 @@ const mapRide=(()=>{
         anchors.set(el,{x,y,bend,color:lane.color,key,width:rect.width});
         if(+el.dataset.new){
           el.classList.add('arrival');
-          el.style.setProperty('--delay',(animate?(80+50*k)/evolution.speed:0)+'ms');
+          el.style.setProperty('--delay',(animate?(80+50*k)/driveClock.speed:0)+'ms');
         }
       });
       lanes.push(lane);
@@ -285,7 +296,7 @@ const mapRide=(()=>{
       }
     }
     for(const el of zone.querySelectorAll('.ride-layer'))el.remove();
-    const d=itinerary(depart||reflow||through===oldYear?null:oldStop,to,base,hub);
+    const d=itinerary(depart||reflow||driveClock.year===oldYear?null:oldStop,to,base,hub);
     const lift=to?.park?` q3 0 5 -${to.park} h2`:'';
     const roads=roadArt(lanes,base,hub,size)+`<path id="ride-motion" d="${d}${lift}" fill="none" stroke="none"/>`;
     zone.insertAdjacentHTML('beforeend',svg('ride-highways',roads)+svg('ride-bridges',links(points,mini))+
@@ -296,10 +307,10 @@ const mapRide=(()=>{
     const ctx=car.getContext('2d');ctx.scale(ratio,ratio);
     const route=$('#ride-motion'),length=route.getTotalLength();
     if(animate)animateLinks();
-    for(const [i,a] of all('.ride-arrival').slice(0,5).entries())a.style.setProperty('--delay',(80*i/evolution.speed)+'ms');
+    for(const [i,a] of all('.ride-arrival').slice(0,5).entries())a.style.setProperty('--delay',(80*i/driveClock.speed)+'ms');
     cancelAnimationFrame(raf);paused=false;
-    trip={route,length,ctx,car,size,elapsed:0,time:performance.now(),duration:Math.min(2300,650+length*1.55),running:evolution.playing};
-    oldYear=through;oldStop=to;
+    trip={route,length,ctx,car,size,elapsed:0,time:performance.now(),duration:Math.min(2300,650+length*1.55),running:driveClock.playing};
+    oldYear=driveClock.year;oldStop=to;
     if(animate&&length>1){
       position(0);
       raf=requestAnimationFrame(drive);
@@ -308,8 +319,8 @@ const mapRide=(()=>{
   let resize;
   window.addEventListener('resize',()=>{
     cancelAnimationFrame(resize);
-    resize=requestAnimationFrame(()=>{if(through&&place)paint(place,true)});
+    resize=requestAnimationFrame(()=>{if(driveClock.year&&place)paint(place,true)});
   });
-  reduced.addEventListener('change',()=>{if(through&&place)paint(place,true)});
-  return {prepare,paint,scroll};
+  reduced.addEventListener('change',()=>{if(driveClock.year&&place)paint(place,true)});
+  return {prepare,paint,scroll,state};
 })();

@@ -244,6 +244,15 @@ function reset(cat='',topic='',search=''){
   $('#filters').reset();ui.sort.value='featured';
   category=cat;topics();ui.topic.value=topic;ui.q.value=search;update();
 }
+const paperOrder={
+  featured:(a,b)=>rank(a.id)-rank(b.id),id:(a,b)=>a.id-b.id,
+  title:(a,b)=>a.title.localeCompare(b.title),venue:(a,b)=>a.venue.localeCompare(b.venue),
+  new:(a,b)=>b.year-a.year,old:(a,b)=>a.year-b.year
+};
+function selectPapers(rows,cutoff){
+  return rows.filter(p=>cutoff?releaseYear(p)<=cutoff:!ui.year.value||String(p.year)===ui.year.value)
+    .sort(paperOrder[ui.sort.value]);
+}
 function update(){
   if(through&&ui.year.value)evolution.leave();
   page=1;
@@ -260,13 +269,7 @@ function update(){
     return query(p);
   });
   const beforeYear=pool.filter(p=>(!category||category===p.category)&&(!ui.topic.value||ui.topic.value===p.topic));
-  matches=beforeYear.filter(p=>through?releaseYear(p)<=through:!ui.year.value||String(p.year)===ui.year.value);
-  const sorts={
-    featured:(a,b)=>rank(a.id)-rank(b.id),id:(a,b)=>a.id-b.id,
-    title:(a,b)=>a.title.localeCompare(b.title),venue:(a,b)=>a.venue.localeCompare(b.venue),
-    new:(a,b)=>b.year-a.year,old:(a,b)=>a.year-b.year
-  };
-  matches.sort(sorts[ui.sort.value]);
+  matches=selectPapers(beforeYear,through);
   $('#clear').hidden=!(category||ui.q.value||namedFilters.some(k=>ui[k].value));
   renderRows();
   // The chart includes other years. The graph follows every match across all pages.

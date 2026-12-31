@@ -165,11 +165,11 @@ const chase=(()=>{
   function stop(){cancelAnimationFrame(frame);frame=0}
   function draw(){
     stop();
-    if(!active||!render||!through||!visible||document.hidden)return;
-    const fraction=evolution.motion||!playing?evolution.progress():0;
+    if(!active||!render||!driveClock.year||!visible||document.hidden)return;
+    const fraction=driveClock.motion||!playing?driveClock.progress():0;
     const clip=driveLesson.frame(fraction);
     render(clip);
-    if(playing&&evolution.motion)frame=requestAnimationFrame(draw);
+    if(playing&&driveClock.motion)frame=requestAnimationFrame(draw);
   }
   function requestDraw(){if(!frame&&active&&visible)frame=requestAnimationFrame(draw)}
   function fallback(){
@@ -219,10 +219,10 @@ const chase=(()=>{
     $('#chase-location span').textContent=driveLessons[p?.id]?'Scripted example':'Scenic drive';
     sign.disabled=!p;
     sign.title=p?.title||'No matching papers this year';
-    sign.setAttribute('aria-label',p?`Open featured paper for ${through} · ${p.title}`:name);
+    sign.setAttribute('aria-label',p?`Open featured paper for ${driveClock.year} · ${p.title}`:name);
     if(p)sign.dataset.ref=String(p.id);
     else delete sign.dataset.ref;
-    sign.innerHTML=`<b>${through}</b><span>${esc(name)}</span>${p?icon('upright'):''}`;
+    sign.innerHTML=`<b>${driveClock.year}</b><span>${esc(name)}</span>${p?icon('upright'):''}`;
     if(visible)initialize();
     requestDraw();
   }

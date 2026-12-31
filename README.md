@@ -19,7 +19,7 @@
 
 [![Six research routes connect 24 topics. Each stop shows its share of the 288 references. Open the interactive paper map.](static/images/paper-map.svg)](https://awesome-wam-ad.github.io/#map)
 
-Choose **Start in 2016**, then press **Play**. The driving timeline visits one featured paper per year. Each of the 54 milestones has a three-step explanation and a limitation. Use the paper selector to switch methods within a year. Select a step to pause the scene there, or **Replay scene** to watch just that paper. Shared links open paused.
+The drive starts when the Paper map comes into view and visits one featured paper per year. Its playback controls affect only the map. With reduced motion enabled, press **Play drive** to start. Each of the 54 milestones has a three-step explanation and a limitation. Use the paper selector to switch methods within a year. Select a step to pause the scene there, or **Replay scene** to watch just that paper. Shared links open paused.
 
 [![WoTE compares following the van and passing it. A method card shows three steps, a limitation and a reported NAVSIM result.](static/images/drive-preview.png)](https://awesome-wam-ad.github.io/#map?through=2025)
 
@@ -96,7 +96,7 @@ Select a figure to open the full image or [browse all six figures](https://aweso
 
 Playback starts with four earlier references and two papers from 2016. Each new paper appears in its milestone year if it has one, otherwise in the publication year of the cited edition. The graph adds a link as soon as both papers are present. Rings in the graph indicate new papers. The topic panel shows the four topics with the most additions that year, with cumulative totals and annual changes. Counts reflect coverage in this survey.
 
-For example, compare the [2023 graph](https://awesome-wam-ad.github.io/#evolution?through=2023) with the [2026 graph](https://awesome-wam-ad.github.io/#evolution?through=2026), or [follow world action models from 2023](https://awesome-wam-ad.github.io/#evolution?through=2023&category=World+action+models). The map, table, graph and CSV export share the same cumulative selection. Exit playback to restore the previous publication-year filter.
+For example, compare the [2023 graph](https://awesome-wam-ad.github.io/#evolution?through=2023) with the [2026 graph](https://awesome-wam-ad.github.io/#evolution?through=2026), or [follow world action models from 2023](https://awesome-wam-ad.github.io/#evolution?through=2023&category=World+action+models). Use **Play graph** to advance the graph, timeline and Paper Explorer together. The CSV export follows the Explorer. Exit graph playback to restore the previous publication-year filter. Search and source filters still apply across views.
 
 The three classes describe how a model uses prediction. The reference index assigns one primary browsing topic to each entry. A method can serve several purposes in practice. The survey covers 2016–2026 and specifies 30 December 2026 as its cutoff. It also applies the classification to public reports from 14 companies in Table VIII, leaving inference modes unclassified when the evidence is insufficient.
 

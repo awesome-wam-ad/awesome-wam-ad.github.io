@@ -46,19 +46,19 @@ const driveLesson=(()=>{
     const eligible=added.filter(p=>driveLessons[p.id]);
     if(!eligible.some(p=>p.id===selected))selected=0;
     const next=eligible.find(p=>p.id===(selected||defaultId))||eligible[0]||added[0];
-    const cut=year!==through&&year&&evolution.playing&&evolution.motion;
-    year=through;paper=next;card=driveLessons[next?.id]||null;lastStage=-1;
+    const cut=year!==driveClock.year&&year&&driveClock.playing&&driveClock.motion;
+    year=driveClock.year;paper=next;card=driveLessons[next?.id]||null;lastStage=-1;
     panel.hidden=track.hidden=!card;
-    if(cut&&map.classList.contains('depth'))$('#chase-scene').animate([{opacity:.26},{opacity:1}],{duration:280/evolution.speed});
+    if(cut&&map.classList.contains('depth'))$('#chase-scene').animate([{opacity:.26},{opacity:1}],{duration:280/driveClock.speed});
     if(!card)return next;
     const milestone=milestoneById.get(paper.id);
-    $('.lesson-head span').textContent=types[milestone.kind]+' · '+through;
+    $('.lesson-head span').textContent=types[milestone.kind]+' · '+driveClock.year;
     ref.dataset.ref=paper.id;ref.title=paper.title;
     ref.innerHTML=`Paper [${paper.id}] ${icon('upright')}`;
     const choices=eligible.map(p=>`<option value="${p.id}">${esc(milestoneById.get(p.id).name)}</option>`).join('');
     if(picker.innerHTML!==choices)picker.innerHTML=choices;
     picker.value=paper.id;picker.disabled=eligible.length===1;
-    picker.title=eligible.length>1?`Choose from ${eligible.length} milestones in ${through}`:paper.title;
+    picker.title=eligible.length>1?`Choose from ${eligible.length} milestones in ${driveClock.year}`:paper.title;
     $('#lesson-method').textContent=card.method;
     $('#lesson-limit').innerHTML=`<b>Limit</b> ${esc(card.limit)}`;
     flow.innerHTML=card.steps.map((name,i)=>`<button type="button" data-phase="${i}" title="Show step ${i+1} · ${esc(name)}">${esc(name)}</button>`).join(icon('arrow'));
@@ -66,7 +66,7 @@ const driveLesson=(()=>{
     const summary=card.finding||(scored?`${scored.protocol.name} · ${scored.display}${scored.flag} ${scored.protocol.metric}`:'Read the study and its scope');
     finding.innerHTML=`<span><small>${card.finding?'Study finding':scored?'Reported score · Figure 7':'Study details'}</small>${esc(summary)}</span>${icon('next')}`;
     compare.setAttribute('aria-pressed',String(shared));
-    tick(evolution.progress());
+    tick(driveClock.progress());
     return next;
   }
   function tick(u){
@@ -82,32 +82,32 @@ const driveLesson=(()=>{
   }
   function frame(u){
     tick(u);
-    return driveMotion.sample(card?.scene||'neutral',through,u,shared&&!!card);
+    return driveMotion.sample(card?.scene||'neutral',driveClock.year,u,shared&&!!card);
   }
   function selectPaper(){
     selected=+picker.value;
-    evolution.seek(through);
+    driveClock.seek(driveClock.year);
     picker.focus({preventScroll:true});
   }
   picker.onchange=selectPaper;
-  picker.onfocus=()=>{if(evolution.playing)evolution.pause()};
+  picker.onfocus=()=>{if(driveClock.playing)driveClock.pause()};
   flow.onclick=e=>{
     const step=e.target.closest('[data-phase]');
-    if(step){const u=phases[+step.dataset.phase];evolution.sceneAt(u);tick(u)}
+    if(step){const u=phases[+step.dataset.phase];driveClock.sceneAt(u);tick(u)}
   };
-  function replay(){evolution.sceneAt(0,true);tick(0)}
+  function replay(){driveClock.sceneAt(0,true);tick(0)}
   $('#replay-drive').onclick=replay;
   compare.onclick=()=>{
     shared=!shared;
     compare.setAttribute('aria-pressed',String(shared));lastStage=-1;
-    evolution.seek(through);
+    driveClock.seek(driveClock.year);
     replay();
   };
   finding.onclick=()=>{
-    evolution.pause();
+    driveClock.pause();
     if(!card.finding){showPaper(paper.id);return}
     const name=milestoneById.get(paper.id).name;
-    openDialog(`<div class="micro">Reported study · ${through} milestone</div>
+    openDialog(`<div class="micro">Reported study · ${driveClock.year} milestone</div>
       <h2 id="dialog-title">${esc(name)}</h2>
       <h3>${esc(card.finding)}</h3><p>${esc(card.evidence)}</p>
       <h3>What to keep in mind</h3><p>${esc(card.limit)}</p>
@@ -116,7 +116,7 @@ const driveLesson=(()=>{
       <button class="ref" data-ref="${paper.id}">Paper [${paper.id}] ${icon('book')}</button></div>`);
   };
   function params(out){
-    if(!through)return;
+    if(!driveClock.year)return;
     if(selected&&selected===paper?.id)out.set('method',String(selected));
     if(shared)out.set('scenario','cut-in');
   }
@@ -133,7 +133,7 @@ const driveLesson=(()=>{
 // A single survey panel supplies the bars. Year is release year, not rank.
 // Within-study ablations stay on the individual paper cards.
 $('#lesson-compare').onclick=()=>{
-  evolution.pause();
+  driveClock.pause();
   const roles=[
     [152,'Use an action','Steering and speed condition a future image.'],
     [15,'Score a motion','One occupancy forecast informs several path costs.'],
