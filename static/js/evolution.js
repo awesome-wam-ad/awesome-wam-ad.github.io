@@ -234,6 +234,8 @@ const evolution=(()=>{
   });
   for(const el of all('.net-filters,.net-window,.net-actions,#filters,#categories,.net-applied,#net-clear,#map')){
     el.addEventListener('pointerdown',e=>{
+      // Scrolling a phone to bring the driving scene into view is not a pause.
+      if(el.id==='map'&&e.pointerType==='touch'&&!e.target.closest('button,a,select,input'))return;
       if(!e.target.closest('#ride,.map-play,#ride-depth,.road-tools'))pauseIfPlaying();
     },{capture:true});
   }

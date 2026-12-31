@@ -155,6 +155,12 @@
  .ride-caption{min-height:34px;margin:7px 10px;padding-block:4px}
 }
 @media(max-width:740px){
+ /* Put the drive and its caption within the opening phone viewport. */
+ #map{padding-top:22px}
+ #map .lead{display:none}
+ #map .map-frame{margin-top:13px}
+ .ride-on.depth .route-panel{display:flex;flex-direction:column}
+ .ride-on.depth #chase,.ride-on.depth #drive-track{order:-1}
  #ride-key{margin-inline:9px;font-size:9px}
  #ride-key span:not(:first-child) i{display:inline}
  #ride-key span:not(:first-child) b{display:none}

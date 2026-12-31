@@ -146,16 +146,15 @@
   <title>From Prediction to Action · Awesome WAM-AD</title>
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0NCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgNDAgMTcuMyA3YTQgNCAwIDAgMSAzLjYtMi4zSDI0TDE0LjEgNDBaIiBmaWxsPSIjMTU1MEYyIi8+CiAgPHBhdGggZD0iTTE5LjUgNDAgMjYgMTQuMyAyOS44IDQwWiIgZmlsbD0iIzE0ODZGRiIvPgogIDxwYXRoIGQ9Ik0zNC45IDQwIDI5LjQgNC43aDIuMWMxLjkgMCAzLjQgMS4yIDQuMSAzTDQ3IDQwWiIgZmlsbD0iIzE2M0ZBRSIvPgogIDxjaXJjbGUgY3g9IjI2LjMiIGN5PSI2LjgiIHI9IjIuMzUiIGZpbGw9IiMxMkJCQzkiLz4KPC9zdmc+Cg==" type="image/svg+xml">
-  <link rel="stylesheet" href="static/css/index.css?v=11">
+  <link rel="stylesheet" href="static/css/index.css?v=12">
   <link rel="stylesheet" href="static/css/chart.css?v=9">
   <link rel="stylesheet" href="static/css/research.css?v=9">
   <link rel="stylesheet" href="static/css/graph.css?v=9">
   <link rel="stylesheet" href="static/css/evolution.css?v=9">
   <link rel="stylesheet" href="static/css/map.css?v=9">
-  <link rel="stylesheet" href="static/css/ride.css?v=9">
+  <link rel="stylesheet" href="static/css/ride.css?v=13">
   <link rel="stylesheet" href="static/css/lesson.css?v=9">
   <link rel="stylesheet" href="static/css/compare.css?v=12">
-  <link rel="stylesheet" href="static/css/preview.css?v=1">
   <script defer src="static/data/figures.js?v=9"></script>
   <script defer src="static/data/timeline.js?v=9"></script>
   <script defer src="static/data/graph.js?v=9"></script>
@@ -166,7 +165,7 @@
   <script defer src="static/js/chart.js?v=9"></script>
   <script defer src="static/js/research.js?v=9"></script>
   <script defer src="static/js/layout.js?v=9"></script>
-  <script defer src="static/js/evolution.js?v=9"></script>
+  <script defer src="static/js/evolution.js?v=13"></script>
   <script defer src="static/js/graph.js?v=9"></script>
   <script defer src="static/js/vehicle.js?v=9"></script>
   <script defer src="static/data/drive-extras.js?v=9"></script>
@@ -178,11 +177,10 @@
   <script defer src="static/js/pedestrian.js?v=12"></script>
   <script defer src="static/js/chase.js?v=12"></script>
   <script defer src="static/js/ride.js?v=9"></script>
-  <script defer src="static/js/map.js?v=9"></script>
+  <script defer src="static/js/map.js?v=13"></script>
   <script defer src="static/data/drive-roles.js?v=11"></script>
   <script defer src="static/js/cut-in-overhead.js?v=12"></script>
   <script defer src="static/js/compare.js?v=12"></script>
-  <script defer src="static/js/preview.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -200,23 +198,13 @@
     <section id="overview" aria-labelledby="title">
       <div class="hero">
         <div class="wrap">
+          <div class="scene">
+            <img class="driving" src="static/images/world-model.webp" alt="Illustration of a sensor-equipped car following a projected path through a city street. A point cloud traces the buildings and trees, with 3D boxes around traffic and a pedestrian." width="1448" height="1086" fetchpriority="high">
+          </div>
           <div class="intro">
             <div class="eyebrow hero-kicker">Autonomous driving survey <span></span> 2016–2026</div>
             <h1 id="title">From Prediction<br>to <em>Action</em><span class="sr-only">: A Survey of World Models and World Action Models for Autonomous Driving</span></h1>
             <p class="subtitle" aria-hidden="true">A Survey of World Models and World Action Models for Autonomous Driving</p>
-            <div class="drive-preview" id="hero-preview" role="group" aria-label="3D driving timeline preview">
-              <div class="preview-screen">
-                <img src="static/images/drive-start.webp" width="1080" height="720" fetchpriority="high" alt="A scripted 3D drive through city traffic, with a blue vehicle following a van and the predicted path highlighted.">
-                <span class="preview-tag">3D drive preview</span>
-                <button type="button" class="preview-toggle" aria-label="Play driving preview" hidden><i data-icon="play"></i></button>
-              </div>
-              <a class="preview-chapter" href="#map?through=2016">
-                <strong>2016</strong>
-                <span><b>Santana &amp; Hotz</b><small>Predicting the next road scene</small></span>
-                <i data-icon="arrow"></i>
-              </a>
-              <div class="preview-rail" aria-hidden="true"></div>
-            </div>
             <div class="publication-authors">
               <span title="The University of Hong Kong">Yong Wang<sup>1</sup></span>
               <span title="Beijing Institute of Technology">Yangyue Ren<sup>2</sup></span>
@@ -287,20 +275,15 @@
     </section>
     <section class="block" id="map" aria-labelledby="map-title">
       <div class="wrap">
-        <div class="map-welcome">
-          <div>
-            <div class="eyebrow">Research routes</div>
-            <div class="heading">
-              <h2 id="map-title">Paper map</h2>
-              <div class="map-actions">
-                <button class="map-play" aria-controls="ride"><i data-icon="play"></i>Play 2016–2026</button>
-                <button class="compare-pair" aria-haspopup="dialog" aria-controls="drive-duo"><i data-icon="split"></i>Compare drives</button>
-              </div>
-            </div>
-            <p class="lead">Follow the 3D drive through each year's research, or compare two papers side by side in the same traffic scenario.</p>
+        <div class="eyebrow">Research routes</div>
+        <div class="heading">
+          <h2 id="map-title">Paper map</h2>
+          <div class="map-actions">
+            <button class="map-play" aria-controls="ride"><i data-icon="play"></i>Play 2016–2026</button>
+            <button class="compare-pair" aria-haspopup="dialog" aria-controls="drive-duo"><i data-icon="split"></i>Compare drives</button>
           </div>
-          <div id="map-preview" class="drive-preview" role="group" aria-label="3D driving timeline preview"></div>
         </div>
+        <p class="lead">Follow the drive from 2016 to 2026 to see how models predict traffic and choose maneuvers. Compare two papers side by side across four driving scenarios.</p>
         <div class="map-frame">
           <div class="map-filterbar">
             <label class="search"><i data-icon="search"></i><input id="map-q" type="search" autocomplete="off" placeholder="Title, author, model or #ID…" aria-label="Search papers on the map" aria-keyshortcuts="/"><kbd>/</kbd></label>

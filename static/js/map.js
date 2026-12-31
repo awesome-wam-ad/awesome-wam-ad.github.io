@@ -36,6 +36,7 @@
   const byYear=()=>lens==='years';
   const stationKey=p=>byYear()?yearKey(p):stops.indexOf(p.topic);
   let lens='topics',cap=24,cohort=[],stationRows=[],pinned=0,showing=0,reading=false,ordered=[];
+  let automatic=null;
   const count=n=>n+' paper'+(n===1?'':'s');
   const small=matchMedia('(max-width:740px)');
   const eventTarget='.route-name,.station';
@@ -141,7 +142,7 @@
     $('#paper-map-link').href=link('map');
     $('#map-graph').href=$('.net-preview').getAttribute('href');
     const current=/^#(map|papers)(?:\?|-\d+$|$)/.exec(location.hash);
-    if(current&&!reading&&document.readyState==='complete'&&location.hash!==link(current[1]))history.replaceState(null,'',link(current[1]));
+    if(current&&!automatic&&!reading&&document.readyState==='complete'&&location.hash!==link(current[1]))history.replaceState(null,'',link(current[1]));
   }
   function draw(pool){
     stationRows=pool;
@@ -302,4 +303,72 @@
   window.addEventListener('load',route);
   window.addEventListener('resize',()=>{if(showing)trace(showing)});
   draw(PAPERS);
+
+  // The first view of the map uses the interactive drive itself. Wait for
+  // anchor navigation to settle so scrolling past it won't start a timeline.
+  const section=$('#map'),entry=$('.map-filterbar');
+  let pending=0,inView=false;
+  function enter(){
+    clearTimeout(pending);
+    if(!inView||through||document.hidden)return;
+    pending=setTimeout(()=>{
+      if(through||document.hidden||document.querySelector('dialog[open]')||
+          namedParams().size||ui.q.value||byYear()||section.contains(document.activeElement)||
+          !['','#main','#overview','#map'].includes(location.hash))return;
+      automatic={year:surveyTimeline.year,page};
+      // The linked path leaves the address, focus and scroll position alone.
+      evolution.open(2016,evolution.motion,true,'map');
+    },location.hash==='#map'?0:200);
+  }
+  function release(){
+    clearTimeout(pending);
+    if(!automatic)return;
+    const previous=automatic;
+    automatic=null;
+    if(!through)return;
+    evolution.exit();
+    surveyTimeline.displayYear(previous.year);
+    if(previous.page!==1){page=previous.page;renderRows()}
+  }
+  // An unattended drive must not leave the Explorer filtered to an early
+  // year. Explicit timeline controls take ownership just like manual Play.
+  function interact(e){
+    clearTimeout(pending);
+    if(!automatic)return;
+    if(entry.contains(e.target)){release();return}
+    if(e.target.closest('#ride,.map-play,#drive-pick,#drive-track,#lesson-flow,#routes,.route-head,.map-out')){
+      automatic=null;
+      syncLinks();
+    }
+  }
+  for(const type of ['click','input','change'])section.addEventListener(type,interact,true);
+  entry.addEventListener('focusin',release);
+  // Restore the normal section height before the browser computes the
+  // destination of a navigation link below the map.
+  document.addEventListener('click',e=>{
+    if(automatic&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&
+        e.target.closest('#nav a,.brand,.hero-actions a'))release();
+  },true);
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&!through)enter();
+  });
+  window.addEventListener('hashchange',()=>{
+    if(location.hash!=='#map'&&!location.hash.includes('?'))release();
+    else automatic=null;
+    enter();
+  });
+  window.addEventListener('load',()=>{
+    const observer=new IntersectionObserver(entries=>{
+      for(const item of entries){
+        if(item.target===section){
+          if(!item.isIntersecting)release();
+        }else{
+          inView=item.isIntersecting;
+          enter();
+        }
+      }
+    });
+    observer.observe(section);
+    observer.observe(entry);
+  });
 })();
